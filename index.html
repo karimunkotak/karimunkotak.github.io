@@ -1055,8 +1055,8 @@
         btnBack.classList.remove('hidden');
       } else if (mode === 'offline') {
         badge.textContent = '📡 KONEKSI TERPUTUS';
-        title.textContent = 'Server Sedang Offline';
-        sub.innerHTML = 'Koneksi ke katalog sedang gangguan. Sambil menunggu pulih, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
+        title.textContent = 'Server / Jaringan Sedang Offline';
+        sub.innerHTML = 'Koneksi internet atau server katalog sedang gangguan. Sambil menunggu pulih, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
         btnBack.classList.add('hidden');
       } else {
         badge.textContent = '⚠️ SISTEM DALAM PEMELIHARAAN';
@@ -1096,6 +1096,13 @@
     }
 
     async function syncFromServer(showNotify = false) {
+      if (!navigator.onLine) {
+        setSyncStatus('offline', 'JARINGAN MATI');
+        showMaintenanceView('offline');
+        if (showNotify) showToast('Internet masih terputus!');
+        return;
+      }
+
       setSyncStatus('syncing', 'MEMUAT...');
       try {
         const res = await fetchWithTimeout(DEFAULT_GAS_URL + '?t=' + Date.now(), {}, 12000);
@@ -1123,9 +1130,7 @@
         }
       } catch (err) {
         setSyncStatus('offline', 'MODE OFFLINE');
-        if (!state.products.length) {
-          showMaintenanceView('offline');
-        }
+        showMaintenanceView('offline');
         if (showNotify) showToast('Server belum merespon, coba lagi sebentar.');
       }
     }
@@ -1537,31 +1542,25 @@
       function drawKarimun(x, y) {
         ctx.save();
         ctx.translate(x, y);
-        // Roof luggage
         ctx.fillStyle = '#8A9A5B'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
         ctx.fillRect(10, 0, 12, 7); ctx.strokeRect(10, 0, 12, 7);
         ctx.fillStyle = '#E86A33';
         ctx.fillRect(24, 1, 10, 6); ctx.strokeRect(24, 1, 10, 6);
         ctx.fillStyle = '#FFD600';
         ctx.beginPath(); ctx.arc(39, 4, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Roof rack
         ctx.fillStyle = '#2A2A2A';
         ctx.fillRect(8, 7, 36, 4); ctx.strokeRect(8, 7, 36, 4);
-        // Car body
         ctx.fillStyle = '#1E2022';
         ctx.beginPath();
         ctx.moveTo(4, 12); ctx.lineTo(44, 12); ctx.lineTo(52, 23);
         ctx.lineTo(64, 25); ctx.lineTo(64, 38); ctx.lineTo(4, 38); ctx.closePath();
         ctx.fill(); ctx.stroke();
-        // Windows
         ctx.fillStyle = '#7DD3FC';
         ctx.fillRect(8, 15, 10, 11); ctx.strokeRect(8, 15, 10, 11);
         ctx.fillRect(21, 15, 11, 11); ctx.strokeRect(21, 15, 11, 11);
         ctx.beginPath(); ctx.moveTo(35, 15); ctx.lineTo(42, 15); ctx.lineTo(48, 26); ctx.lineTo(35, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Lights
         ctx.fillStyle = '#EF4444'; ctx.fillRect(4, 29, 4, 6);
         ctx.fillStyle = '#FFFFFF'; ctx.fillRect(59, 27, 5, 6);
-        // Wheels
         [16, 51].forEach(wx => {
           ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(wx, 39, 7.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#E5E7EB'; ctx.beginPath(); ctx.arc(wx, 39, 3.5, 0, Math.PI * 2); ctx.fill();
@@ -1587,7 +1586,6 @@
           ctx.fillStyle = '#FFFDF7';
           ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         } else {
-          // Polisi tidur / speed bump
           ctx.fillStyle = '#FFD600';
           ctx.beginPath();
           ctx.arc(o.x + o.w / 2, o.y + o.h, o.w / 2, Math.PI, 0);
@@ -1611,18 +1609,15 @@
 
       function tick() {
         ctx.clearRect(0, 0, W, H);
-        // Sky grid
         ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = 'rgba(17,17,17,0.06)'; ctx.lineWidth = 1;
         for (let gx = 0; gx < W; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GROUND_Y); ctx.stroke(); }
         for (let gy = 0; gy < GROUND_Y; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-        // Road
         ctx.fillStyle = '#262626'; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
         ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
 
-        // Dashed road lines
         ctx.fillStyle = '#FFD600';
         for (let rx = -roadOffset; rx < W; rx += 56) {
           ctx.fillRect(rx, GROUND_Y + 16, 28, 5);
@@ -1637,7 +1632,6 @@
             document.getElementById('gameScore').textContent = score;
           }
 
-          // Car physics
           car.vy += 0.62;
           car.y += car.vy;
           if (car.y >= GROUND_Y - car.h) {
@@ -1646,7 +1640,6 @@
             car.jumps = 0;
           }
 
-          // Spawn obstacles
           if (frame % Math.max(52, Math.floor(96 - speed * 4)) === 0) {
             const types = ['cone', 'tire', 'bump'];
             const type = types[Math.floor(Math.random() * types.length)];
@@ -1655,12 +1648,10 @@
             obstacles.push({ x: W + 20, y: GROUND_Y - h, w, h, type });
           }
 
-          // Spawn collectible stars
           if (frame % 135 === 0) {
             stars.push({ x: W + 30, y: GROUND_Y - 72 - Math.random() * 40 });
           }
 
-          // Update obstacles & collision
           for (let i = obstacles.length - 1; i >= 0; i--) {
             const o = obstacles[i];
             o.x -= speed;
@@ -1680,7 +1671,6 @@
             }
           }
 
-          // Update stars
           for (let i = stars.length - 1; i >= 0; i--) {
             const st = stars[i];
             st.x -= speed;
@@ -1885,11 +1875,33 @@
       }
     });
 
-    // ==================== INIT ====================
+    // ==================== INIT & OFFLINE DETECTOR ====================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('offline', () => {
+      setSyncStatus('offline', 'JARINGAN MATI');
+      showMaintenanceView('offline');
+    });
+
+    window.addEventListener('online', () => {
+      showToast('Jaringan kembali terhubung! Menyinkronkan...');
+      syncFromServer(false);
+    });
+
     if (safeStorage.get('karimun_dark') === '1') document.body.classList.add('dark');
     loadCache();
     renderAll();
-    syncFromServer(false);
+
+    if (!navigator.onLine) {
+      setSyncStatus('offline', 'JARINGAN MATI');
+      showMaintenanceView('offline');
+    } else {
+      syncFromServer(false);
+    }
   </script>
 </body>
 </html>
