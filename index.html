@@ -81,30 +81,20 @@
       user-select: none;
     }
 
-    .nb-btn:active {
+    .nb-btn:active:not(:disabled) {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--border);
     }
 
-    .nb-btn-accent {
-      background: var(--accent);
-      color: #111111;
+    .nb-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
-    .nb-btn-shopee {
-      background: #EE4D2D;
-      color: #FFFFFF;
-    }
-
-    .nb-btn-tiktok {
-      background: #111111;
-      color: #FFFFFF;
-    }
-
-    .nb-btn-danger {
-      background: #EF4444;
-      color: #FFFFFF;
-    }
+    .nb-btn-accent { background: var(--accent); color: #111111; }
+    .nb-btn-shopee { background: #EE4D2D; color: #FFFFFF; }
+    .nb-btn-tiktok { background: #111111; color: #FFFFFF; }
+    .nb-btn-danger { background: #EF4444; color: #FFFFFF; }
 
     .nb-input, .nb-select, .nb-textarea {
       width: 100%;
@@ -121,7 +111,6 @@
     }
 
     .nb-input:focus, .nb-select:focus, .nb-textarea:focus {
-      border-color: var(--border);
       box-shadow: 4px 4px 0px var(--accent);
     }
 
@@ -145,14 +134,14 @@
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
+      font-weight: 900;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 2px solid var(--border);
       background: var(--card);
       box-shadow: 2px 2px 0px var(--border);
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
 
     .dot {
@@ -166,24 +155,11 @@
     .dot.syncing { background: #F59E0B; }
     .dot.offline { background: #EF4444; }
 
-    .topbar-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 10px;
-    }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 38px; height: 38px; padding: 0; border-radius: 10px; }
 
     /* Profile Header */
-    .profile-card {
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
+    .profile-card { padding: 20px 16px; text-align: center; margin-bottom: 18px; }
 
     .avatar-wrap {
       width: 96px;
@@ -199,11 +175,7 @@
       overflow: hidden;
     }
 
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
     .brand-title {
       font-size: 22px;
@@ -242,12 +214,7 @@
       margin-top: 12px;
     }
 
-    .social-btn {
-      padding: 7px 12px;
-      font-size: 12.5px;
-      border-radius: 999px;
-    }
-
+    .social-btn { padding: 7px 12px; font-size: 12.5px; border-radius: 999px; }
     .social-fb { background: #1877F2; color: #FFFFFF; }
     .social-ig { background: #FFD1EC; color: #111111; }
     .social-tt { background: #111111; color: #FFFFFF; }
@@ -305,7 +272,7 @@
     .pinned-thumb {
       position: relative;
       width: 100%;
-      height: 120px;
+      height: 125px;
       border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--mint);
@@ -315,24 +282,11 @@
       justify-content: center;
     }
 
-    .pinned-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .pinned-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Search & Filter Bar */
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin: 14px 0 10px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-
+    .search-row { display: flex; gap: 8px; margin: 14px 0 10px; }
+    .search-box { position: relative; flex: 1; }
     .search-box svg {
       position: absolute;
       left: 12px;
@@ -341,10 +295,7 @@
       color: var(--muted);
       pointer-events: none;
     }
-
-    .search-box input {
-      padding-left: 38px;
-    }
+    .search-box input { padding-left: 38px; }
 
     .cat-tabs {
       display: flex;
@@ -368,36 +319,14 @@
       cursor: pointer;
     }
 
-    .cat-tab.active {
-      background: var(--accent);
-      color: #111111;
-    }
+    .cat-tab.active { background: var(--accent); color: #111111; }
 
     /* Product List & Grid */
-    .product-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .product-list { display: flex; flex-direction: column; gap: 12px; }
+    .product-list.grid-view { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
-    .product-list.grid-view {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .product-card {
-      padding: 12px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .grid-view .product-card {
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-    }
+    .product-card { padding: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .grid-view .product-card { flex-direction: column; gap: 8px; padding: 10px; }
 
     .prod-thumb {
       position: relative;
@@ -414,16 +343,8 @@
       cursor: pointer;
     }
 
-    .grid-view .prod-thumb {
-      width: 100%;
-      height: 135px;
-    }
-
-    .prod-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .grid-view .prod-thumb { width: 100%; height: 135px; }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .num-badge {
       position: absolute;
@@ -439,21 +360,8 @@
       box-shadow: 2px 2px 0px #111111;
     }
 
-    .prod-body {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
+    .prod-body { flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 5px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 
     .tag-chip {
       font-size: 10.5px;
@@ -465,18 +373,8 @@
       color: var(--text);
     }
 
-    .tag-chip.hot {
-      background: var(--accent);
-      color: #111111;
-    }
-
-    .prod-name {
-      font-size: 14.5px;
-      font-weight: 800;
-      line-height: 1.3;
-      cursor: pointer;
-    }
-
+    .tag-chip.hot { background: var(--accent); color: #111111; }
+    .prod-name { font-size: 14.5px; font-weight: 800; line-height: 1.3; cursor: pointer; }
     .grid-view .prod-name {
       font-size: 13px;
       display: -webkit-box;
@@ -484,13 +382,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
-    .prod-price {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #15803D;
-    }
-
+    .prod-price { font-size: 13.5px; font-weight: 900; color: #15803D; }
     body.dark .prod-price { color: #4ADE80; }
 
     .prod-note {
@@ -501,21 +393,64 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .grid-view .prod-note { display: none; }
 
-    .prod-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
+    .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .prod-actions .nb-btn { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; flex: 1; }
+
+    /* Maintenance / Game Card */
+    .maint-card {
+      padding: 22px 16px;
+      text-align: center;
+      margin-top: 8px;
     }
 
-    .prod-actions .nb-btn {
-      padding: 6px 10px;
-      font-size: 11.5px;
-      border-radius: 9px;
-      flex: 1;
+    .maint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #111111;
+      border: 2.5px solid #111111;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 3px 3px 0px #111111;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .game-wrap {
+      position: relative;
+      width: 100%;
+      border: 3px solid #111111;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFDF7;
+      box-shadow: 4px 4px 0px #111111;
+      margin: 12px 0;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    #runnerCanvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+      cursor: pointer;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--mint);
+      border-bottom: 2.5px solid #111111;
+      font-size: 12px;
+      font-weight: 900;
+      color: #111111;
     }
 
     /* Floating WA Button */
@@ -549,7 +484,6 @@
       justify-content: center;
       padding: 14px;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
@@ -561,17 +495,8 @@
       position: relative;
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 900;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 18px; font-weight: 900; }
 
     .yellow-banner {
       background: var(--accent);
@@ -592,56 +517,38 @@
       font-size: 13.5px;
     }
 
-    .copy-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    .copy-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
 
     /* Admin Panel */
     .admin-modal { max-width: 660px; }
-
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .form-group { margin-bottom: 11px; }
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+    .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
+    .img-preview-box {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
       gap: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .form-grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-card {
-      padding: 10px;
-      text-align: center;
-      border: 2px solid var(--border);
-      border-radius: 12px;
+      padding: 8px;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
       background: var(--mint);
     }
 
+    .img-preview-box img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #111;
+      background: #fff;
+    }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-card { padding: 10px; text-align: center; border: 2px solid var(--border); border-radius: 12px; background: var(--mint); }
     .stat-val { font-size: 20px; font-weight: 900; }
     .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
 
@@ -657,7 +564,6 @@
       background: var(--card);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -676,28 +582,10 @@
       pointer-events: none;
       white-space: nowrap;
     }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 28px;
-      font-weight: 600;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px 16px;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; font-weight: 600; }
+    .empty-state { text-align: center; padding: 30px 16px; font-size: 14px; color: var(--muted); font-weight: 700; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -707,14 +595,17 @@
     <div class="topbar">
       <div class="status-pill" id="syncStatus">
         <span class="dot" id="syncDot"></span>
-        <span id="syncText">Live Sheets</span>
+        <span id="syncText">ETALASE LIVE</span>
       </div>
       <div class="topbar-actions">
+        <button class="nb-btn icon-btn" id="btnPlayGame" title="Main Mini-Game Si Karimun Kotak" aria-label="Main Game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+        </button>
         <button class="nb-btn icon-btn" id="btnShare" title="Bagikan Katalog" aria-label="Bagikan">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
         <button class="nb-btn icon-btn" id="btnTheme" title="Ganti Tema" aria-label="Ganti Tema">
-          <svg id="iconTheme" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button class="nb-btn icon-btn nb-btn-accent" id="btnAdmin" title="Panel Admin" aria-label="Panel Admin">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -722,51 +613,81 @@
       </div>
     </div>
 
-    <!-- Profile Header -->
-    <header class="nb-box profile-card">
-      <div class="avatar-wrap" id="avatarWrap"></div>
-      <h1 class="brand-title">
-        <span id="brandName">Si Karimun Kotak</span>
-        <span class="verified-badge" title="Resmi">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </span>
-      </h1>
-      <p class="brand-bio" id="brandBio">Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!</p>
-      <hr class="dashed-hr" />
-      <div class="social-row" id="socialRow"></div>
-    </header>
+    <!-- MAINTENANCE / OFFLINE + MINI-GAME VIEW -->
+    <section id="maintenanceView" class="nb-box maint-card hidden">
+      <div class="maint-pill" id="maintBadge">⚠️ SISTEM DALAM PEMELIHARAAN</div>
+      <h2 style="font-size:21px;font-weight:900;margin-bottom:6px;" id="maintTitle">Sistem Sedang Dalam Perbaikan</h2>
+      <p style="font-size:13px;color:var(--muted);max-width:440px;margin:0 auto 12px;" id="maintSubtitle">
+        Mohon maaf, etalase sedang diperbarui atau jaringan sedang gangguan. Sambil menunggu, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!
+      </p>
 
-    <!-- Pinned Section -->
-    <section id="pinnedSection" class="hidden">
-      <div class="section-head">
-        <div class="section-title">🔥 RACUN WAJIB PUNYA</div>
-        <span style="font-size:11px;font-weight:800;color:var(--muted);">GESER →</span>
+      <div class="game-wrap">
+        <div class="game-hud">
+          <span>🚙 SI KARIMUN KOTAK RUNNER</span>
+          <span>SKOR: <strong id="gameScore">0</strong> • REKOR: <strong id="gameBest">0</strong></span>
+        </div>
+        <canvas id="runnerCanvas" width="620" height="210"></canvas>
       </div>
-      <div class="pinned-scroll" id="pinnedList"></div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;">
+        Tap layar / klik canvas / tekan <strong>SPASI</strong> untuk lompat hindari rintangan & ambil ⭐ (+50)!
+      </div>
+
+      <hr class="dashed-hr" />
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="nb-btn nb-btn-accent" id="btnReconnect">🔄 Cek Sambungan Server</button>
+        <button class="nb-btn hidden" id="btnCloseGameView">← Kembali ke Etalase</button>
+      </div>
     </section>
 
-    <!-- Search & View Switcher -->
-    <div class="search-row">
-      <div class="search-box">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" class="nb-input" placeholder="Cari nomor racun (01, 02) atau nama barang..." />
+    <!-- MAIN CATALOG VIEW -->
+    <div id="catalogView">
+      <!-- Profile Header -->
+      <header class="nb-box profile-card">
+        <div class="avatar-wrap" id="avatarWrap"></div>
+        <h1 class="brand-title">
+          <span id="brandName">Si Karimun Kotak</span>
+          <span class="verified-badge" title="Resmi">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </h1>
+        <p class="brand-bio" id="brandBio">Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!</p>
+        <hr class="dashed-hr" />
+        <div class="social-row" id="socialRow"></div>
+      </header>
+
+      <!-- Pinned Section -->
+      <section id="pinnedSection" class="hidden">
+        <div class="section-head">
+          <div class="section-title">🔥 RACUN WAJIB PUNYA</div>
+          <span style="font-size:11px;font-weight:800;color:var(--muted);">GESER →</span>
+        </div>
+        <div class="pinned-scroll" id="pinnedList"></div>
+      </section>
+
+      <!-- Search & View Switcher -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="nb-input" placeholder="Cari nomor racun (01, 02) atau nama barang..." />
+        </div>
+        <button class="nb-btn icon-btn" id="btnViewToggle" title="Ubah Tampilan List/Grid" aria-label="Ubah Tampilan">
+          <svg id="iconView" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
       </div>
-      <button class="nb-btn icon-btn" id="btnViewToggle" title="Ubah Tampilan List/Grid" aria-label="Ubah Tampilan">
-        <svg id="iconView" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      </button>
+
+      <!-- Category Tabs -->
+      <div class="cat-tabs" id="catTabs"></div>
+
+      <!-- Catalog Heading -->
+      <div class="section-head">
+        <div class="section-title">SEMUA KATALOG</div>
+        <div class="count-pill" id="productCount">0 produk</div>
+      </div>
+
+      <!-- Product Container -->
+      <main id="productList" class="product-list"></main>
     </div>
-
-    <!-- Category Tabs -->
-    <div class="cat-tabs" id="catTabs"></div>
-
-    <!-- Catalog Heading -->
-    <div class="section-head">
-      <div class="section-title">SEMUA KATALOG</div>
-      <div class="count-pill" id="productCount">0 produk</div>
-    </div>
-
-    <!-- Product Container -->
-    <main id="productList" class="product-list"></main>
 
     <hr class="dashed-hr" style="margin-top:26px;" />
     <footer class="footer">
@@ -814,7 +735,7 @@
       <div class="modal-header">
         <div class="modal-title">Panel Admin Pro</div>
         <div style="display:flex;gap:8px;">
-          <button class="nb-btn" id="btnAdminSync" title="Tarik data terbaru dari Google Sheets">
+          <button class="nb-btn" id="btnAdminSync" title="Tarik data terbaru">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Sync
           </button>
@@ -847,6 +768,14 @@
 
       <!-- Tab Pengaturan -->
       <div id="atab-pengaturan" class="hidden">
+        <div class="mint-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-weight:900;font-size:13px;">🛠️ Mode Perbaikan (Maintenance)</div>
+            <div style="font-size:11.5px;color:var(--muted);">Tampilkan layar perbaikan + mini-game Si Karimun Kotak untuk pengunjung.</div>
+          </div>
+          <input type="checkbox" id="setMaint" style="width:22px;height:22px;cursor:pointer;" />
+        </div>
+
         <div class="form-group">
           <label class="form-label">Nama Toko / Brand</label>
           <input type="text" id="setBrand" class="nb-input" />
@@ -858,12 +787,13 @@
         <div class="form-group">
           <label class="form-label">Foto Profil (URL atau Upload — kosongkan untuk ikon Karimun Kotak)</label>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="setAvatar" class="nb-input" placeholder="Tempel URL atau upload..." />
-            <label class="nb-btn nb-btn-accent" style="flex-shrink:0;">
-              Upload
-              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'setAvatar')" />
+            <input type="text" id="setAvatar" class="nb-input" placeholder="Tempel URL atau upload..." oninput="updatePreview('setAvatar','setAvatarPreview')" />
+            <label class="nb-btn nb-btn-accent" id="lblUploadAvatar" style="flex-shrink:0;">
+              <span>Upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'setAvatar', 'setAvatarPreview', 'lblUploadAvatar', 'btnSaveSettings')" />
             </label>
           </div>
+          <div id="setAvatarPreview" class="img-preview-box hidden"></div>
         </div>
         <div class="form-group">
           <label class="form-label">Nomor WA Bantuan (Format: 628xxx)</label>
@@ -948,12 +878,13 @@
       <div class="form-group">
         <label class="form-label">Foto Produk (URL atau Upload ke Drive)</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="pfFoto" class="nb-input" placeholder="Tempel URL foto atau upload..." />
-          <label class="nb-btn nb-btn-accent" style="flex-shrink:0;">
-            Upload
-            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'pfFoto')" />
+          <input type="text" id="pfFoto" class="nb-input" placeholder="Tempel URL foto atau klik Upload..." oninput="updatePreview('pfFoto','pfFotoPreview')" />
+          <label class="nb-btn nb-btn-accent" id="lblUploadProd" style="flex-shrink:0;">
+            <span>Upload</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'pfFoto', 'pfFotoPreview', 'lblUploadProd', 'btnSaveProduct')" />
           </label>
         </div>
+        <div id="pfFotoPreview" class="img-preview-box hidden"></div>
       </div>
       <div class="form-group">
         <label class="form-label">Link Affiliate Shopee</label>
@@ -980,11 +911,11 @@
   <script>
     // ==================== KONFIGURASI ====================
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec';
-    const CACHE_KEY = 'karimunkotak_catalog_cache_v3';
+    const CACHE_KEY = 'karimunkotak_catalog_cache_v4';
+    const HIGHSCORE_KEY = 'karimunkotak_runner_best';
 
     const KARIMUN_SIDE_SVG = `
       <svg viewBox="0 0 140 120" width="84" height="72" xmlns="http://www.w3.org/2000/svg" aria-label="Si Karimun Kotak">
-        <!-- Luggage on Roof Rack -->
         <rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/>
         <line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/>
         <rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/>
@@ -992,29 +923,22 @@
         <line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/>
         <rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/>
         <circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/>
-        <!-- Roof Rack -->
         <rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/>
         <line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/>
         <line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/>
         <line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/>
-        <!-- Car Body -->
         <path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Windows -->
         <rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/>
         <rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/>
         <path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Window Shine -->
         <line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
         <line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
         <line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Door Handles & Side Accent -->
         <rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/>
         <rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/>
         <line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/>
-        <!-- Lights -->
         <rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/>
         <rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/>
-        <!-- Wheels -->
         <circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/>
         <circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/>
         <circle cx="36" cy="94" r="2.2" fill="#111"/>
@@ -1023,32 +947,29 @@
         <circle cx="102" cy="94" r="2.2" fill="#111"/>
       </svg>`;
 
-    const DEMO_DATA = {
-      settings: {
-        brand_name: 'Si Karimun Kotak',
-        bio: 'Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!',
-        avatar_url: '',
-        accent_color: '#FFD600',
-        whatsapp: '6281234567890',
-        facebook: '',
-        instagram: 'https://instagram.com/sikarimunkotak',
-        tiktok: 'https://tiktok.com/@sikarimunkotak',
-        youtube: '',
-        drive_folder_id: ''
-      },
-      products: [
-        { id: 'prd-001', nomor: '01', nama: 'Switch Fan Thermo Karimun Kotak', kategori: 'Mesin & Kelistrikan', badge: 'Wajib Punya', harga: 'Rp 85.000', catatan: 'Bikin kipas radiator nyala lebih cepat, suhu mesin jauh lebih adem saat macet.', foto: '', link_shopee: 'https://shopee.co.id/', link_tiktok: 'https://www.tiktok.com/', pinned: true, aktif: true, klik: 12 },
-        { id: 'prd-002', nomor: '02', nama: 'Wiper Frameless Set 18 & 16 Inch', kategori: 'Eksterior', badge: 'Dipakai Harian', harga: 'Rp 45.000', catatan: 'Sapuan bersih tanpa bunyi decit, pas untuk kaca depan Karimun Kotak.', foto: '', link_shopee: 'https://shopee.co.id/', link_tiktok: '', pinned: true, aktif: true, klik: 8 }
-      ]
+    const DEMO_SETTINGS = {
+      brand_name: 'Si Karimun Kotak',
+      bio: 'Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!',
+      avatar_url: '',
+      accent_color: '#FFD600',
+      whatsapp: '6281234567890',
+      facebook: '',
+      instagram: 'https://instagram.com/sikarimunkotak',
+      tiktok: 'https://tiktok.com/@sikarimunkotak',
+      youtube: '',
+      drive_folder_id: '',
+      maintenance_mode: 'FALSE'
     };
 
     const state = {
       products: [],
-      settings: { ...DEMO_DATA.settings },
+      settings: { ...DEMO_SETTINGS },
       category: 'Semua',
       search: '',
       view: 'list',
-      adminPin: ''
+      adminPin: '',
+      manualGameOpen: false,
+      isUploading: false
     };
 
     // ==================== SAFE HELPERS ====================
@@ -1068,6 +989,10 @@
       return 'https://' + u;
     }
 
+    function isTrue(val) {
+      return val === true || String(val).toUpperCase() === 'TRUE';
+    }
+
     function formatPrice(val) {
       if (val === null || val === undefined || val === '') return '';
       if (typeof val === 'number') return 'Rp ' + val.toLocaleString('id-ID');
@@ -1079,7 +1004,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function setSyncStatus(mode, text) {
@@ -1107,10 +1032,46 @@
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
-      }, 20000);
+      }, 25000);
       const data = await res.json();
       if (data.status === 'error') throw new Error(data.message || 'Gagal memproses permintaan');
       return data;
+    }
+
+    // ==================== VIEW MODE (CATALOG vs MAINTENANCE/GAME) ====================
+    function showMaintenanceView(mode = 'maintenance') {
+      document.getElementById('catalogView').classList.add('hidden');
+      document.getElementById('maintenanceView').classList.remove('hidden');
+
+      const badge = document.getElementById('maintBadge');
+      const title = document.getElementById('maintTitle');
+      const sub = document.getElementById('maintSubtitle');
+      const btnBack = document.getElementById('btnCloseGameView');
+
+      if (mode === 'fun') {
+        badge.textContent = '🎮 MODE SANTAI • MINI-GAME';
+        title.textContent = 'Si Karimun Kotak Runner';
+        sub.innerHTML = 'Bantu <strong>Si Karimun Kotak</strong> melewati jalanan rusak & rintangan, kumpulkan bintang sebanyak mungkin!';
+        btnBack.classList.remove('hidden');
+      } else if (mode === 'offline') {
+        badge.textContent = '📡 KONEKSI TERPUTUS';
+        title.textContent = 'Server Sedang Offline';
+        sub.innerHTML = 'Koneksi ke katalog sedang gangguan. Sambil menunggu pulih, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
+        btnBack.classList.add('hidden');
+      } else {
+        badge.textContent = '⚠️ SISTEM DALAM PEMELIHARAAN';
+        title.textContent = 'Sistem Sedang Dalam Perbaikan';
+        sub.innerHTML = 'Mohon maaf, etalase sedang diperbarui. Sambil menunggu, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
+        btnBack.classList.add('hidden');
+      }
+      RunnerGame.startLoop();
+    }
+
+    function showCatalogView() {
+      state.manualGameOpen = false;
+      document.getElementById('maintenanceView').classList.add('hidden');
+      document.getElementById('catalogView').classList.remove('hidden');
+      RunnerGame.stopLoop();
     }
 
     // ==================== DATA LOADING ====================
@@ -1120,12 +1081,10 @@
         try {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.products)) state.products = parsed.products;
-          if (parsed.settings) state.settings = { ...DEMO_DATA.settings, ...parsed.settings };
+          if (parsed.settings) state.settings = { ...DEMO_SETTINGS, ...parsed.settings };
           return true;
         } catch {}
       }
-      state.products = DEMO_DATA.products;
-      state.settings = { ...DEMO_DATA.settings };
       return false;
     }
 
@@ -1137,30 +1096,37 @@
     }
 
     async function syncFromServer(showNotify = false) {
-      if (!DEFAULT_GAS_URL) {
-        setSyncStatus('offline', 'Mode Demo');
-        return;
-      }
-      setSyncStatus('syncing', 'Menyinkronkan...');
+      setSyncStatus('syncing', 'MEMUAT...');
       try {
         const res = await fetchWithTimeout(DEFAULT_GAS_URL + '?t=' + Date.now(), {}, 12000);
         const data = await res.json();
         if (data.status === 'ok') {
           state.products = Array.isArray(data.products) ? data.products : [];
-          state.settings = { ...DEMO_DATA.settings, ...(data.settings || {}) };
+          state.settings = { ...DEMO_SETTINGS, ...(data.settings || {}) };
           saveCache();
           renderAll();
+
+          if (isTrue(state.settings.maintenance_mode)) {
+            setSyncStatus('offline', 'PERBAIKAN');
+            showMaintenanceView('maintenance');
+          } else {
+            setSyncStatus('live', 'ETALASE LIVE');
+            if (!state.manualGameOpen) showCatalogView();
+          }
+
           if (document.getElementById('adminModal').classList.contains('open')) {
             renderAdmin();
           }
-          setSyncStatus('live', 'Live Sheets');
           if (showNotify) showToast('Data berhasil disinkronkan!');
         } else {
           throw new Error(data.message || 'Respon tidak valid');
         }
       } catch (err) {
-        setSyncStatus('offline', 'Cache Lokal');
-        if (showNotify) showToast('Gagal sync: ' + err.message);
+        setSyncStatus('offline', 'MODE OFFLINE');
+        if (!state.products.length) {
+          showMaintenanceView('offline');
+        }
+        if (showNotify) showToast('Server belum merespon, coba lagi sebentar.');
       }
     }
 
@@ -1180,12 +1146,11 @@
 
       const avatarWrap = document.getElementById('avatarWrap');
       if (s.avatar_url && s.avatar_url.trim()) {
-        avatarWrap.innerHTML = `<img src="${escapeHtml(normalizeUrl(s.avatar_url))}" alt="Avatar" onerror="this.parentElement.innerHTML=KARIMUN_SIDE_SVG" />`;
+        avatarWrap.innerHTML = `<img src="${escapeHtml(normalizeUrl(s.avatar_url))}" referrerpolicy="no-referrer" alt="Avatar" onerror="this.parentElement.innerHTML=KARIMUN_SIDE_SVG" />`;
       } else {
         avatarWrap.innerHTML = KARIMUN_SIDE_SVG;
       }
 
-      // Social Links: Facebook -> Instagram -> TikTok -> YouTube
       const socials = [];
       if (s.facebook && s.facebook.trim()) {
         socials.push(`<a href="${escapeHtml(normalizeUrl(s.facebook))}" target="_blank" rel="noopener" class="nb-btn social-btn social-fb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>`);
@@ -1201,7 +1166,6 @@
       }
       document.getElementById('socialRow').innerHTML = socials.join('');
 
-      // WhatsApp Float
       const waBtn = document.getElementById('waFloat');
       const waNum = String(s.whatsapp || '').replace(/\D/g, '');
       if (waNum) {
@@ -1216,15 +1180,12 @@
       const pinned = state.products.filter(p => p.aktif !== false && p.pinned);
       const sec = document.getElementById('pinnedSection');
       const list = document.getElementById('pinnedList');
-      if (!pinned.length) {
-        sec.classList.add('hidden');
-        return;
-      }
+      if (!pinned.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
       list.innerHTML = pinned.map(p => `
         <div class="nb-box pinned-card" onclick="openDetail('${escapeHtml(p.id)}')">
           <div class="pinned-thumb">
-            ${p.foto ? `<img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nama)}" loading="lazy" />` : `<span style="font-size:28px;">📦</span>`}
+            ${p.foto ? `<img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" loading="lazy" onerror="this.outerHTML='<span style=font-size:28px>📦</span>'" />` : `<span style="font-size:28px;">📦</span>`}
             <span class="num-badge">#${escapeHtml(p.nomor)}</span>
           </div>
           <div style="font-size:13px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(p.nama)}</div>
@@ -1237,7 +1198,6 @@
       const active = state.products.filter(p => p.aktif !== false);
       const cats = ['Semua', ...new Set(active.map(p => p.kategori).filter(Boolean))];
       if (!cats.includes(state.category)) state.category = 'Semua';
-
       document.getElementById('catTabs').innerHTML = cats.map(c => `
         <button class="cat-tab ${state.category === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>
       `).join('');
@@ -1269,7 +1229,7 @@
       container.innerHTML = filtered.map(p => `
         <article class="nb-box product-card">
           <div class="prod-thumb" onclick="openDetail('${escapeHtml(p.id)}')">
-            ${p.foto ? `<img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nama)}" loading="lazy" />` : `<span style="font-size:30px;">📦</span>`}
+            ${p.foto ? `<img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" loading="lazy" onerror="this.outerHTML='<span style=font-size:30px>📦</span>'" />` : `<span style="font-size:30px;">📦</span>`}
             <span class="num-badge">#${escapeHtml(p.nomor)}</span>
           </div>
           <div class="prod-body">
@@ -1307,7 +1267,6 @@
     function openDetail(id) {
       const p = state.products.find(x => x.id === id);
       if (!p) return;
-
       const shopeeUrl = normalizeUrl(p.link_shopee);
       const tiktokUrl = normalizeUrl(p.link_tiktok);
 
@@ -1317,7 +1276,7 @@
           <div style="font-size:17px;font-weight:900;margin-top:2px;">${escapeHtml(p.nama)}</div>
           ${p.harga ? `<div style="font-size:14px;font-weight:800;margin-top:4px;">Estimasi: ${escapeHtml(formatPrice(p.harga))}</div>` : ''}
         </div>
-        ${p.foto ? `<div style="margin-bottom:12px;border:2.5px solid var(--border);border-radius:12px;overflow:hidden;max-height:240px;display:flex;justify-content:center;background:#fff;"><img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nama)}" style="max-width:100%;max-height:240px;object-fit:contain;" /></div>` : ''}
+        ${p.foto ? `<div style="margin-bottom:12px;border:2.5px solid var(--border);border-radius:12px;overflow:hidden;max-height:260px;display:flex;justify-content:center;background:#fff;"><img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" style="max-width:100%;max-height:260px;object-fit:contain;" /></div>` : ''}
         ${p.catatan ? `<div class="mint-box"><strong>Catatan / Review:</strong><br/>${escapeHtml(p.catatan)}</div>` : ''}
         ${shopeeUrl ? `
           <div class="form-label">Link Shopee</div>
@@ -1341,11 +1300,7 @@
 
     function trackClick(id, platform) {
       const p = state.products.find(x => x.id === id);
-      if (p) {
-        p.klik = (Number(p.klik) || 0) + 1;
-        saveCache();
-      }
-      if (!DEFAULT_GAS_URL) return;
+      if (p) { p.klik = (Number(p.klik) || 0) + 1; saveCache(); }
       try {
         fetch(DEFAULT_GAS_URL, {
           method: 'POST',
@@ -1364,7 +1319,7 @@
       }
     }
 
-    // ==================== MODAL & ADMIN ====================
+    // ==================== MODAL, ADMIN & IMAGE UPLOAD ====================
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -1377,8 +1332,20 @@
       });
     }
 
+    function updatePreview(inputId, previewId) {
+      const url = document.getElementById(inputId).value.trim();
+      const box = document.getElementById(previewId);
+      if (!url) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <img src="${escapeHtml(normalizeUrl(url))}" referrerpolicy="no-referrer" alt="Preview" onerror="this.style.opacity=0.3" />
+        <div style="font-size:12px;font-weight:800;min-width:0;flex:1;">
+          <div>✅ Foto siap disimpan</div>
+          <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(url)}</div>
+        </div>`;
+    }
+
     function renderAdmin() {
-      // List Produk
       document.getElementById('adminProductList').innerHTML = state.products.map(p => `
         <div class="admin-prod-item">
           <div style="min-width:0;flex:1;">
@@ -1386,7 +1353,7 @@
               #${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}
             </div>
             <div style="font-size:11.5px;color:var(--muted);">
-              ${escapeHtml(p.kategori || '-')} • ${p.klik || 0} klik • ${p.aktif !== false ? 'Aktif' : 'Nonaktif'}
+              ${escapeHtml(p.kategori || '-')} • ${p.klik || 0} klik • ${p.foto ? '🖼️ Ada foto' : 'Tanpa foto'}
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -1396,7 +1363,6 @@
         </div>
       `).join('') || '<div class="empty-state">Belum ada produk.</div>';
 
-      // Statistik
       const totalKlik = state.products.reduce((acc, p) => acc + (Number(p.klik) || 0), 0);
       const aktifCount = state.products.filter(p => p.aktif !== false).length;
       document.getElementById('statTotalProd').textContent = state.products.length;
@@ -1419,11 +1385,12 @@
           </div>`;
       }).join('');
 
-      // Pengaturan
       const s = state.settings;
+      document.getElementById('setMaint').checked = isTrue(s.maintenance_mode);
       document.getElementById('setBrand').value = s.brand_name || '';
       document.getElementById('setBio').value = s.bio || '';
       document.getElementById('setAvatar').value = s.avatar_url || '';
+      updatePreview('setAvatar', 'setAvatarPreview');
       document.getElementById('setWa').value = s.whatsapp || '';
       document.getElementById('setFb').value = s.facebook || '';
       document.getElementById('setIg').value = s.instagram || '';
@@ -1446,6 +1413,7 @@
       document.getElementById('pfHarga').value = p ? (p.harga || '') : '';
       document.getElementById('pfCatatan').value = p ? (p.catatan || '') : '';
       document.getElementById('pfFoto').value = p ? (p.foto || '') : '';
+      updatePreview('pfFoto', 'pfFotoPreview');
       document.getElementById('pfShopee').value = p ? (p.link_shopee || '') : '';
       document.getElementById('pfTiktok').value = p ? (p.link_tiktok || '') : '';
       document.getElementById('pfPinned').checked = p ? Boolean(p.pinned) : false;
@@ -1467,12 +1435,20 @@
       }
     }
 
-    async function handleImageUpload(input, targetInputId) {
+    async function handleImageUpload(input, targetInputId, previewId, labelId, saveBtnId) {
       const file = input.files && input.files[0];
       if (!file) return;
-      showToast('Mengompres & mengunggah foto...');
+
+      state.isUploading = true;
+      const lbl = document.getElementById(labelId);
+      const saveBtn = document.getElementById(saveBtnId);
+      const origSaveText = saveBtn.textContent;
+      if (lbl) lbl.querySelector('span').textContent = 'Uploading...';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Menunggu upload foto...'; }
+
+      showToast('Mengunggah foto ke Google Drive...');
       try {
-        const base64 = await compressImage(file, 1000, 0.8);
+        const base64 = await compressImage(file, 900, 0.8);
         const res = await gasPost({
           action: 'uploadImage',
           pin: state.adminPin,
@@ -1481,10 +1457,14 @@
           fileName: 'img_' + Date.now() + '.jpg'
         });
         document.getElementById(targetInputId).value = res.url;
-        showToast('Foto berhasil diunggah ke Drive!');
+        updatePreview(targetInputId, previewId);
+        showToast('Foto selesai diunggah! Klik Simpan.');
       } catch (err) {
         showToast('Upload gagal: ' + err.message);
       } finally {
+        state.isUploading = false;
+        if (lbl) lbl.querySelector('span').textContent = 'Upload';
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = origSaveText; }
         input.value = '';
       }
     }
@@ -1510,6 +1490,241 @@
       });
     }
 
+    // ==================== MINI-GAME: SI KARIMUN KOTAK RUNNER ====================
+    const RunnerGame = (() => {
+      const canvas = document.getElementById('runnerCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const GROUND_Y = 172;
+
+      let rafId = null;
+      let running = false;
+      let gameOver = false;
+      let score = 0;
+      let best = Number(safeStorage.get(HIGHSCORE_KEY)) || 0;
+      let speed = 5.4;
+      let frame = 0;
+      let roadOffset = 0;
+
+      const car = { x: 64, y: GROUND_Y - 46, w: 66, h: 46, vy: 0, jumps: 0 };
+      let obstacles = [];
+      let stars = [];
+
+      document.getElementById('gameBest').textContent = best;
+
+      function reset() {
+        score = 0;
+        speed = 5.4;
+        frame = 0;
+        obstacles = [];
+        stars = [];
+        car.y = GROUND_Y - car.h;
+        car.vy = 0;
+        car.jumps = 0;
+        gameOver = false;
+        running = true;
+        document.getElementById('gameScore').textContent = '0';
+      }
+
+      function jump() {
+        if (!running || gameOver) { reset(); return; }
+        if (car.jumps < 2) {
+          car.vy = -10.8;
+          car.jumps++;
+        }
+      }
+
+      function drawKarimun(x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        // Roof luggage
+        ctx.fillStyle = '#8A9A5B'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+        ctx.fillRect(10, 0, 12, 7); ctx.strokeRect(10, 0, 12, 7);
+        ctx.fillStyle = '#E86A33';
+        ctx.fillRect(24, 1, 10, 6); ctx.strokeRect(24, 1, 10, 6);
+        ctx.fillStyle = '#FFD600';
+        ctx.beginPath(); ctx.arc(39, 4, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Roof rack
+        ctx.fillStyle = '#2A2A2A';
+        ctx.fillRect(8, 7, 36, 4); ctx.strokeRect(8, 7, 36, 4);
+        // Car body
+        ctx.fillStyle = '#1E2022';
+        ctx.beginPath();
+        ctx.moveTo(4, 12); ctx.lineTo(44, 12); ctx.lineTo(52, 23);
+        ctx.lineTo(64, 25); ctx.lineTo(64, 38); ctx.lineTo(4, 38); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Windows
+        ctx.fillStyle = '#7DD3FC';
+        ctx.fillRect(8, 15, 10, 11); ctx.strokeRect(8, 15, 10, 11);
+        ctx.fillRect(21, 15, 11, 11); ctx.strokeRect(21, 15, 11, 11);
+        ctx.beginPath(); ctx.moveTo(35, 15); ctx.lineTo(42, 15); ctx.lineTo(48, 26); ctx.lineTo(35, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Lights
+        ctx.fillStyle = '#EF4444'; ctx.fillRect(4, 29, 4, 6);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(59, 27, 5, 6);
+        // Wheels
+        [16, 51].forEach(wx => {
+          ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(wx, 39, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#E5E7EB'; ctx.beginPath(); ctx.arc(wx, 39, 3.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function drawObstacle(o) {
+        ctx.save();
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5;
+        if (o.type === 'cone') {
+          ctx.fillStyle = '#F97316';
+          ctx.beginPath();
+          ctx.moveTo(o.x + o.w / 2, o.y);
+          ctx.lineTo(o.x + o.w, o.y + o.h);
+          ctx.lineTo(o.x, o.y + o.h);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFF';
+          ctx.fillRect(o.x + 6, o.y + o.h * 0.5, o.w - 12, 5);
+        } else if (o.type === 'tire') {
+          ctx.fillStyle = '#262626';
+          ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFDF7';
+          ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          // Polisi tidur / speed bump
+          ctx.fillStyle = '#FFD600';
+          ctx.beginPath();
+          ctx.arc(o.x + o.w / 2, o.y + o.h, o.w / 2, Math.PI, 0);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawStar(st) {
+        ctx.save();
+        ctx.translate(st.x, st.y);
+        ctx.fillStyle = '#FFD600'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * 10, -Math.sin((18 + i * 72) * Math.PI / 180) * 10);
+          ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * 4.5, -Math.sin((54 + i * 72) * Math.PI / 180) * 4.5);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+        // Sky grid
+        ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(17,17,17,0.06)'; ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GROUND_Y); ctx.stroke(); }
+        for (let gy = 0; gy < GROUND_Y; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+        // Road
+        ctx.fillStyle = '#262626'; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
+
+        // Dashed road lines
+        ctx.fillStyle = '#FFD600';
+        for (let rx = -roadOffset; rx < W; rx += 56) {
+          ctx.fillRect(rx, GROUND_Y + 16, 28, 5);
+        }
+
+        if (running && !gameOver) {
+          frame++;
+          speed = Math.min(10.5, 5.4 + frame * 0.0018);
+          roadOffset = (roadOffset + speed) % 56;
+          if (frame % 6 === 0) {
+            score++;
+            document.getElementById('gameScore').textContent = score;
+          }
+
+          // Car physics
+          car.vy += 0.62;
+          car.y += car.vy;
+          if (car.y >= GROUND_Y - car.h) {
+            car.y = GROUND_Y - car.h;
+            car.vy = 0;
+            car.jumps = 0;
+          }
+
+          // Spawn obstacles
+          if (frame % Math.max(52, Math.floor(96 - speed * 4)) === 0) {
+            const types = ['cone', 'tire', 'bump'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            const w = type === 'bump' ? 36 : 26;
+            const h = type === 'bump' ? 18 : 28;
+            obstacles.push({ x: W + 20, y: GROUND_Y - h, w, h, type });
+          }
+
+          // Spawn collectible stars
+          if (frame % 135 === 0) {
+            stars.push({ x: W + 30, y: GROUND_Y - 72 - Math.random() * 40 });
+          }
+
+          // Update obstacles & collision
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const o = obstacles[i];
+            o.x -= speed;
+            if (o.x + o.w < -10) { obstacles.splice(i, 1); continue; }
+            if (
+              car.x + 10 < o.x + o.w - 4 &&
+              car.x + car.w - 10 > o.x + 4 &&
+              car.y + 12 < o.y + o.h &&
+              car.y + car.h - 4 > o.y + 4
+            ) {
+              gameOver = true;
+              if (score > best) {
+                best = score;
+                safeStorage.set(HIGHSCORE_KEY, String(best));
+                document.getElementById('gameBest').textContent = best;
+              }
+            }
+          }
+
+          // Update stars
+          for (let i = stars.length - 1; i >= 0; i--) {
+            const st = stars[i];
+            st.x -= speed;
+            if (st.x < -20) { stars.splice(i, 1); continue; }
+            if (Math.abs((car.x + car.w / 2) - st.x) < 34 && Math.abs((car.y + car.h / 2) - st.y) < 30) {
+              score += 50;
+              document.getElementById('gameScore').textContent = score;
+              stars.splice(i, 1);
+            }
+          }
+        }
+
+        obstacles.forEach(drawObstacle);
+        stars.forEach(drawStar);
+        drawKarimun(car.x, car.y);
+
+        if (!running || gameOver) {
+          ctx.fillStyle = 'rgba(255,253,247,0.82)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#111111';
+          ctx.textAlign = 'center';
+          ctx.font = '900 22px Inter, sans-serif';
+          ctx.fillText(gameOver ? 'NABRAK! SKOR: ' + score : 'SIAP MELAJU?', W / 2, 92);
+          ctx.font = '700 14px Inter, sans-serif';
+          ctx.fillText(gameOver ? 'Tap / Tekan SPASI untuk Main Lagi' : 'Tap Layar / Tekan SPASI untuk Mulai', W / 2, 122);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      canvas.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+      window.addEventListener('keydown', e => {
+        if ((e.code === 'Space' || e.code === 'ArrowUp') && !document.getElementById('maintenanceView').classList.contains('hidden')) {
+          e.preventDefault();
+          jump();
+        }
+      });
+
+      return {
+        startLoop() { if (!rafId) tick(); },
+        stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+      };
+    })();
+
     // ==================== EVENT LISTENERS ====================
     document.getElementById('searchInput').addEventListener('input', e => {
       state.search = e.target.value;
@@ -1524,6 +1739,17 @@
       renderProducts();
     });
 
+    document.getElementById('btnPlayGame').addEventListener('click', () => {
+      state.manualGameOpen = true;
+      showMaintenanceView('fun');
+    });
+
+    document.getElementById('btnCloseGameView').addEventListener('click', () => showCatalogView());
+    document.getElementById('btnReconnect').addEventListener('click', () => {
+      state.manualGameOpen = false;
+      syncFromServer(true);
+    });
+
     document.getElementById('btnTheme').addEventListener('click', () => {
       const isDark = document.body.classList.toggle('dark');
       safeStorage.set('karimun_dark', isDark ? '1' : '0');
@@ -1531,18 +1757,13 @@
 
     document.getElementById('btnShare').addEventListener('click', () => {
       const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: state.settings.brand_name, url }).catch(() => {});
-      } else {
-        copyText(url);
-      }
+      if (navigator.share) navigator.share({ title: state.settings.brand_name, url }).catch(() => {});
+      else copyText(url);
     });
 
     document.getElementById('btnAdmin').addEventListener('click', () => {
-      if (state.adminPin) {
-        renderAdmin();
-        openModal('adminModal');
-      } else {
+      if (state.adminPin) { renderAdmin(); openModal('adminModal'); }
+      else {
         document.getElementById('pinInput').value = '';
         openModal('pinModal');
         setTimeout(() => document.getElementById('pinInput').focus(), 100);
@@ -1553,8 +1774,7 @@
       const pin = document.getElementById('pinInput').value.trim();
       if (!pin) return showToast('Masukkan PIN dulu!');
       const btn = document.getElementById('btnPinSubmit');
-      btn.textContent = 'CEK...';
-      btn.disabled = true;
+      btn.textContent = 'CEK...'; btn.disabled = true;
       try {
         await gasPost({ action: 'verifyPin', pin });
         state.adminPin = pin;
@@ -1564,8 +1784,7 @@
       } catch (err) {
         showToast('PIN salah atau gagal terhubung!');
       } finally {
-        btn.textContent = 'MASUK';
-        btn.disabled = false;
+        btn.textContent = 'MASUK'; btn.disabled = false;
       }
     });
 
@@ -1579,17 +1798,15 @@
       document.getElementById('setAccentHex').value = e.target.value.toUpperCase();
     });
     document.getElementById('setAccentHex').addEventListener('input', e => {
-      if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
-        document.getElementById('setAccent').value = e.target.value;
-      }
+      if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) document.getElementById('setAccent').value = e.target.value;
     });
 
     document.getElementById('btnSaveProduct').addEventListener('click', async () => {
+      if (state.isUploading) return showToast('Tunggu upload foto selesai dulu!');
       const nama = document.getElementById('pfNama').value.trim();
       if (!nama) return showToast('Nama produk wajib diisi!');
       const btn = document.getElementById('btnSaveProduct');
-      btn.textContent = 'Menyimpan...';
-      btn.disabled = true;
+      btn.textContent = 'Menyimpan...'; btn.disabled = true;
 
       const product = {
         id: document.getElementById('pfId').value.trim(),
@@ -1610,30 +1827,24 @@
         const res = await gasPost({ action: 'saveProduct', pin: state.adminPin, product });
         product.id = res.product.id;
         const idx = state.products.findIndex(x => x.id === product.id);
-        if (idx >= 0) {
-          product.klik = state.products[idx].klik || 0;
-          state.products[idx] = product;
-        } else {
-          product.klik = 0;
-          state.products.push(product);
-        }
+        if (idx >= 0) { product.klik = state.products[idx].klik || 0; state.products[idx] = product; }
+        else { product.klik = 0; state.products.push(product); }
         saveCache();
         renderAll();
         renderAdmin();
         closeModal('prodFormModal');
-        showToast('Produk tersimpan ke Google Sheets!');
+        showToast('Produk tersimpan!');
       } catch (err) {
         showToast('Gagal simpan: ' + err.message);
       } finally {
-        btn.textContent = 'Simpan Produk';
-        btn.disabled = false;
+        btn.textContent = 'Simpan Produk'; btn.disabled = false;
       }
     });
 
     document.getElementById('btnSaveSettings').addEventListener('click', async () => {
+      if (state.isUploading) return showToast('Tunggu upload foto selesai dulu!');
       const btn = document.getElementById('btnSaveSettings');
-      btn.textContent = 'Menyimpan...';
-      btn.disabled = true;
+      btn.textContent = 'Menyimpan...'; btn.disabled = true;
 
       const newSettings = {
         brand_name: document.getElementById('setBrand').value.trim(),
@@ -1645,7 +1856,8 @@
         tiktok: document.getElementById('setTt').value.trim(),
         youtube: document.getElementById('setYt').value.trim(),
         accent_color: document.getElementById('setAccentHex').value.trim() || '#FFD600',
-        drive_folder_id: document.getElementById('setDriveFolder').value.trim()
+        drive_folder_id: document.getElementById('setDriveFolder').value.trim(),
+        maintenance_mode: document.getElementById('setMaint').checked ? 'TRUE' : 'FALSE'
       };
 
       const newPin = document.getElementById('setNewPin').value.trim();
@@ -1658,12 +1870,18 @@
         state.settings = { ...state.settings, ...newSettings };
         saveCache();
         renderHeader();
-        showToast('Pengaturan tersimpan ke Google Sheets!');
+        if (isTrue(state.settings.maintenance_mode)) {
+          setSyncStatus('offline', 'PERBAIKAN');
+          showMaintenanceView('maintenance');
+        } else {
+          setSyncStatus('live', 'ETALASE LIVE');
+          showCatalogView();
+        }
+        showToast('Pengaturan tersimpan!');
       } catch (err) {
         showToast('Gagal simpan: ' + err.message);
       } finally {
-        btn.textContent = 'Simpan Semua Pengaturan';
-        btn.disabled = false;
+        btn.textContent = 'Simpan Semua Pengaturan'; btn.disabled = false;
       }
     });
 
