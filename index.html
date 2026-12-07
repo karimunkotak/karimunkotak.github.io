@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Si Karimun Kotak — Katalog Racun & Aksesoris Pro</title>
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: 'var(--accent)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent: #FFD600;
+      --brutal-border: #111111;
+      --brutal-shadow: #111111;
+      --grid-line: #E8E4D9;
+    }
+
+    .dark {
+      --brutal-border: #F5F5F5;
+      --brutal-shadow: #FFD600;
+      --grid-line: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Background Kertas Grid #FFFDF7 (24px x 24px) */
+    body {
+      background-color: #FFFDF7;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .dark body {
+      background-color: #121212;
+    }
+
+    /* Utilitas Neo-Brutalism */
+    .nb-card {
+      border: 2.5px solid var(--brutal-border);
+      box-shadow: 4px 4px 0px var(--brutal-shadow);
+    }
+
+    .nb-card-lg {
+      border: 3px solid var(--brutal-border);
+      box-shadow: 6px 6px 0px var(--brutal-shadow);
+    }
+
+    .nb-btn {
+      border: 2.5px solid var(--brutal-border);
+      box-shadow: 4px 4px 0px var(--brutal-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--brutal-shadow);
+    }
+
+    .nb-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .nb-input {
+      border: 2.5px solid var(--brutal-border);
+      box-shadow: 3px 3px 0px var(--brutal-shadow);
+    }
+
+    .nb-input:focus {
+      outline: none;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--brutal-shadow);
+    }
+
+    .nb-dashed {
+      border-top: 2px dashed var(--brutal-border);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.18s ease-out forwards; }
+  </style>
+</head>
+<body class="text-[#111111] dark:text-neutral-100 font-sans antialiased min-h-screen flex justify-center pb-24">
+
+  <!-- Container Utama Mobile-First -->
+  <div class="w-full max-w-[560px] px-3.5 sm:px-5 pt-4 flex flex-col gap-5">
+
+    <!-- ==================== TOP ACTION BAR ==================== -->
+    <header class="flex items-center justify-between gap-2">
+      <!-- Badge Status Aktif -->
+      <div class="nb-card bg-accent text-[#111111] px-3 py-1.5 rounded-full flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#111111] animate-pulse"></span>
+        <span class="font-display text-[11px] sm:text-xs font-bold tracking-wide uppercase">KATALOG RACUN AKTIF</span>
+      </div>
+
+      <!-- Tombol Aksi Kanan (Inline SVG) -->
+      <div class="flex items-center gap-2">
+        <button id="btn-share" type="button" title="Bagikan Link Katalog" class="nb-btn bg-white dark:bg-neutral-900 p-2 rounded-xl text-[#111111] dark:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button id="btn-theme" type="button" title="Ganti Tema Terang/Gelap" class="nb-btn bg-white dark:bg-neutral-900 p-2 rounded-xl text-[#111111] dark:text-white">
+          <span id="theme-icon-wrap"></span>
+        </button>
+        <button id="btn-admin-lock" type="button" title="Panel Admin" class="nb-btn bg-white dark:bg-neutral-900 p-2 rounded-xl text-[#111111] dark:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== KARTU PROFIL ==================== -->
+    <section class="nb-card-lg bg-white dark:bg-neutral-900 rounded-3xl p-5 text-center">
+      <!-- Avatar -->
+      <div class="relative inline-block mb-3">
+        <div class="nb-card w-24 h-24 rounded-2xl overflow-hidden bg-accent mx-auto flex items-center justify-center">
+          <img id="profile-avatar" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
+          <!-- Fallback SVG Mobil Kotak -->
+          <div id="profile-avatar-fallback" class="w-full h-full flex items-center justify-center text-[#111111]">
+            <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="22" width="48" height="22" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+              <path d="M14 22L19 12H45L50 22" fill="#D6F5F3" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="19" y="15" width="26" height="5" rx="1.5" fill="#111111" fill-opacity="0.15"/>
+              <circle cx="19" cy="44" r="5.5" fill="#111111"/>
+              <circle cx="45" cy="44" r="5.5" fill="#111111"/>
+              <rect x="13" y="29" width="7" height="4.5" rx="1.5" fill="#FF5722" stroke="#111111" stroke-width="1.5"/>
+              <rect x="44" y="29" width="7" height="4.5" rx="1.5" fill="#FF5722" stroke="#111111" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nama Brand & Verified -->
+      <div class="flex items-center justify-center gap-1.5">
+        <h1 id="profile-name" class="font-display text-2xl font-bold tracking-tight">Si Karimun Kotak</h1>
+        <span title="Terverifikasi" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent border-2 border-[#111111] text-[#111111]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <p id="profile-bio" class="text-sm font-medium text-neutral-700 dark:text-neutral-300 mt-2.5 leading-relaxed max-w-md mx-auto">
+        Katalog Racun & Aksesoris Harian Karimun Kotak 🚗✨ Ketik nomor barang dari video di kolom cari ya!
+      </p>
+
+      <!-- Garis Putus-Putus -->
+      <div class="nb-dashed my-4"></div>
+
+      <!-- Tombol Sosmed -->
+      <div id="profile-socials" class="flex items-center justify-center gap-2 flex-wrap"></div>
+    </section>
+
+    <!-- ==================== SKELETON LOADING ==================== -->
+    <section id="loading-skeleton" class="hidden space-y-3.5">
+      <div class="nb-card bg-white dark:bg-neutral-900 rounded-2xl p-4 animate-pulse space-y-3">
+        <div class="flex gap-3">
+          <div class="w-24 h-24 rounded-xl bg-neutral-200 dark:bg-neutral-800 border-2 border-[#111111]"></div>
+          <div class="flex-1 space-y-2 py-1">
+            <div class="h-4 bg-accent/60 rounded w-1/3"></div>
+            <div class="h-5 bg-neutral-200 dark:bg-neutral-800 rounded w-5/6"></div>
+            <div class="h-4 bg-neutral-200 dark:bg-neutral-800 rounded w-1/2"></div>
+          </div>
+        </div>
+        <div class="h-10 bg-[#D6F5F3]/70 dark:bg-neutral-800 rounded-xl border-2 border-[#111111]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== AREA SOROTAN (PINNED) ==================== -->
+    <section id="pinned-section" class="space-y-2.5 hidden">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="font-display text-sm font-bold uppercase tracking-wide flex items-center gap-1.5">
+          <span>🔥</span> RACUN WAJIB PUNYA
+        </h2>
+        <span class="text-[11px] font-bold uppercase text-neutral-500 dark:text-neutral-400">Geser →</span>
+      </div>
+      <div id="pinned-carousel" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 pt-0.5 px-0.5 snap-x"></div>
+    </section>
+
+    <!-- ==================== PENCARIAN, SWITCHER & KATEGORI ==================== -->
+    <section class="space-y-3">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <span class="text-[#111111] dark:text-neutral-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari nomor racun (01, 02) atau nama barang..."
+            class="nb-input w-full bg-white dark:bg-neutral-900 rounded-xl pl-10 pr-9 py-2.5 text-sm font-semibold placeholder-neutral-400"
+          />
+          <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg bg-neutral-200 dark:bg-neutral-700 text-[#111111] dark:text-white">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Switch List / Grid 2 Kolom -->
+        <div class="nb-card bg-white dark:bg-neutral-900 p-1 rounded-xl flex items-center gap-1 shrink-0">
+          <button id="btn-view-list" type="button" title="Tampilan List Kartu" class="p-2 rounded-lg transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button id="btn-view-grid" type="button" title="Tampilan Grid 2 Kolom" class="p-2 rounded-lg transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Filter Kategori -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 pt-0.5 px-0.5"></div>
+    </section>
+
+    <!-- ==================== DAFTAR KATALOG PRODUK ==================== -->
+    <main class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 id="catalog-heading" class="font-display text-sm font-bold uppercase tracking-wide">SEMUA KATALOG</h2>
+        <span id="product-count" class="nb-card bg-white dark:bg-neutral-900 px-2.5 py-0.5 rounded-lg font-display text-xs font-bold">0 produk</span>
+      </div>
+
+      <div id="product-container" class="space-y-3.5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden nb-card bg-white dark:bg-neutral-900 rounded-2xl p-8 text-center">
+        <div class="nb-card w-12 h-12 rounded-xl bg-accent text-[#111111] flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+        <h3 class="font-display text-base font-bold">Barang Tidak Ditemukan!</h3>
+        <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Coba ketik nomor lain (misal: 01) atau reset pencarian.</p>
+        <button id="btn-reset-filters" type="button" class="nb-btn mt-4 px-4 py-2 rounded-xl bg-accent text-[#111111] font-display text-xs font-bold uppercase">
+          Tampilkan Semua
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="pt-4 pb-6 text-center">
+      <div class="nb-dashed mb-4"></div>
+      <p class="font-display text-xs font-bold">
+        © <span id="footer-brand">Si Karimun Kotak</span> • Katalog Afiliasi Pro
+      </p>
+      <p class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mt-1">
+        Harga & stok mengikuti promo terbaru di marketplace.
+      </p>
+    </footer>
+  </div>
+
+
+  <!-- ==================== FLOATING BUTTON: BUTUH BANTUAN? ==================== -->
+  <a id="floating-wa-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+     class="nb-btn fixed bottom-5 right-4 sm:right-6 z-30 bg-[#114B3A] text-white px-4 py-3 rounded-full flex items-center gap-2 font-display text-xs sm:text-sm font-bold tracking-wide">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Butuh Bantuan?</span>
+  </a>
+
+
+  <!-- ==================== MODAL DETAIL PRODUK ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 p-2 sm:p-4">
+    <div class="nb-card-lg w-full max-w-[480px] bg-white dark:bg-neutral-900 rounded-2xl max-h-[90vh] flex flex-col animate-pop overflow-hidden">
+      <div class="flex items-start justify-between p-4 pb-3 border-b-2 border-[#111111] dark:border-neutral-700">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <h3 class="font-display text-lg font-bold leading-tight">Detail Produk Racun</h3>
+        </div>
+        <button type="button" onclick="closeModal('detail-modal')" class="nb-btn bg-white dark:bg-neutral-800 w-9 h-9 rounded-lg flex items-center justify-center text-[#111111] dark:text-white shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="detail-content" class="p-4 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL LOGIN PIN ADMIN ==================== -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="nb-card-lg w-full max-w-xs bg-white dark:bg-neutral-900 rounded-2xl p-5 text-center animate-pop">
+      <div class="nb-card w-12 h-12 rounded-xl bg-accent text-[#111111] flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <h3 class="font-display text-lg font-bold">Masuk Panel Admin</h3>
+      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Masukkan PIN untuk edit katalog & cek statistik.</p>
+
+      <form id="pin-form" class="mt-4 space-y-3">
+        <input
+          type="password"
+          id="pin-input"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="••••"
+          class="nb-input w-full text-center font-display text-2xl tracking-[0.5em] font-bold py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-neutral-800"
+        />
+        <p id="pin-error" class="text-xs font-bold text-rose-600 hidden">PIN salah! Coba lagi ya.</p>
+        <div class="bg-[#D6F5F3] text-[#111111] border-2 border-[#111111] rounded-lg py-1.5 px-2 text-[11px] font-bold">
+          PIN Default: <span class="underline">1234</span>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('pin-modal')" class="nb-btn flex-1 py-2.5 rounded-xl bg-white dark:bg-neutral-800 font-display text-xs font-bold uppercase">
+            Batal
+          </button>
+          <button type="submit" id="btn-verify-pin" class="nb-btn flex-1 py-2.5 rounded-xl bg-accent text-[#111111] font-display text-xs font-bold uppercase">
+            Masuk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== PANEL ADMIN (FULLSCREEN OVERLAY) ==================== -->
+  <div id="admin-panel" class="fixed inset-0 z-40 hidden overflow-y-auto bg-[#FFFDF7] dark:bg-[#121212]" style="background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 24px 24px;">
+    <div class="w-full max-w-[600px] mx-auto px-3.5 sm:px-5 py-4 space-y-4">
+
+      <!-- Header Admin -->
+      <div class="nb-card bg-white dark:bg-neutral-900 rounded-2xl p-3.5 flex items-center justify-between sticky top-3 z-20">
+        <div class="flex items-center gap-2.5">
+          <div class="nb-card w-9 h-9 rounded-xl bg-accent text-[#111111] flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <div>
+            <h2 class="font-display text-sm font-bold uppercase leading-tight">Panel Admin Pro</h2>
+            <p id="admin-mode-indicator" class="text-[11px] font-bold text-neutral-500 dark:text-neutral-400">Mode Lokal</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminPanel()" class="nb-btn bg-[#D6F5F3] text-[#111111] px-3 py-1.5 rounded-xl font-display text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Lihat Web</span>
+        </button>
+      </div>
+
+      <!-- Navigasi 3 Tab Admin -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="switchAdminTab('stats')" id="tab-btn-stats" class="nb-btn py-2.5 rounded-xl font-display text-xs font-bold uppercase">Statistik</button>
+        <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="nb-btn py-2.5 rounded-xl font-display text-xs font-bold uppercase">Produk</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="nb-btn py-2.5 rounded-xl font-display text-xs font-bold uppercase">Pengaturan</button>
+      </div>
+
+      <!-- TAB 1: STATISTIK -->
+      <div id="admin-tab-stats" class="space-y-4">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="nb-card bg-white dark:bg-neutral-900 p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase text-neutral-500">Produk</p>
+            <p id="stat-total-products" class="font-display text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="nb-card bg-accent text-[#111111] p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase">Total Klik</p>
+            <p id="stat-total-clicks" class="font-display text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="nb-card bg-[#D6F5F3] text-[#111111] p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase">Aktif</p>
+            <p id="stat-active-products" class="font-display text-2xl font-bold mt-1">0</p>
+          </div>
+        </div>
+
+        <div class="nb-card bg-white dark:bg-neutral-900 p-4 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wide">Top Produk Paling Banyak Diklik</h3>
+            <button type="button" onclick="syncFromServer(true)" class="text-xs font-bold underline flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+          <div class="nb-dashed"></div>
+          <div id="stat-leaderboard" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: KELOLA PRODUK -->
+      <div id="admin-tab-products" class="hidden space-y-4">
+        <button type="button" onclick="openProductForm()" class="nb-btn w-full py-3 rounded-2xl bg-accent text-[#111111] font-display text-sm font-bold uppercase flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Tambah Produk Baru</span>
+        </button>
+
+        <div id="admin-product-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: PENGATURAN & SYNC -->
+      <div id="admin-tab-settings" class="hidden space-y-4">
+        <!-- Integrasi Google Sheets -->
+        <div class="nb-card bg-[#D6F5F3] text-[#111111] p-4 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wide">Integrasi Google Sheets</h3>
+            <span id="sync-status-badge" class="border-2 border-[#111111] bg-white px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase">Mode Lokal</span>
+          </div>
+          <p class="text-xs font-medium leading-relaxed">Tempel URL Web App Google Apps Script di bawah ini agar semua data produk, foto Drive, dan klik tersimpan online di Google Sheets.</p>
+          <input type="url" id="set-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="nb-input w-full px-3 py-2 text-xs font-semibold rounded-xl bg-white text-[#111111]">
+          <button type="button" id="btn-test-sync" onclick="testAndSyncGas()" class="nb-btn w-full bg-accent text-[#111111] py-2.5 rounded-xl font-display text-xs font-bold uppercase flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Tes & Sinkronisasi Sekarang</span>
+          </button>
+        </div>
+
+        <!-- Profil & Sosmed -->
+        <div class="nb-card bg-white dark:bg-neutral-900 p-4 rounded-2xl space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wide">Profil & Branding</h3>
+          <div class="nb-dashed"></div>
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1">Nama Toko / Brand</label>
+              <input type="text" id="set-name" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Bio Singkat</label>
+              <textarea id="set-bio" rows="2" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Foto Profil (URL atau Upload)</label>
+              <div class="flex gap-2">
+                <input type="text" id="set-avatar" placeholder="Tempel URL atau upload..." class="nb-input flex-1 px-3 py-2 text-xs font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+                <label class="nb-btn bg-accent text-[#111111] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center shrink-0">
+                  Upload
+                  <input type="file" accept="image/*" onchange="handleAvatarUpload(this)" class="hidden">
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nomor WA Bantuan (Format: 628xxx)</label>
+              <input type="text" id="set-wa" placeholder="6281234567890" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Link Instagram</label>
+                <input type="url" id="set-ig" class="nb-input w-full px-2.5 py-2 text-xs font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Link TikTok</label>
+                <input type="url" id="set-tiktok" class="nb-input w-full px-2.5 py-2 text-xs font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Link YouTube</label>
+                <input type="url" id="set-yt" class="nb-input w-full px-2.5 py-2 text-xs font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Google Drive Folder ID (Opsional untuk Foto)</label>
+              <input type="text" id="set-drive-folder" placeholder="Kosongkan untuk folder otomatis" class="nb-input w-full px-3 py-2 text-xs font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tema & Keamanan -->
+        <div class="nb-card bg-white dark:bg-neutral-900 p-4 rounded-2xl space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wide">Tema & Keamanan</h3>
+          <div class="nb-dashed"></div>
+          <div>
+            <label class="block text-xs font-bold mb-2">Warna Aksen Utama (Preset & Custom)</label>
+            <div class="grid grid-cols-4 gap-2 mb-2.5">
+              <button type="button" onclick="selectAccent('#FFD600')" data-color="#FFD600" class="accent-choice nb-btn py-2 rounded-xl bg-[#FFD600] text-[#111111] font-display text-xs font-bold">Kuning</button>
+              <button type="button" onclick="selectAccent('#7CE8D8')" data-color="#7CE8D8" class="accent-choice nb-btn py-2 rounded-xl bg-[#7CE8D8] text-[#111111] font-display text-xs font-bold">Mint</button>
+              <button type="button" onclick="selectAccent('#FF8A65')" data-color="#FF8A65" class="accent-choice nb-btn py-2 rounded-xl bg-[#FF8A65] text-[#111111] font-display text-xs font-bold">Coral</button>
+              <button type="button" onclick="selectAccent('#7DD3FC')" data-color="#7DD3FC" class="accent-choice nb-btn py-2 rounded-xl bg-[#7DD3FC] text-[#111111] font-display text-xs font-bold">Biru</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="color" id="set-accent-picker" value="#FFD600" oninput="selectAccent(this.value)" class="nb-card w-11 h-10 rounded-xl cursor-pointer bg-white p-0.5">
+              <input type="text" id="set-accent-hex" value="#FFD600" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) selectAccent(this.value)" class="nb-input flex-1 px-3 py-2 text-xs font-display font-bold uppercase rounded-xl bg-[#FFFDF7] dark:bg-neutral-800" placeholder="#FFD600">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Ganti PIN Admin (Opsional)</label>
+            <input type="password" id="set-pin" inputmode="numeric" maxlength="12" placeholder="Kosongkan jika tidak ingin ubah PIN" class="nb-input w-full px-3 py-2 text-sm font-bold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+          </div>
+        </div>
+
+        <button type="button" id="btn-save-settings" onclick="saveSettings()" class="nb-btn w-full py-3 rounded-2xl bg-accent text-[#111111] font-display text-sm font-bold uppercase">
+          Simpan Semua Pengaturan
+        </button>
+
+        <!-- Backup Export / Import / Reset -->
+        <div class="grid grid-cols-3 gap-2 pt-1 pb-6">
+          <button type="button" onclick="exportDataJSON()" class="nb-btn py-2.5 rounded-xl bg-white dark:bg-neutral-900 font-display text-xs font-bold flex items-center justify-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export</span>
+          </button>
+          <label class="nb-btn py-2.5 rounded-xl bg-white dark:bg-neutral-900 font-display text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import</span>
+            <input type="file" accept=".json" onchange="importDataJSON(this)" class="hidden">
+          </label>
+          <button type="button" onclick="confirmResetDemo()" class="nb-btn py-2.5 rounded-xl bg-rose-500 text-white font-display text-xs font-bold flex items-center justify-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL FORM TAMBAH / EDIT PRODUK ==================== -->
+  <div id="product-form-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 p-2 sm:p-4">
+    <div class="nb-card-lg w-full max-w-[500px] bg-white dark:bg-neutral-900 rounded-2xl max-h-[92vh] flex flex-col animate-pop overflow-hidden">
+      <div class="flex items-center justify-between p-4 border-b-2 border-[#111111] dark:border-neutral-700">
+        <h3 id="form-modal-title" class="font-display text-base font-bold uppercase">Tambah Produk Baru</h3>
+        <button type="button" onclick="closeModal('product-form-modal')" class="nb-btn bg-white dark:bg-neutral-800 w-8 h-8 rounded-lg flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="product-form" class="p-4 overflow-y-auto space-y-3">
+        <input type="hidden" id="prod-id" />
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">No. Racun *</label>
+            <input type="text" id="prod-number" required placeholder="05" class="nb-input w-full px-3 py-2 text-sm font-bold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold mb-1">Kategori *</label>
+            <input type="text" id="prod-category" list="category-datalist" required placeholder="Eksterior, Interior, dll" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+            <datalist id="category-datalist"></datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Nama Produk *</label>
+          <input type="text" id="prod-name" required placeholder="cth: Lampu LED H4 Terang" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">Estimasi Harga *</label>
+            <input type="text" id="prod-price" required placeholder="Rp 125.000" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Badge Khusus</label>
+            <select id="prod-badge" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+              <option value="">Tanpa Badge</option>
+              <option value="Wajib Punya">Wajib Punya</option>
+              <option value="Dipakai Harian">Dipakai Harian</option>
+              <option value="Terlaris">Terlaris</option>
+              <option value="Ikonik">Ikonik</option>
+              <option value="Promo">Promo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Foto Produk: URL / Upload Galeri -->
+        <div class="nb-card bg-[#FFFDF7] dark:bg-neutral-800 p-3 rounded-xl space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold">Foto Produk</label>
+            <div class="flex gap-1">
+              <button type="button" id="img-tab-url" onclick="switchImgInput('url')" class="px-2 py-1 rounded-lg border-2 border-[#111111] bg-accent text-[#111111] text-[10px] font-bold">URL</button>
+              <button type="button" id="img-tab-file" onclick="switchImgInput('file')" class="px-2 py-1 rounded-lg border-2 border-[#111111] bg-white dark:bg-neutral-900 text-[10px] font-bold">Upload Galeri</button>
+            </div>
+          </div>
+          <div id="img-input-url-wrap">
+            <input type="url" id="prod-image-url" placeholder="https://..." oninput="previewImage(this.value)" class="nb-input w-full px-2.5 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-neutral-900">
+          </div>
+          <div id="img-input-file-wrap" class="hidden space-y-1.5">
+            <input type="file" id="prod-image-file" accept="image/*" onchange="handleFileUpload(this)" class="w-full text-xs font-semibold">
+            <p id="upload-status-text" class="text-[10px] font-bold text-neutral-500">Otomatis dikompresi (max 1000px) & diupload ke Google Drive jika online.</p>
+          </div>
+          <div id="img-preview-box" class="hidden items-center gap-3 pt-1">
+            <img id="img-preview" src="" alt="Preview" class="nb-card w-14 h-14 rounded-lg object-cover">
+            <button type="button" onclick="clearImagePreview()" class="text-xs font-bold text-rose-600 underline">Hapus Foto</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Link Affiliate Shopee</label>
+          <input type="url" id="prod-shopee" placeholder="https://shope.ee/..." class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Link TikTok Shop</label>
+          <input type="url" id="prod-tiktok" placeholder="https://vt.tiktok.com/..." class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Catatan / Review Pemakaian</label>
+          <textarea id="prod-note" rows="2" placeholder="Kenapa barang ini wajib punya?" class="nb-input w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[#FFFDF7] dark:bg-neutral-800"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="prod-pinned" class="w-4 h-4 accent-[#111111]">
+            <span class="text-xs font-bold">Pin ke Sorotan (🔥)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="prod-active" checked class="w-4 h-4 accent-[#111111]">
+            <span class="text-xs font-bold">Status Aktif</span>
+          </label>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('product-form-modal')" class="nb-btn flex-1 py-2.5 rounded-xl bg-white dark:bg-neutral-800 font-display text-xs font-bold uppercase">Batal</button>
+          <button type="submit" id="btn-save-product" class="nb-btn flex-1 py-2.5 rounded-xl bg-accent text-[#111111] font-display text-xs font-bold uppercase">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL KONFIRMASI KUSTOM ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 p-4">
+    <div class="nb-card-lg w-full max-w-xs bg-white dark:bg-neutral-900 rounded-2xl p-5 text-center animate-pop">
+      <div class="nb-card w-11 h-11 rounded-xl bg-rose-500 text-white flex items-center justify-center mx-auto mb-3">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 id="confirm-title" class="font-display text-base font-bold">Konfirmasi</h3>
+      <p id="confirm-msg" class="text-xs font-medium text-neutral-600 dark:text-neutral-300 mt-1.5"></p>
+      <div class="flex gap-2 mt-5">
+        <button type="button" onclick="closeModal('confirm-modal')" class="nb-btn flex-1 py-2.5 rounded-xl bg-white dark:bg-neutral-800 font-display text-xs font-bold uppercase">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="nb-btn flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-display text-xs font-bold uppercase">Ya, Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="nb-card fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-[#111111] font-display text-xs font-bold max-w-[90vw]">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+
+
+  <!-- ==================== JAVASCRIPT APLIKASI (100% ANTI-CRASH) ==================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI & SAFE STORAGE WRAPPER (ANTI SECURITY-ERROR DI IFRAME)
+    // =========================================================================
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec";
+
+    const memStore = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : (key in memStore ? memStore[key] : null);
+        } catch (e) {
+          return key in memStore ? memStore[key] : null;
+        }
+      },
+      setItem(key, value) {
+        memStore[key] = String(value);
+        try {
+          window.localStorage.setItem(key, String(value));
+        } catch (e) {
+          // Fallback diam-diam ke in-memory
+        }
+      },
+      removeItem(key) {
+        delete memStore[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          // Fallback diam-diam
+        }
+      }
+    };
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'nb_karimun_products_v4',
+      SETTINGS: 'nb_karimun_settings_v4',
+      GAS_URL:  'nb_karimun_gas_url_v4',
+      THEME:    'nb_karimun_darkmode_v4',
+      VIEW:     'nb_karimun_viewmode_v4'
+    };
+
+    // Inline SVG Icons untuk elemen dinamis JS
+    const SVG_ICONS = {
+      moon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      sun: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+      instagram: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+      tiktok: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      youtube: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>',
+      bag: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+      copy: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      badgeCheck: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      edit: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
+      trash: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+    };
+
+    const DEFAULT_SETTINGS = {
+      brand_name: 'Si Karimun Kotak',
+      bio: 'Katalog Racun & Aksesoris Harian Karimun Kotak 🚗✨ Ketik nomor barang dari video di kolom cari ya!',
+      avatar_url: '',
+      accent_color: '#FFD600',
+      whatsapp: '6281234567890',
+      instagram: 'https://instagram.com',
+      tiktok: 'https://tiktok.com',
+      youtube: 'https://youtube.com',
+      drive_folder_id: ''
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prd-1',
+        nomor: '01',
+        nama: 'Wiper Frameless Karimun Kotak (Set Depan)',
+        kategori: 'Eksterior',
+        badge: 'Dipakai Harian',
+        harga: '45000',
+        catatan: 'Sapuan halus tanpa bunyi berdecit saat hujan deras. Ukuran 20" & 18" pas banget buat Karimun Kotak.',
+        foto: 'https://placehold.co/400x400/111111/FFD600?text=01+WIPER+FRAMELESS',
+        link_shopee: 'https://shopee.co.id',
+        link_tiktok: 'https://shop.tiktok.com',
+        pinned: true,
+        aktif: true,
+        klik: 168,
+        updated_at: ''
+      },
+      {
+        id: 'prd-2',
+        nomor: '02',
+        nama: 'Switch Fan Thermo Ori/OEM Radiator',
+        kategori: 'Perawatan',
+        badge: 'Wajib Punya',
+        harga: '95000',
+        catatan: 'Bikin kipas radiator nyala lebih cepat, suhu mesin tetap stabil dan adem walau macet-macetan siang hari.',
+        foto: 'https://placehold.co/400x400/114B3A/FFFFFF?text=02+SWITCH+FAN',
+        link_shopee: 'https://shopee.co.id',
+        link_tiktok: 'https://shop.tiktok.com',
+        pinned: true,
+        aktif: true,
+        klik: 245,
+        updated_at: ''
+      },
+      {
+        id: 'prd-3',
+        nomor: '03',
+        nama: 'Stiker Sill Plate Karbon Pintu (Isi 4 Pcs)',
+        kategori: 'Interior',
+        badge: 'Terlaris',
+        harga: '28000',
+        catatan: 'Melindungi pijakan pintu dari baret sepatu sekaligus bikin tampilan kabin makin sporty dan rapi.',
+        foto: 'https://placehold.co/400x400/262626/D6F5F3?text=03+SILL+PLATE+CARBON',
+        link_shopee: 'https://shopee.co.id',
+        link_tiktok: '',
+        pinned: false,
+        aktif: true,
+        klik: 94,
+        updated_at: ''
+      },
+      {
+        id: 'prd-4',
+        nomor: '04',
+        nama: 'Dashcam 70mai A410 Dual Channel',
+        kategori: 'Aksesoris',
+        badge: 'Wajib Punya',
+        harga: '1150000',
+        catatan: 'Rekaman depan-belakang super jernih bahkan malam hari. Plat nomor terbaca jelas buat jaga-jaga di jalan.',
+        foto: 'https://placehold.co/400x400/FF5722/FFFFFF?text=04+DASHCAM+70MAI',
+        link_shopee: 'https://shopee.co.id',
+        link_tiktok: 'https://shop.tiktok.com',
+        pinned: true,
+        aktif: true,
+        klik: 312,
+        updated_at: ''
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI
+    // =========================================================================
+    let products = [];
+    let settings = {};
+    let currentCategory = 'Semua';
+    let searchQuery = '';
+    let viewMode = safeStorage.getItem(STORAGE_KEYS.VIEW) || 'list';
+    let tempAccent = '#FFD600';
+    let loggedInPin = '';
+    let isServerConnected = false;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. HELPER FETCH TIMEOUT & GOOGLE APPS SCRIPT API
+    // =========================================================================
+    function getGasUrl() {
+      const saved = (safeStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim();
+      return saved || (DEFAULT_GAS_URL || '').trim();
+    }
+
+    function hasGasUrl() {
+      return getGasUrl().startsWith('https://script.google.com');
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        return res;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function postToGas(payload, keepalive = false) {
+      const url = getGasUrl();
+      if (!url) throw new Error('URL Google Apps Script belum diatur.');
+
+      const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      };
+
+      if (keepalive) {
+        options.keepalive = true;
+        return fetch(url, options);
+      }
+
+      const res = await fetchWithTimeout(url, options, 8000);
+      if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script (HTTP ' + res.status + ').');
+      const json = await res.json();
+      if (json.status && json.status !== 'ok') {
+        throw new Error(json.message || 'Terjadi kesalahan di server.');
+      }
+      return json;
+    }
+
+    async function syncFromServer(showFeedback = false) {
+      const url = getGasUrl();
+      if (!url) {
+        isServerConnected = false;
+        updateModeIndicators();
+        return false;
+      }
+
+      const hasCache = !!safeStorage.getItem(STORAGE_KEYS.PRODUCTS);
+      if (!hasCache) showSkeleton(true);
+
+      try {
+        const res = await fetchWithTimeout(url, { method: 'GET' }, 8000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data && data.status === 'ok') {
+          isServerConnected = true;
+          if (Array.isArray(data.products)) {
+            products = data.products.map(normalizeProduct);
+            saveProductsToStorage();
+          }
+          if (data.settings && typeof data.settings === 'object') {
+            settings = { ...DEFAULT_SETTINGS, ...data.settings };
+            saveSettingsToStorage();
+          }
+
+          applyAccentColor(settings.accent_color || '#FFD600');
+          renderProfile();
+          renderCategories();
+          renderCatalog();
+          updateModeIndicators();
+
+          const adminPanel = document.getElementById('admin-panel');
+          if (adminPanel && !adminPanel.classList.contains('hidden')) {
+            renderAdminStats();
+            renderAdminProducts();
+            populateSettingsForm();
+          }
+
+          if (showFeedback) showToast('Sinkronisasi Google Sheets berhasil!');
+          return true;
+        } else {
+          throw new Error((data && data.message) || 'Respon server tidak valid');
+        }
+      } catch (err) {
+        isServerConnected = false;
+        updateModeIndicators();
+        if (showFeedback) {
+          showToast('Mode Lokal aktif (Server tidak terjangkau).');
+        }
+        return false;
+      } finally {
+        showSkeleton(false);
+      }
+    }
+
+    function normalizeProduct(p) {
+      return {
+        id: String((p && p.id) || ('prd-' + Date.now())),
+        nomor: String((p && p.nomor) || '00').padStart(2, '0'),
+        nama: String((p && p.nama) || ''),
+        kategori: String((p && p.kategori) || 'Aksesoris'),
+        badge: String((p && p.badge) || ''),
+        harga: (p && p.harga !== undefined && p.harga !== null) ? String(p.harga) : '',
+        catatan: String((p && p.catatan) || ''),
+        foto: String((p && (p.foto || p.foto_url)) || ''),
+        link_shopee: String((p && p.link_shopee) || ''),
+        link_tiktok: String((p && p.link_tiktok) || ''),
+        pinned: p && (p.pinned === true || String(p.pinned).toUpperCase() === 'TRUE'),
+        aktif: !p || p.aktif === undefined ? true : (p.aktif === true || String(p.aktif).toUpperCase() === 'TRUE' || p.aktif === ''),
+        klik: Number((p && p.klik) || 0),
+        updated_at: String((p && p.updated_at) || '')
+      };
+    }
+
+    function formatRupiah(val) {
+      if (val === null || val === undefined || String(val).trim() === '') return 'Cek Harga';
+      const str = String(val).trim();
+      if (/^rp/i.test(str)) return str;
+      const num = Number(str.replace(/[^0-9]/g, ''));
+      if (!isNaN(num) && num > 0 && /^\d[\d.,\s]*$/.test(str)) {
+        return 'Rp ' + num.toLocaleString('id-ID');
+      }
+      return str;
+    }
+
+    function showSkeleton(show) {
+      const skel = document.getElementById('loading-skeleton');
+      const cont = document.getElementById('product-container');
+      if (skel) skel.classList.toggle('hidden', !show);
+      if (cont) cont.classList.toggle('hidden', show);
+    }
+
+    function updateModeIndicators() {
+      const online = hasGasUrl() && isServerConnected;
+      const adminIndicator = document.getElementById('admin-mode-indicator');
+      const syncBadge = document.getElementById('sync-status-badge');
+
+      if (adminIndicator) {
+        adminIndicator.textContent = online ? 'Online (Google Sheets)' : 'Mode Lokal (Demo/Cache)';
+      }
+      if (syncBadge) {
+        syncBadge.textContent = online ? 'Online (Google Sheets)' : 'Mode Lokal';
+        syncBadge.className = online
+          ? 'border-2 border-[#111111] bg-accent text-[#111111] px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase'
+          : 'border-2 border-[#111111] bg-white text-[#111111] px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase';
+      }
+    }
+
+    // =========================================================================
+    // 4. INISIALISASI & LOCAL STORAGE
+    // =========================================================================
+    function initApp() {
+      loadLocalCache();
+      bindStaticEvents();
+      initDarkMode();
+      applyAccentColor(settings.accent_color || '#FFD600');
+      renderProfile();
+      renderCategories();
+      updateViewModeButtons();
+      renderCatalog();
+      updateModeIndicators();
+
+      // Sinkronisasi otomatis ke Google Sheets (aman jika diblokir di preview)
+      if (hasGasUrl()) {
+        syncFromServer(false);
+      }
+    }
+
+    function bindStaticEvents() {
+      const btnShare = document.getElementById('btn-share');
+      if (btnShare) btnShare.addEventListener('click', sharePage);
+
+      const btnTheme = document.getElementById('btn-theme');
+      if (btnTheme) btnTheme.addEventListener('click', toggleDarkMode);
+
+      const btnLock = document.getElementById('btn-admin-lock');
+      if (btnLock) btnLock.addEventListener('click', openPinModal);
+
+      const avatarImg = document.getElementById('profile-avatar');
+      if (avatarImg) avatarImg.addEventListener('error', handleAvatarError);
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.addEventListener('click', clearSearch);
+
+      const btnList = document.getElementById('btn-view-list');
+      if (btnList) btnList.addEventListener('click', () => setViewMode('list'));
+
+      const btnGrid = document.getElementById('btn-view-grid');
+      if (btnGrid) btnGrid.addEventListener('click', () => setViewMode('grid'));
+
+      const btnReset = document.getElementById('btn-reset-filters');
+      if (btnReset) btnReset.addEventListener('click', resetFilters);
+
+      const pinForm = document.getElementById('pin-form');
+      if (pinForm) pinForm.addEventListener('submit', verifyPin);
+
+      const prodForm = document.getElementById('product-form');
+      if (prodForm) prodForm.addEventListener('submit', saveProduct);
+    }
+
+    function loadLocalCache() {
+      try {
+        const savedProducts = safeStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        products = savedProducts ? JSON.parse(savedProducts).map(normalizeProduct) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+        const savedSettings = safeStorage.getItem(STORAGE_KEYS.SETTINGS);
+        settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      } catch (e) {
+        products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      }
+    }
+
+    function saveProductsToStorage() {
+      safeStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    }
+
+    function saveSettingsToStorage() {
+      safeStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    }
+
+    function getCategoryList() {
+      const unique = new Set();
+      products.forEach(p => {
+        if (p.aktif && p.kategori && p.kategori.trim()) unique.add(p.kategori.trim());
+      });
+      return unique.size > 0 ? Array.from(unique) : ['Eksterior', 'Interior', 'Perawatan', 'Aksesoris'];
+    }
+
+    // =========================================================================
+    // 5. DARK MODE & WARNA AKSEN
+    // =========================================================================
+    function initDarkMode() {
+      const isDark = safeStorage.getItem(STORAGE_KEYS.THEME) === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      updateThemeIcon(isDark);
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      updateThemeIcon(isDark);
+    }
+
+    function updateThemeIcon(isDark) {
+      const wrap = document.getElementById('theme-icon-wrap');
+      if (wrap) wrap.innerHTML = isDark ? SVG_ICONS.sun : SVG_ICONS.moon;
+    }
+
+    function applyAccentColor(hex) {
+      const validHex = (hex && hex.startsWith('#')) ? hex : '#FFD600';
+      document.documentElement.style.setProperty('--accent', validHex);
+    }
+
+    // =========================================================================
+    // 6. RENDER HALAMAN PUBLIK
+    // =========================================================================
+    function renderProfile() {
+      const brand = settings.brand_name || 'Si Karimun Kotak';
+      document.title = `${brand} — Katalog Racun & Aksesoris Pro`;
+
+      const nameEl = document.getElementById('profile-name');
+      if (nameEl) nameEl.textContent = brand;
+
+      const footerEl = document.getElementById('footer-brand');
+      if (footerEl) footerEl.textContent = brand;
+
+      const bioEl = document.getElementById('profile-bio');
+      if (bioEl) bioEl.textContent = settings.bio || '';
+
+      const waBtn = document.getElementById('floating-wa-btn');
+      if (waBtn) {
+        const waNum = (settings.whatsapp || '6281234567890').replace(/[^0-9]/g, '');
+        const waText = encodeURIComponent(`Halo ${brand}, saya mau tanya / request link racun barang nih!`);
+        waBtn.href = `https://wa.me/${waNum}?text=${waText}`;
+      }
+
+      const avatarImg = document.getElementById('profile-avatar');
+      const avatarFallback = document.getElementById('profile-avatar-fallback');
+      if (avatarImg && avatarFallback) {
+        if (settings.avatar_url && settings.avatar_url.trim() !== '') {
+          avatarImg.src = settings.avatar_url;
+          avatarImg.classList.remove('hidden');
+          avatarFallback.classList.add('hidden');
+        } else {
+          avatarImg.classList.add('hidden');
+          avatarFallback.classList.remove('hidden');
+        }
+      }
+
+      const socialContainer = document.getElementById('profile-socials');
+      if (socialContainer) {
+        const socialList = [
+          { url: settings.instagram, label: 'Instagram', icon: SVG_ICONS.instagram, bg: 'bg-pink-200 text-[#111111]' },
+          { url: settings.tiktok, label: 'TikTok', icon: SVG_ICONS.tiktok, bg: 'bg-[#111111] text-white' },
+          { url: settings.youtube, label: 'YouTube', icon: SVG_ICONS.youtube, bg: 'bg-red-500 text-white' }
+        ];
+
+        socialContainer.innerHTML = socialList
+          .filter(s => s.url && s.url.trim() !== '')
+          .map(s => `
+            <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer"
+               class="nb-btn ${s.bg} px-3.5 py-1.5 rounded-xl font-display text-xs font-bold flex items-center gap-1.5">
+              ${s.icon}
+              <span>${s.label}</span>
+            </a>
+          `).join('');
+      }
+    }
+
+    function handleAvatarError() {
+      const avatarImg = document.getElementById('profile-avatar');
+      const avatarFallback = document.getElementById('profile-avatar-fallback');
+      if (avatarImg) avatarImg.classList.add('hidden');
+      if (avatarFallback) avatarFallback.classList.remove('hidden');
+    }
+
+    function renderCategories() {
+      const cats = ['Semua', ...getCategoryList()];
+      const container = document.getElementById('category-tabs');
+      if (!container) return;
+
+      container.innerHTML = cats.map(cat => {
+        const isActive = cat === currentCategory;
+        return `
+          <button type="button" onclick="selectCategory('${escapeHTML(cat)}')" class="nb-btn shrink-0 px-3.5 py-1.5 rounded-xl font-display text-xs font-bold uppercase ${
+            isActive
+              ? 'bg-accent text-[#111111]'
+              : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200'
+          }">
+            ${escapeHTML(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      searchQuery = String(val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', searchQuery === '');
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      currentCategory = 'Semua';
+      clearSearch();
+      renderCategories();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      safeStorage.setItem(STORAGE_KEYS.VIEW, mode);
+      updateViewModeButtons();
+      renderCatalog();
+    }
+
+    function updateViewModeButtons() {
+      const btnList = document.getElementById('btn-view-list');
+      const btnGrid = document.getElementById('btn-view-grid');
+      if (!btnList || !btnGrid) return;
+
+      if (viewMode === 'list') {
+        btnList.className = 'p-2 rounded-lg bg-accent text-[#111111] border-2 border-[#111111]';
+        btnGrid.className = 'p-2 rounded-lg text-neutral-500 dark:text-neutral-400';
+      } else {
+        btnGrid.className = 'p-2 rounded-lg bg-accent text-[#111111] border-2 border-[#111111]';
+        btnList.className = 'p-2 rounded-lg text-neutral-500 dark:text-neutral-400';
+      }
+    }
+
+    function renderCatalog() {
+      const activeProducts = products.filter(p => p.aktif);
+
+      // 1. Sorotan (Pinned)
+      const pinnedSection = document.getElementById('pinned-section');
+      const pinnedCarousel = document.getElementById('pinned-carousel');
+      const pinnedItems = activeProducts.filter(p => p.pinned);
+
+      if (pinnedSection && pinnedCarousel) {
+        if (searchQuery === '' && currentCategory === 'Semua' && pinnedItems.length > 0) {
+          pinnedSection.classList.remove('hidden');
+          pinnedCarousel.innerHTML = pinnedItems.map(p => `
+            <div onclick="openDetailModal('${escapeHTML(p.id)}')" class="nb-card snap-start shrink-0 w-44 bg-accent text-[#111111] rounded-2xl p-2.5 cursor-pointer flex flex-col">
+              <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-[#111111] bg-white mb-2">
+                <img src="${escapeHTML(p.foto || 'https://placehold.co/300x300/111111/FFD600?text=RACUN')}" alt="${escapeHTML(p.nama)}" onerror="this.src='https://placehold.co/300x300/111111/FFD600?text=RACUN'" class="w-full h-full object-cover">
+                <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-[#111111] text-white font-display text-[11px] font-bold">#${escapeHTML(p.nomor)}</span>
+              </div>
+              <h3 class="font-display text-xs font-bold line-clamp-2 leading-snug">${escapeHTML(p.nama)}</h3>
+              <p class="font-display text-xs font-bold mt-auto pt-1.5">${escapeHTML(formatRupiah(p.harga))}</p>
+            </div>
+          `).join('');
+        } else {
+          pinnedSection.classList.add('hidden');
+        }
+      }
+
+      // 2. Filter Produk Utama
+      const filtered = activeProducts.filter(p => {
+        const matchCat = currentCategory === 'Semua' || p.kategori.toLowerCase() === currentCategory.toLowerCase();
+        const q = searchQuery;
+        const matchSearch = q === '' ||
+          p.nomor.toLowerCase().includes(q) ||
+          ('#' + p.nomor.toLowerCase()).includes(q) ||
+          p.nama.toLowerCase().includes(q) ||
+          p.kategori.toLowerCase().includes(q) ||
+          (p.catatan && p.catatan.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      const headingEl = document.getElementById('catalog-heading');
+      if (headingEl) {
+        headingEl.textContent = searchQuery
+          ? `HASIL: "${searchQuery.toUpperCase()}"`
+          : (currentCategory === 'Semua' ? 'SEMUA KATALOG' : currentCategory.toUpperCase());
+      }
+
+      const countEl = document.getElementById('product-count');
+      if (countEl) countEl.textContent = `${filtered.length} produk`;
+
+      const container = document.getElementById('product-container');
+      const emptyState = document.getElementById('empty-state');
+      if (!container || !emptyState) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      if (viewMode === 'list') {
+        container.className = 'space-y-3.5';
+        container.innerHTML = filtered.map(renderListCard).join('');
+      } else {
+        container.className = 'grid grid-cols-2 gap-3';
+        container.innerHTML = filtered.map(renderGridCard).join('');
+      }
+    }
+
+    function renderListCard(p) {
+      const thumb = p.foto || 'https://placehold.co/300x300/111111/FFD600?text=RACUN';
+      return `
+        <article class="nb-card bg-white dark:bg-neutral-900 rounded-2xl p-3.5 flex flex-col gap-3">
+          <div class="flex gap-3">
+            <div onclick="openDetailModal('${escapeHTML(p.id)}')" class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-[#111111] dark:border-neutral-200 bg-neutral-100 shrink-0 cursor-pointer">
+              <img src="${escapeHTML(thumb)}" alt="${escapeHTML(p.nama)}" onerror="this.src='https://placehold.co/300x300/111111/FFD600?text=RACUN'" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-accent text-[#111111] border-2 border-[#111111] font-display text-xs font-bold">#${escapeHTML(p.nomor)}</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col">
+              <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border border-[#111111] dark:border-neutral-500 bg-neutral-100 dark:bg-neutral-800">${escapeHTML(p.kategori)}</span>
+                ${p.badge ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border border-[#111111] bg-accent text-[#111111]">${escapeHTML(p.badge)}</span>` : ''}
+              </div>
+              <h3 onclick="openDetailModal('${escapeHTML(p.id)}')" class="font-display text-sm sm:text-base font-bold leading-snug line-clamp-2 cursor-pointer hover:underline">${escapeHTML(p.nama)}</h3>
+              <p class="font-display text-sm font-bold text-[#FF5722] dark:text-accent mt-1">${escapeHTML(formatRupiah(p.harga))}</p>
+            </div>
+          </div>
+
+          ${p.catatan ? `
+            <div class="bg-[#D6F5F3] text-[#111111] border-2 border-[#111111] rounded-xl px-3 py-2 text-xs font-medium leading-relaxed line-clamp-2">
+              <span class="font-bold">Catatan:</span> ${escapeHTML(p.catatan)}
+            </div>
+          ` : ''}
+
+          <div class="nb-dashed"></div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            ${p.link_shopee ? `
+              <button type="button" onclick="trackAndOpen('${escapeHTML(p.id)}', 'shopee')" class="nb-btn flex-1 py-2 px-3 rounded-xl bg-[#FF5722] text-white font-display text-xs font-bold flex items-center justify-center gap-1.5">
+                ${SVG_ICONS.bag} <span>Shopee</span>
+              </button>
+            ` : ''}
+            ${p.link_tiktok ? `
+              <button type="button" onclick="trackAndOpen('${escapeHTML(p.id)}', 'tiktok')" class="nb-btn flex-1 py-2 px-3 rounded-xl bg-[#111111] text-cyan-300 font-display text-xs font-bold flex items-center justify-center gap-1.5">
+                ${SVG_ICONS.tiktok} <span>TikTok</span>
+              </button>
+            ` : ''}
+            <button type="button" onclick="openDetailModal('${escapeHTML(p.id)}')" class="nb-btn py-2 px-3 rounded-xl bg-white dark:bg-neutral-800 font-display text-xs font-bold">
+              Detail
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGridCard(p) {
+      const thumb = p.foto || 'https://placehold.co/300x300/111111/FFD600?text=RACUN';
+      const primaryPlatform = p.link_shopee ? 'shopee' : (p.link_tiktok ? 'tiktok' : '');
+      return `
+        <article class="nb-card bg-white dark:bg-neutral-900 rounded-2xl p-2.5 flex flex-col">
+          <div onclick="openDetailModal('${escapeHTML(p.id)}')" class="relative aspect-square rounded-xl overflow-hidden border-2 border-[#111111] dark:border-neutral-200 bg-neutral-100 mb-2 cursor-pointer">
+            <img src="${escapeHTML(thumb)}" alt="${escapeHTML(p.nama)}" onerror="this.src='https://placehold.co/300x300/111111/FFD600?text=RACUN'" class="w-full h-full object-cover">
+            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-accent text-[#111111] border-2 border-[#111111] font-display text-[11px] font-bold">#${escapeHTML(p.nomor)}</span>
+            ${p.badge ? `<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-white text-[#111111] border border-[#111111] text-[9px] font-bold uppercase">${escapeHTML(p.badge)}</span>` : ''}
+          </div>
+          <span class="text-[10px] font-bold uppercase text-neutral-500 truncate">${escapeHTML(p.kategori)}</span>
+          <h3 onclick="openDetailModal('${escapeHTML(p.id)}')" class="font-display text-xs font-bold line-clamp-2 leading-snug mt-0.5 cursor-pointer">${escapeHTML(p.nama)}</h3>
+          <p class="font-display text-xs font-bold text-[#FF5722] dark:text-accent mt-1.5 mb-2.5">${escapeHTML(formatRupiah(p.harga))}</p>
+          <div class="mt-auto flex gap-1.5">
+            ${primaryPlatform ? `<button type="button" onclick="trackAndOpen('${escapeHTML(p.id)}', '${primaryPlatform}')" class="nb-btn flex-1 py-1.5 rounded-lg bg-[#FF5722] text-white font-display text-[11px] font-bold">Beli</button>` : ''}
+            <button type="button" onclick="openDetailModal('${escapeHTML(p.id)}')" class="nb-btn ${primaryPlatform ? 'px-2.5' : 'flex-1'} py-1.5 rounded-lg bg-[#D6F5F3] text-[#111111] font-display text-[11px] font-bold">Info</button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 7. CLICK TRACKER & MODAL DETAIL PRODUK
+    // =========================================================================
+    function trackAndOpen(id, platform) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx === -1) return;
+
+      const prod = products[idx];
+      prod.klik = (prod.klik || 0) + 1;
+      saveProductsToStorage();
+
+      if (hasGasUrl()) {
+        postToGas({
+          action: 'trackClick',
+          id: prod.id,
+          platform: platform
+        }, true).catch(() => {});
+      }
+
+      const targetUrl = platform === 'tiktok' ? prod.link_tiktok : prod.link_shopee;
+      showToast(`Membuka #${prod.nomor} (${platform.toUpperCase()})...`);
+
+      if (targetUrl) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function openDetailModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      const mainLink = p.link_shopee || p.link_tiktok || '';
+      const thumb = p.foto || 'https://placehold.co/600x400/111111/FFD600?text=RACUN';
+      const detailContent = document.getElementById('detail-content');
+      if (!detailContent) return;
+
+      detailContent.innerHTML = `
+        <div class="nb-card bg-accent text-[#111111] rounded-xl p-4 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-xs font-bold uppercase tracking-wider">RACUN #${escapeHTML(p.nomor)} • ${escapeHTML(p.kategori)}</span>
+            ${p.badge ? `<span class="bg-white border-2 border-[#111111] px-2 py-0.5 rounded-md text-[10px] font-bold uppercase">${escapeHTML(p.badge)}</span>` : ''}
+          </div>
+          <h4 class="font-display text-lg font-bold leading-snug pt-0.5">${escapeHTML(p.nama)}</h4>
+          <p class="font-display text-sm font-bold pt-1">Estimasi Harga: ${escapeHTML(formatRupiah(p.harga))}</p>
+        </div>
+
+        <div class="nb-card aspect-video rounded-xl overflow-hidden bg-neutral-100">
+          <img src="${escapeHTML(thumb)}" alt="${escapeHTML(p.nama)}" onerror="this.src='https://placehold.co/600x400/111111/FFD600?text=RACUN'" class="w-full h-full object-cover">
+        </div>
+
+        ${mainLink ? `
+          <div>
+            <p class="font-display text-[11px] font-bold uppercase tracking-wider mb-1.5">LINK PRODUK UTAMA</p>
+            <div class="nb-card bg-white dark:bg-neutral-800 rounded-xl p-2 pl-3 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold truncate">${escapeHTML(mainLink)}</span>
+              <button type="button" onclick="copyText('${escapeHTML(mainLink)}', 'Link produk berhasil disalin!')" class="nb-btn bg-white dark:bg-neutral-900 px-3 py-1.5 rounded-lg font-display text-xs font-bold flex items-center gap-1 shrink-0">
+                ${SVG_ICONS.copy} <span>Salin</span>
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="nb-card bg-[#D6F5F3] text-[#111111] rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-1.5 font-display text-xs font-bold uppercase">
+            ${SVG_ICONS.badgeCheck}
+            <span>Catatan & Review Pemakaian</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium leading-relaxed">${escapeHTML(p.catatan || 'Belum ada catatan tambahan untuk produk ini.')}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          ${p.link_shopee ? `
+            <button type="button" onclick="trackAndOpen('${escapeHTML(p.id)}', 'shopee')" class="nb-btn flex-1 py-3 rounded-xl bg-[#FF5722] text-white font-display text-xs font-bold uppercase flex items-center justify-center gap-1.5">
+              ${SVG_ICONS.bag} <span>Beli di Shopee</span>
+            </button>
+          ` : ''}
+          ${p.link_tiktok ? `
+            <button type="button" onclick="trackAndOpen('${escapeHTML(p.id)}', 'tiktok')" class="nb-btn flex-1 py-3 rounded-xl bg-[#111111] text-cyan-300 font-display text-xs font-bold uppercase flex items-center justify-center gap-1.5">
+              ${SVG_ICONS.tiktok} <span>TikTok Shop</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    // =========================================================================
+    // 8. PANEL ADMIN & LOGIN PIN
+    // =========================================================================
+    function openPinModal() {
+      const pinInput = document.getElementById('pin-input');
+      const pinError = document.getElementById('pin-error');
+      if (pinInput) pinInput.value = '';
+      if (pinError) pinError.classList.add('hidden');
+      openModal('pin-modal');
+      setTimeout(() => { if (pinInput) pinInput.focus(); }, 100);
+    }
+
+    async function verifyPin(e) {
+      e.preventDefault();
+      const pinInput = document.getElementById('pin-input');
+      const errorEl = document.getElementById('pin-error');
+      const btn = document.getElementById('btn-verify-pin');
+      const entered = pinInput ? pinInput.value.trim() : '';
+
+      if (!entered) return;
+      if (errorEl) errorEl.classList.add('hidden');
+
+      if (hasGasUrl() && isServerConnected) {
+        if (btn) { btn.disabled = true; btn.textContent = 'Cek...'; }
+        try {
+          const res = await postToGas({ action: 'verifyPin', pin: entered });
+          if (res.valid) {
+            loggedInPin = entered;
+            closeModal('pin-modal');
+            openAdminPanel();
+          } else if (errorEl) {
+            errorEl.textContent = 'PIN salah! Coba lagi ya.';
+            errorEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          // Fallback lokal jika server tiba-tiba offline
+          if (entered === '1234') {
+            loggedInPin = entered;
+            closeModal('pin-modal');
+            openAdminPanel();
+          } else if (errorEl) {
+            errorEl.textContent = err.message || 'PIN salah atau server tidak terjangkau.';
+            errorEl.classList.remove('hidden');
+          }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Masuk'; }
+        }
+      } else {
+        if (entered === '1234') {
+          loggedInPin = entered;
+          closeModal('pin-modal');
+          openAdminPanel();
+        } else if (errorEl) {
+          errorEl.textContent = 'PIN lokal salah! Gunakan 1234.';
+          errorEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openAdminPanel() {
+      const panel = document.getElementById('admin-panel');
+      if (panel) panel.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      updateModeIndicators();
+      switchAdminTab('stats');
+    }
+
+    function closeAdminPanel() {
+      const panel = document.getElementById('admin-panel');
+      if (panel) panel.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      renderProfile();
+      renderCategories();
+      renderCatalog();
+    }
+
+    function switchAdminTab(tabName) {
+      ['stats', 'products', 'settings'].forEach(t => {
+        const panel = document.getElementById(`admin-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!panel || !btn) return;
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'nb-btn py-2.5 rounded-xl font-display text-xs font-bold uppercase bg-accent text-[#111111]';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'nb-btn py-2.5 rounded-xl font-display text-xs font-bold uppercase bg-white dark:bg-neutral-900';
+        }
+      });
+
+      if (tabName === 'stats') renderAdminStats();
+      if (tabName === 'products') renderAdminProducts();
+      if (tabName === 'settings') populateSettingsForm();
+    }
+
+    // --- Tab 1: Statistik ---
+    function renderAdminStats() {
+      const totalProducts = products.length;
+      const activeCount = products.filter(p => p.aktif).length;
+      const totalClicks = products.reduce((sum, p) => sum + (p.klik || 0), 0);
+
+      const elProd = document.getElementById('stat-total-products');
+      const elClicks = document.getElementById('stat-total-clicks');
+      const elActive = document.getElementById('stat-active-products');
+      if (elProd) elProd.textContent = totalProducts;
+      if (elClicks) elClicks.textContent = totalClicks;
+      if (elActive) elActive.textContent = activeCount;
+
+      const sorted = [...products].sort((a, b) => (b.klik || 0) - (a.klik || 0));
+      const maxClicks = Math.max(...sorted.map(p => p.klik || 0), 1);
+
+      const leaderboard = document.getElementById('stat-leaderboard');
+      if (!leaderboard) return;
+
+      if (sorted.length === 0) {
+        leaderboard.innerHTML = '<p class="text-xs font-bold text-neutral-400 text-center py-4">Belum ada data produk.</p>';
+        return;
+      }
+
+      leaderboard.innerHTML = sorted.map((p, idx) => {
+        const pct = Math.round(((p.klik || 0) / maxClicks) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="truncate pr-2">${idx + 1}. #${escapeHTML(p.nomor)} ${escapeHTML(p.nama)}</span>
+              <span class="font-display shrink-0 bg-accent text-[#111111] border border-[#111111] px-2 py-0.5 rounded-md">${p.klik || 0} klik</span>
+            </div>
+            <div class="w-full h-3.5 rounded-lg border-2 border-[#111111] dark:border-neutral-300 bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+              <div class="h-full bg-accent border-r-2 border-[#111111] transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Tab 2: Kelola Produk ---
+    function renderAdminProducts() {
+      const list = document.getElementById('admin-product-list');
+      if (!list) return;
+
+      if (products.length === 0) {
+        list.innerHTML = '<p class="text-xs font-bold text-neutral-400 text-center py-8">Belum ada produk. Klik tombol + di atas.</p>';
+        return;
+      }
+
+      list.innerHTML = products.map(p => `
+        <div class="nb-card bg-white dark:bg-neutral-900 p-3 rounded-2xl flex items-center gap-3">
+          <img src="${escapeHTML(p.foto || 'https://placehold.co/100x100/111111/FFD600?text=IMG')}" alt="${escapeHTML(p.nama)}" onerror="this.src='https://placehold.co/100x100/111111/FFD600?text=IMG'" class="w-12 h-12 rounded-xl border-2 border-[#111111] object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-accent text-[#111111] border border-[#111111] font-display text-[10px] font-bold">#${escapeHTML(p.nomor)}</span>
+              ${p.pinned ? '<span class="text-xs">🔥</span>' : ''}
+              <span class="text-[10px] font-bold ${p.aktif ? 'text-emerald-600' : 'text-neutral-400'}">${p.aktif ? '● Aktif' : '○ Nonaktif'}</span>
+            </div>
+            <p class="font-display text-xs font-bold truncate mt-0.5">${escapeHTML(p.nama)}</p>
+            <p class="text-[11px] font-semibold text-neutral-500">${escapeHTML(formatRupiah(p.harga))} • ${p.klik || 0} klik</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openProductForm('${escapeHTML(p.id)}')" title="Edit" class="nb-btn p-2 rounded-lg bg-accent text-[#111111]">
+              ${SVG_ICONS.edit}
+            </button>
+            <button type="button" onclick="confirmDeleteProduct('${escapeHTML(p.id)}')" title="Hapus" class="nb-btn p-2 rounded-lg bg-rose-500 text-white">
+              ${SVG_ICONS.trash}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateCategoryDatalist() {
+      const dl = document.getElementById('category-datalist');
+      if (!dl) return;
+      const cats = new Set(['Eksterior', 'Interior', 'Perawatan', 'Aksesoris']);
+      products.forEach(p => { if (p.kategori) cats.add(p.kategori.trim()); });
+      dl.innerHTML = Array.from(cats).map(c => `<option value="${escapeHTML(c)}">`).join('');
+    }
+
+    function openProductForm(editId = null) {
+      const form = document.getElementById('product-form');
+      if (form) form.reset();
+      populateCategoryDatalist();
+      switchImgInput('url');
+      clearImagePreview();
+
+      const statusEl = document.getElementById('upload-status-text');
+      if (statusEl) {
+        statusEl.textContent = (hasGasUrl() && isServerConnected)
+          ? 'Otomatis dikompresi (max 1000px) & diupload ke Google Drive.'
+          : 'Mode Lokal: Otomatis dikompresi & disimpan ke penyimpanan lokal.';
+      }
+
+      if (editId) {
+        const p = products.find(item => item.id === editId);
+        if (!p) return;
+        document.getElementById('form-modal-title').textContent = `Edit Produk #${p.nomor}`;
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-number').value = p.nomor;
+        document.getElementById('prod-category').value = p.kategori;
+        document.getElementById('prod-name').value = p.nama;
+        document.getElementById('prod-price').value = p.harga;
+        document.getElementById('prod-badge').value = p.badge || '';
+        document.getElementById('prod-shopee').value = p.link_shopee || '';
+        document.getElementById('prod-tiktok').value = p.link_tiktok || '';
+        document.getElementById('prod-note').value = p.catatan || '';
+        document.getElementById('prod-pinned').checked = !!p.pinned;
+        document.getElementById('prod-active').checked = !!p.aktif;
+        document.getElementById('prod-image-url').value = p.foto || '';
+        if (p.foto) previewImage(p.foto);
+      } else {
+        document.getElementById('form-modal-title').textContent = 'Tambah Produk Baru';
+        document.getElementById('prod-id').value = '';
+        document.getElementById('prod-number').value = String(products.length + 1).padStart(2, '0');
+        document.getElementById('prod-category').value = 'Aksesoris';
+        document.getElementById('prod-active').checked = true;
+      }
+
+      openModal('product-form-modal');
+    }
+
+    function switchImgInput(mode) {
+      const btnUrl = document.getElementById('img-tab-url');
+      const btnFile = document.getElementById('img-tab-file');
+      const wrapUrl = document.getElementById('img-input-url-wrap');
+      const wrapFile = document.getElementById('img-input-file-wrap');
+      if (!btnUrl || !btnFile || !wrapUrl || !wrapFile) return;
+
+      if (mode === 'url') {
+        btnUrl.className = 'px-2 py-1 rounded-lg border-2 border-[#111111] bg-accent text-[#111111] text-[10px] font-bold';
+        btnFile.className = 'px-2 py-1 rounded-lg border-2 border-[#111111] bg-white dark:bg-neutral-900 text-[10px] font-bold';
+        wrapUrl.classList.remove('hidden');
+        wrapFile.classList.add('hidden');
+      } else {
+        btnFile.className = 'px-2 py-1 rounded-lg border-2 border-[#111111] bg-accent text-[#111111] text-[10px] font-bold';
+        btnUrl.className = 'px-2 py-1 rounded-lg border-2 border-[#111111] bg-white dark:bg-neutral-900 text-[10px] font-bold';
+        wrapFile.classList.remove('hidden');
+        wrapUrl.classList.add('hidden');
+      }
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1000, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round(h * maxWidth / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('upload-status-text');
+      const saveBtn = document.getElementById('btn-save-product');
+      if (statusEl) statusEl.textContent = 'Mengompresi foto...';
+      if (saveBtn) saveBtn.disabled = true;
+
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 1000, 0.8);
+
+        if (hasGasUrl() && isServerConnected) {
+          if (statusEl) statusEl.textContent = 'Mengupload foto ke Google Drive...';
+          const res = await postToGas({
+            action: 'uploadImage',
+            pin: loggedInPin || '1234',
+            fileName: 'produk_' + Date.now() + '.jpg',
+            mimeType: 'image/jpeg',
+            base64: dataUrl.split(',')[1]
+          });
+          const driveUrl = res.url || dataUrl;
+          document.getElementById('prod-image-url').value = driveUrl;
+          previewImage(driveUrl);
+          if (statusEl) statusEl.textContent = 'Foto berhasil diupload ke Google Drive!';
+          showToast('Foto berhasil diupload ke Google Drive!');
+        } else {
+          document.getElementById('prod-image-url').value = dataUrl;
+          previewImage(dataUrl);
+          if (statusEl) statusEl.textContent = 'Foto siap (Mode Lokal).';
+          showToast('Foto terkompresi siap disimpan!');
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Gagal upload: ' + err.message;
+        showToast('Gagal upload foto: ' + err.message);
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    }
+
+    async function handleAvatarUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      showToast('Memproses foto profil...');
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 500, 0.8);
+        if (hasGasUrl() && isServerConnected) {
+          const res = await postToGas({
+            action: 'uploadImage',
+            pin: loggedInPin || '1234',
+            fileName: 'avatar_' + Date.now() + '.jpg',
+            mimeType: 'image/jpeg',
+            base64: dataUrl.split(',')[1]
+          });
+          document.getElementById('set-avatar').value = res.url || dataUrl;
+          showToast('Avatar diupload ke Drive! Klik Simpan Pengaturan.');
+        } else {
+          document.getElementById('set-avatar').value = dataUrl;
+          showToast('Avatar siap! Klik Simpan Pengaturan.');
+        }
+      } catch (err) {
+        showToast('Gagal upload avatar: ' + err.message);
+      }
+    }
+
+    function previewImage(src) {
+      const box = document.getElementById('img-preview-box');
+      const img = document.getElementById('img-preview');
+      if (!box || !img) return;
+      if (src) {
+        img.src = src;
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }
+    }
+
+    function clearImagePreview() {
+      const urlEl = document.getElementById('prod-image-url');
+      const fileEl = document.getElementById('prod-image-file');
+      if (urlEl) urlEl.value = '';
+      if (fileEl) fileEl.value = '';
+      previewImage('');
+    }
+
+    async function saveProduct(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('btn-save-product');
+      const id = document.getElementById('prod-id').value;
+      const num = document.getElementById('prod-number').value.trim().padStart(2, '0');
+      const fotoVal = document.getElementById('prod-image-url').value.trim() || `https://placehold.co/400x400/111111/FFD600?text=${encodeURIComponent('#' + num)}`;
+
+      const productPayload = {
+        id: id || ('prd-' + Date.now()),
+        nomor: num,
+        nama: document.getElementById('prod-name').value.trim(),
+        kategori: document.getElementById('prod-category').value.trim() || 'Aksesoris',
+        badge: document.getElementById('prod-badge').value,
+        harga: document.getElementById('prod-price').value.trim(),
+        catatan: document.getElementById('prod-note').value.trim(),
+        foto: fotoVal,
+        link_shopee: document.getElementById('prod-shopee').value.trim(),
+        link_tiktok: document.getElementById('prod-tiktok').value.trim(),
+        pinned: document.getElementById('prod-pinned').checked,
+        aktif: document.getElementById('prod-active').checked
+      };
+
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Menyimpan...'; }
+
+      try {
+        if (hasGasUrl() && isServerConnected) {
+          await postToGas({
+            action: 'saveProduct',
+            pin: loggedInPin || '1234',
+            product: productPayload
+          });
+          await syncFromServer(false);
+        } else {
+          if (id) {
+            const idx = products.findIndex(p => p.id === id);
+            if (idx !== -1) {
+              productPayload.klik = products[idx].klik || 0;
+              products[idx] = productPayload;
+            }
+          } else {
+            productPayload.klik = 0;
+            products.unshift(productPayload);
+          }
+          saveProductsToStorage();
+        }
+
+        closeModal('product-form-modal');
+        renderAdminProducts();
+        showToast(id ? 'Produk berhasil diperbarui!' : 'Produk baru berhasil disimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message);
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Simpan Produk'; }
+      }
+    }
+
+    function confirmDeleteProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      showConfirm('Hapus Produk?', `Produk "#${p.nomor} ${p.nama}" akan dihapus permanen.`, async () => {
+        try {
+          if (hasGasUrl() && isServerConnected) {
+            await postToGas({
+              action: 'deleteProduct',
+              pin: loggedInPin || '1234',
+              id: id
+            });
+            await syncFromServer(false);
+          } else {
+            products = products.filter(item => item.id !== id);
+            saveProductsToStorage();
+          }
+          renderAdminProducts();
+          showToast('Produk telah dihapus.');
+        } catch (err) {
+          showToast('Gagal menghapus: ' + err.message);
+        }
+      });
+    }
+
+    // --- Tab 3: Pengaturan & Sync ---
+    function populateSettingsForm() {
+      document.getElementById('set-gas-url').value = getGasUrl();
+      document.getElementById('set-name').value = settings.brand_name || '';
+      document.getElementById('set-bio').value = settings.bio || '';
+      document.getElementById('set-avatar').value = settings.avatar_url || '';
+      document.getElementById('set-wa').value = settings.whatsapp || '';
+      document.getElementById('set-ig').value = settings.instagram || '';
+      document.getElementById('set-tiktok').value = settings.tiktok || '';
+      document.getElementById('set-yt').value = settings.youtube || '';
+      document.getElementById('set-drive-folder').value = settings.drive_folder_id || '';
+      document.getElementById('set-pin').value = '';
+
+      tempAccent = settings.accent_color || '#FFD600';
+      document.getElementById('set-accent-picker').value = tempAccent;
+      document.getElementById('set-accent-hex').value = tempAccent;
+      updateAccentChoiceUI();
+      updateModeIndicators();
+    }
+
+    function selectAccent(hex) {
+      tempAccent = hex;
+      const picker = document.getElementById('set-accent-picker');
+      const hexInput = document.getElementById('set-accent-hex');
+      if (picker) picker.value = hex;
+      if (hexInput) hexInput.value = hex.toUpperCase();
+      applyAccentColor(hex);
+      updateAccentChoiceUI();
+    }
+
+    function updateAccentChoiceUI() {
+      document.querySelectorAll('.accent-choice').forEach(btn => {
+        const isSelected = btn.getAttribute('data-color').toLowerCase() === tempAccent.toLowerCase();
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-[#111111]', isSelected);
+        btn.classList.toggle('ring-offset-2', isSelected);
+      });
+    }
+
+    async function testAndSyncGas() {
+      const url = document.getElementById('set-gas-url').value.trim();
+      const btn = document.getElementById('btn-test-sync');
+
+      if (!url) {
+        safeStorage.removeItem(STORAGE_KEYS.GAS_URL);
+        isServerConnected = false;
+        updateModeIndicators();
+        showToast('URL dikosongkan. Kembali ke Mode Lokal.');
+        return;
+      }
+
+      if (!url.startsWith('https://script.google.com')) {
+        showToast('URL harus diawali https://script.google.com');
+        return;
+      }
+
+      safeStorage.setItem(STORAGE_KEYS.GAS_URL, url);
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyambungkan...'; }
+
+      await syncFromServer(true);
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Tes & Sinkronisasi Sekarang</span>';
+      }
+    }
+
+    async function saveSettings() {
+      const btn = document.getElementById('btn-save-settings');
+      const gasUrlVal = document.getElementById('set-gas-url').value.trim();
+
+      if (gasUrlVal) safeStorage.setItem(STORAGE_KEYS.GAS_URL, gasUrlVal);
+      else safeStorage.removeItem(STORAGE_KEYS.GAS_URL);
+
+      const newSettings = {
+        brand_name: document.getElementById('set-name').value.trim() || 'Si Karimun Kotak',
+        bio: document.getElementById('set-bio').value.trim(),
+        avatar_url: document.getElementById('set-avatar').value.trim(),
+        accent_color: tempAccent,
+        whatsapp: document.getElementById('set-wa').value.trim(),
+        instagram: document.getElementById('set-ig').value.trim(),
+        tiktok: document.getElementById('set-tiktok').value.trim(),
+        youtube: document.getElementById('set-yt').value.trim(),
+        drive_folder_id: document.getElementById('set-drive-folder').value.trim()
+      };
+
+      const newPin = document.getElementById('set-pin').value.trim();
+      if (newPin) newSettings.admin_pin = newPin;
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+
+      try {
+        if (hasGasUrl() && isServerConnected) {
+          await postToGas({
+            action: 'saveSettings',
+            pin: loggedInPin || '1234',
+            settings: newSettings
+          });
+          if (newPin) loggedInPin = newPin;
+          await syncFromServer(false);
+        } else {
+          settings = { ...DEFAULT_SETTINGS, ...newSettings };
+          saveSettingsToStorage();
+        }
+
+        applyAccentColor(settings.accent_color || tempAccent);
+        updateModeIndicators();
+        renderProfile();
+        renderCategories();
+        document.getElementById('set-pin').value = '';
+        showToast('Semua pengaturan berhasil disimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan pengaturan: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Semua Pengaturan'; }
+      }
+    }
+
+    function exportDataJSON() {
+      const dataStr = JSON.stringify({ settings, products }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `katalog-karimun-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh!');
+    }
+
+    function importDataJSON(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.products && Array.isArray(parsed.products)) {
+            products = parsed.products.map(normalizeProduct);
+            saveProductsToStorage();
+          }
+          if (parsed.settings) {
+            settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            saveSettingsToStorage();
+          }
+          applyAccentColor(settings.accent_color || '#FFD600');
+          populateSettingsForm();
+          renderProfile();
+          renderCategories();
+          renderCatalog();
+          showToast('Data JSON berhasil di-import!');
+        } catch (err) {
+          showToast('File JSON tidak valid!');
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    }
+
+    function confirmResetDemo() {
+      showConfirm('Reset Data Lokal?', 'Cache lokal akan dikembalikan ke 4 produk demo awal.', () => {
+        safeStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+        safeStorage.removeItem(STORAGE_KEYS.SETTINGS);
+        safeStorage.removeItem(STORAGE_KEYS.GAS_URL);
+        loadLocalCache();
+        applyAccentColor(settings.accent_color || '#FFD600');
+        populateSettingsForm();
+        renderProfile();
+        renderCategories();
+        renderCatalog();
+        showToast('Data dikembalikan ke mode demo!');
+      });
+    }
+
+    // =========================================================================
+    // 9. UTILITAS (COPY, SHARE, MODAL, CONFIRM, TOAST)
+    // =========================================================================
+    function copyText(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg || 'Berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+    }
+
+    function sharePage() {
+      copyText(window.location.href, 'Link katalog berhasil disalin!');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function showConfirm(title, msg, onConfirm) {
+      const t = document.getElementById('confirm-title');
+      const m = document.getElementById('confirm-msg');
+      const ok = document.getElementById('confirm-ok-btn');
+      if (t) t.textContent = title;
+      if (m) m.textContent = msg;
+      if (ok) {
+        ok.onclick = () => {
+          closeModal('confirm-modal');
+          onConfirm();
+        };
+      }
+      openModal('confirm-modal');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
