@@ -7,583 +7,156 @@
   <meta name="description" content="Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!" />
   <style>
     :root {
-      --bg: #FFFDF7;
-      --grid: rgba(17, 17, 17, 0.06);
-      --card: #FFFFFF;
-      --text: #111111;
-      --muted: #525252;
-      --border: #111111;
-      --accent: #FFD600;
-      --mint: #D6F5F3;
-      --shadow: 4px 4px 0px #111111;
-      --shadow-sm: 3px 3px 0px #111111;
-      --radius: 14px;
+      --bg: #FFFDF7; --grid: rgba(17,17,17,0.06); --card: #FFFFFF; --text: #111111;
+      --muted: #525252; --border: #111111; --accent: #FFD600; --mint: #D6F5F3;
+      --shadow: 4px 4px 0px #111111; --shadow-sm: 3px 3px 0px #111111; --radius: 14px;
     }
-
     body.dark {
-      --bg: #141414;
-      --grid: rgba(255, 255, 255, 0.06);
-      --card: #1F1F1F;
-      --text: #FAFAFA;
-      --muted: #A3A3A3;
-      --border: #000000;
-      --mint: #163A38;
-      --shadow: 4px 4px 0px #000000;
-      --shadow-sm: 3px 3px 0px #000000;
+      --bg: #141414; --grid: rgba(255,255,255,0.06); --card: #1F1F1F; --text: #FAFAFA;
+      --muted: #A3A3A3; --border: #000000; --mint: #163A38;
+      --shadow: 4px 4px 0px #000000; --shadow-sm: 3px 3px 0px #000000;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      padding-bottom: 96px;
-      -webkit-tap-highlight-color: transparent;
+      background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px; color: var(--text); line-height: 1.5; min-height: 100vh;
+      padding-bottom: 96px; -webkit-tap-highlight-color: transparent;
     }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px;
-    }
-
-    /* Neo-Brutalism Utilities */
-    .nb-box {
-      background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
+    .container { max-width: 680px; margin: 0 auto; padding: 16px 14px; }
+    .nb-box { background: var(--card); border: 2.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
     .nb-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 9px 14px;
-      border: 2.5px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      user-select: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 13px;
+      padding: 9px 14px; border: 2.5px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm);
+      background: var(--card); color: var(--text); cursor: pointer; text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease; user-select: none;
     }
-
-    .nb-btn:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--border);
-    }
-
-    .nb-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
+    .nb-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--border); }
+    .nb-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .nb-btn-accent { background: var(--accent); color: #111111; }
     .nb-btn-shopee { background: #EE4D2D; color: #FFFFFF; }
     .nb-btn-tiktok { background: #111111; color: #FFFFFF; }
     .nb-btn-danger { background: #EF4444; color: #FFFFFF; }
-
-    .nb-input, .nb-select, .nb-textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 2.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      outline: none;
-      font-family: inherit;
+    .nb-input, .nb-textarea {
+      width: 100%; padding: 10px 12px; border: 2.5px solid var(--border); border-radius: 12px;
+      background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
+      box-shadow: var(--shadow-sm); outline: none; font-family: inherit;
     }
-
-    .nb-input:focus, .nb-select:focus, .nb-textarea:focus {
-      box-shadow: 4px 4px 0px var(--accent);
-    }
-
-    .dashed-hr {
-      border: none;
-      border-top: 2px dashed var(--border);
-      margin: 14px 0;
-      opacity: 0.7;
-    }
+    .nb-input:focus, .nb-textarea:focus { box-shadow: 4px 4px 0px var(--accent); }
+    .dashed-hr { border: none; border-top: 2px dashed var(--border); margin: 14px 0; opacity: 0.7; }
 
     /* Top Bar */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--card);
-      box-shadow: 2px 2px 0px var(--border);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 900;
+      padding: 5px 11px; border-radius: 999px; border: 2px solid var(--border);
+      background: var(--card); box-shadow: 2px 2px 0px var(--border); text-transform: uppercase; letter-spacing: 0.4px;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22C55E;
-      border: 1.5px solid #111;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; border: 1.5px solid #111; }
     .dot.syncing { background: #F59E0B; }
     .dot.offline { background: #EF4444; }
-
     .topbar-actions { display: flex; gap: 8px; }
     .icon-btn { width: 38px; height: 38px; padding: 0; border-radius: 10px; }
 
     /* Profile Header */
     .profile-card { padding: 20px 16px; text-align: center; margin-bottom: 18px; }
-
     .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
-      border: 3px solid #111111;
-      background: var(--accent);
-      box-shadow: 5px 5px 0px #111111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 22px; border: 3px solid #111;
+      background: var(--accent); box-shadow: 5px 5px 0px #111; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-
     .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: -0.3px;
-    }
-
+    .brand-title { font-size: 22px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
     .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #111111;
-      color: #111111;
+      display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--accent); border: 2px solid #111; color: #111;
     }
-
-    .brand-bio {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 8px auto 0;
-      max-width: 480px;
-      font-weight: 500;
-    }
-
-    .social-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .brand-bio { font-size: 13.5px; color: var(--muted); margin: 8px auto 0; max-width: 480px; font-weight: 500; }
+    .social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
     .social-btn { padding: 7px 12px; font-size: 12.5px; border-radius: 999px; }
-    .social-fb { background: #1877F2; color: #FFFFFF; }
-    .social-ig { background: #FFD1EC; color: #111111; }
-    .social-tt { background: #111111; color: #FFFFFF; }
-    .social-yt { background: #FF0000; color: #FFFFFF; }
+    .social-fb { background: #1877F2; color: #FFF; }
+    .social-ig { background: #FFD1EC; color: #111; }
+    .social-tt { background: #111; color: #FFF; }
+    .social-yt { background: #FF0000; color: #FFF; }
 
-    /* Highlight / Pinned Section */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 18px 0 10px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .count-pill {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--accent);
-      color: #111111;
-      box-shadow: 2px 2px 0px var(--border);
-    }
-
-    .pinned-scroll {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
+    /* Sections & Pinned */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+    .section-title { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
+    .count-pill { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--border); background: var(--accent); color: #111; box-shadow: 2px 2px 0px var(--border); }
+    .pinned-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .pinned-scroll::-webkit-scrollbar { display: none; }
-
-    .pinned-card {
-      flex: 0 0 215px;
-      scroll-snap-align: start;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .pinned-thumb {
-      position: relative;
-      width: 100%;
-      height: 125px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--mint);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .pinned-card { flex: 0 0 215px; scroll-snap-align: start; padding: 10px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
+    .pinned-thumb { position: relative; width: 100%; height: 125px; border-radius: 10px; border: 2px solid var(--border); background: var(--mint); overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .pinned-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Search & Filter Bar */
+    /* Search & Filter */
     .search-row { display: flex; gap: 8px; margin: 14px 0 10px; }
     .search-box { position: relative; flex: 1; }
-    .search-box svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search-box input { padding-left: 38px; }
-
-    .cat-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 8px;
-      scrollbar-width: none;
-    }
+    .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
     .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab { flex: 0 0 auto; padding: 6px 13px; font-size: 12.5px; font-weight: 800; border-radius: 999px; border: 2px solid var(--border); background: var(--card); color: var(--text); box-shadow: 2px 2px 0px var(--border); cursor: pointer; }
+    .cat-tab.active { background: var(--accent); color: #111; }
 
-    .cat-tab {
-      flex: 0 0 auto;
-      padding: 6px 13px;
-      font-size: 12.5px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 2px 2px 0px var(--border);
-      cursor: pointer;
-    }
-
-    .cat-tab.active { background: var(--accent); color: #111111; }
-
-    /* Product List & Grid */
+    /* Products */
     .product-list { display: flex; flex-direction: column; gap: 12px; }
     .product-list.grid-view { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-
     .product-card { padding: 12px; display: flex; gap: 12px; align-items: flex-start; }
     .grid-view .product-card { flex-direction: column; gap: 8px; padding: 10px; }
-
-    .prod-thumb {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--mint);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
+    .prod-thumb { position: relative; width: 96px; height: 96px; flex-shrink: 0; border-radius: 10px; border: 2px solid var(--border); background: var(--mint); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .grid-view .prod-thumb { width: 100%; height: 135px; }
     .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
-
-    .num-badge {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: var(--accent);
-      color: #111111;
-      font-weight: 900;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 2px solid #111111;
-      box-shadow: 2px 2px 0px #111111;
-    }
-
+    .num-badge { position: absolute; top: 6px; left: 6px; background: var(--accent); color: #111; font-weight: 900; font-size: 11px; padding: 2px 7px; border-radius: 6px; border: 2px solid #111; box-shadow: 2px 2px 0px #111; }
     .prod-body { flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 5px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-
-    .tag-chip {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border);
-      background: var(--mint);
-      color: var(--text);
-    }
-
-    .tag-chip.hot { background: var(--accent); color: #111111; }
+    .tag-chip { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--mint); color: var(--text); }
+    .tag-chip.hot { background: var(--accent); color: #111; }
     .prod-name { font-size: 14.5px; font-weight: 800; line-height: 1.3; cursor: pointer; }
-    .grid-view .prod-name {
-      font-size: 13px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .grid-view .prod-name { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .prod-price { font-size: 13.5px; font-weight: 900; color: #15803D; }
     body.dark .prod-price { color: #4ADE80; }
-
-    .prod-note {
-      font-size: 12px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .prod-note { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .grid-view .prod-note { display: none; }
-
     .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .prod-actions .nb-btn { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; flex: 1; }
 
-    /* Maintenance / Game Card */
-    .maint-card {
-      padding: 22px 16px;
-      text-align: center;
-      margin-top: 8px;
-    }
+    /* Maintenance & Game */
+    .maint-card { padding: 22px 16px; text-align: center; margin-top: 8px; }
+    .maint-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #111; border: 2.5px solid #111; border-radius: 999px; padding: 6px 16px; font-size: 12px; font-weight: 900; box-shadow: 3px 3px 0px #111; text-transform: uppercase; margin-bottom: 14px; }
+    .game-wrap { position: relative; width: 100%; border: 3px solid #111; border-radius: 14px; overflow: hidden; background: #FFFDF7; box-shadow: 4px 4px 0px #111; margin: 12px 0; touch-action: manipulation; user-select: none; }
+    #runnerCanvas { display: block; width: 100%; height: 210px; cursor: pointer; }
+    .game-hud { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--mint); border-bottom: 2.5px solid #111; font-size: 12px; font-weight: 900; color: #111; }
 
-    .maint-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #111111;
-      border: 2.5px solid #111111;
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 900;
-      box-shadow: 3px 3px 0px #111111;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .game-wrap {
-      position: relative;
-      width: 100%;
-      border: 3px solid #111111;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #FFFDF7;
-      box-shadow: 4px 4px 0px #111111;
-      margin: 12px 0;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    #runnerCanvas {
-      display: block;
-      width: 100%;
-      height: 210px;
-      cursor: pointer;
-    }
-
-    .game-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: var(--mint);
-      border-bottom: 2.5px solid #111111;
-      font-size: 12px;
-      font-weight: 900;
-      color: #111111;
-    }
-
-    /* Floating WA Button */
-    .wa-float {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      z-index: 40;
-      background: #14532D;
-      color: #FFFFFF;
-      border: 2.5px solid #111111;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-weight: 800;
-      font-size: 13px;
-      box-shadow: 4px 4px 0px #111111;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
+    /* Floating WA & Modals */
+    .wa-float { position: fixed; right: 16px; bottom: 18px; z-index: 40; background: #14532D; color: #FFF; border: 2.5px solid #111; border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 13px; box-shadow: 4px 4px 0px #111; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      position: relative;
-    }
-
+    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px; position: relative; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 18px; font-weight: 900; }
-
-    .yellow-banner {
-      background: var(--accent);
-      color: #111111;
-      border: 2.5px solid #111111;
-      border-radius: 12px;
-      padding: 12px 14px;
-      box-shadow: 3px 3px 0px #111111;
-      margin-bottom: 12px;
-    }
-
-    .mint-box {
-      background: var(--mint);
-      border: 2.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 13.5px;
-    }
-
+    .yellow-banner { background: var(--accent); color: #111; border: 2.5px solid #111; border-radius: 12px; padding: 12px 14px; box-shadow: 3px 3px 0px #111; margin-bottom: 12px; }
+    .mint-box { background: var(--mint); border: 2.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; }
     .copy-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
 
-    /* Admin Panel */
+    /* Admin */
     .admin-modal { max-width: 660px; }
     .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .form-group { margin-bottom: 11px; }
     .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 520px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-
-    .img-preview-box {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      background: var(--mint);
-    }
-
-    .img-preview-box img {
-      width: 56px;
-      height: 56px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid #111;
-      background: #fff;
-    }
-
+    .img-preview-box { margin-top: 8px; display: flex; align-items: center; gap: 10px; padding: 8px; border: 2px dashed var(--border); border-radius: 10px; background: var(--mint); }
+    .img-preview-box img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 2px solid #111; background: #fff; }
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .stat-card { padding: 10px; text-align: center; border: 2px solid var(--border); border-radius: 12px; background: var(--mint); }
     .stat-val { font-size: 20px; font-weight: 900; }
     .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .admin-prod-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
 
-    .admin-prod-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      background: var(--card);
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(80px);
-      background: #111111;
-      color: #FFFFFF;
-      border: 2px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 200;
-      opacity: 0;
-      transition: all 0.25s ease;
-      pointer-events: none;
-      white-space: nowrap;
-    }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px); background: #111; color: #FFF; border: 2px solid var(--accent); padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; transition: all 0.25s ease; pointer-events: none; white-space: nowrap; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
     .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; font-weight: 600; }
     .empty-state { text-align: center; padding: 30px 16px; font-size: 14px; color: var(--muted); font-weight: 700; }
     .hidden { display: none !important; }
@@ -620,7 +193,6 @@
       <p style="font-size:13px;color:var(--muted);max-width:440px;margin:0 auto 12px;" id="maintSubtitle">
         Mohon maaf, etalase sedang diperbarui atau jaringan sedang gangguan. Sambil menunggu, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!
       </p>
-
       <div class="game-wrap">
         <div class="game-hud">
           <span>🚙 SI KARIMUN KOTAK RUNNER</span>
@@ -628,11 +200,9 @@
         </div>
         <canvas id="runnerCanvas" width="620" height="210"></canvas>
       </div>
-
       <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;">
         Tap layar / klik canvas / tekan <strong>SPASI</strong> untuk lompat hindari rintangan & ambil ⭐ (+50)!
       </div>
-
       <hr class="dashed-hr" />
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         <button class="nb-btn nb-btn-accent" id="btnReconnect">🔄 Cek Sambungan Server</button>
@@ -642,7 +212,6 @@
 
     <!-- MAIN CATALOG VIEW -->
     <div id="catalogView">
-      <!-- Profile Header -->
       <header class="nb-box profile-card">
         <div class="avatar-wrap" id="avatarWrap"></div>
         <h1 class="brand-title">
@@ -656,7 +225,6 @@
         <div class="social-row" id="socialRow"></div>
       </header>
 
-      <!-- Pinned Section -->
       <section id="pinnedSection" class="hidden">
         <div class="section-head">
           <div class="section-title">🔥 RACUN WAJIB PUNYA</div>
@@ -665,7 +233,6 @@
         <div class="pinned-scroll" id="pinnedList"></div>
       </section>
 
-      <!-- Search & View Switcher -->
       <div class="search-row">
         <div class="search-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -676,16 +243,13 @@
         </button>
       </div>
 
-      <!-- Category Tabs -->
       <div class="cat-tabs" id="catTabs"></div>
 
-      <!-- Catalog Heading -->
       <div class="section-head">
         <div class="section-title">SEMUA KATALOG</div>
         <div class="count-pill" id="productCount">0 produk</div>
       </div>
 
-      <!-- Product Container -->
       <main id="productList" class="product-list"></main>
     </div>
 
@@ -749,13 +313,11 @@
         <button class="cat-tab" data-atab="pengaturan" onclick="switchAdminTab('pengaturan')">⚙️ Pengaturan</button>
       </div>
 
-      <!-- Tab Produk -->
       <div id="atab-produk">
         <button class="nb-btn nb-btn-accent" style="width:100%;margin-bottom:12px;" onclick="openProductForm()">+ Tambah Produk Baru</button>
         <div id="adminProductList"></div>
       </div>
 
-      <!-- Tab Statistik -->
       <div id="atab-statistik" class="hidden">
         <div class="stat-grid">
           <div class="stat-card"><div class="stat-val" id="statTotalProd">0</div><div class="stat-lbl">Total Produk</div></div>
@@ -766,7 +328,6 @@
         <div id="statTopList"></div>
       </div>
 
-      <!-- Tab Pengaturan -->
       <div id="atab-pengaturan" class="hidden">
         <div class="mint-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <div>
@@ -775,7 +336,10 @@
           </div>
           <input type="checkbox" id="setMaint" style="width:22px;height:22px;cursor:pointer;" />
         </div>
-
+        <div class="form-group">
+          <label class="form-label">✨ Gemini API Key (Untuk Fitur Isi Otomatis AI)</label>
+          <input type="password" id="setGeminiKey" class="nb-input" placeholder="Kosongkan jika sudah diisi / tidak diubah" />
+        </div>
         <div class="form-group">
           <label class="form-label">Nama Toko / Brand</label>
           <input type="text" id="setBrand" class="nb-input" />
@@ -800,22 +364,10 @@
           <input type="text" id="setWa" class="nb-input" placeholder="6281234567890" />
         </div>
         <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label">Link Facebook</label>
-            <input type="text" id="setFb" class="nb-input" placeholder="https://facebook.com/..." />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Link Instagram</label>
-            <input type="text" id="setIg" class="nb-input" placeholder="https://instagram.com/..." />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Link TikTok</label>
-            <input type="text" id="setTt" class="nb-input" placeholder="https://tiktok.com/@..." />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Link YouTube</label>
-            <input type="text" id="setYt" class="nb-input" placeholder="https://youtube.com/@..." />
-          </div>
+          <div class="form-group"><label class="form-label">Link Facebook</label><input type="text" id="setFb" class="nb-input" placeholder="https://facebook.com/..." /></div>
+          <div class="form-group"><label class="form-label">Link Instagram</label><input type="text" id="setIg" class="nb-input" placeholder="https://instagram.com/..." /></div>
+          <div class="form-group"><label class="form-label">Link TikTok</label><input type="text" id="setTt" class="nb-input" placeholder="https://tiktok.com/@..." /></div>
+          <div class="form-group"><label class="form-label">Link YouTube</label><input type="text" id="setYt" class="nb-input" placeholder="https://youtube.com/@..." /></div>
         </div>
         <div class="form-grid-2">
           <div class="form-group">
@@ -825,15 +377,9 @@
               <input type="text" id="setAccentHex" class="nb-input" value="#FFD600" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Ganti PIN Admin (Opsional)</label>
-            <input type="password" id="setNewPin" class="nb-input" placeholder="Kosongkan jika tetap" />
-          </div>
+          <div class="form-group"><label class="form-label">Ganti PIN Admin (Opsional)</label><input type="password" id="setNewPin" class="nb-input" placeholder="Kosongkan jika tetap" /></div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Google Drive Folder ID (Opsional untuk Foto)</label>
-          <input type="text" id="setDriveFolder" class="nb-input" placeholder="Kosongkan untuk folder otomatis" />
-        </div>
+        <div class="form-group"><label class="form-label">Google Drive Folder ID (Opsional untuk Foto)</label><input type="text" id="setDriveFolder" class="nb-input" placeholder="Kosongkan untuk folder otomatis" /></div>
         <button class="nb-btn nb-btn-accent" style="width:100%;padding:12px;" id="btnSaveSettings">Simpan Semua Pengaturan</button>
       </div>
     </div>
@@ -843,38 +389,41 @@
   <div class="modal-backdrop" id="prodFormModal">
     <div class="nb-box modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="prodFormTitle">Tambah Produk</div>
+        <div class="modal-title" id="prodFormTitle">Tambah Produk Baru</div>
         <button class="nb-btn icon-btn" onclick="closeModal('prodFormModal')">✕</button>
       </div>
+
+      <div class="mode-switch">
+        <button type="button" class="nb-btn nb-btn-accent" id="btnModeAi" onclick="setFormMode('ai')">✨ Otomatis (AI)</button>
+        <button type="button" class="nb-btn" id="btnModeManual" onclick="setFormMode('manual')">✍️ Manual</button>
+      </div>
+
+      <div id="aiAutofillBox" class="mint-box">
+        <div style="font-weight:900;font-size:13px;margin-bottom:6px;">✨ Isi Otomatis dari Link / Teks Share Marketplace</div>
+        <textarea id="aiInputText" class="nb-textarea" rows="2" placeholder="Tempel link Shopee/TikTok atau teks hasil tombol Bagikan di sini..."></textarea>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+          <label class="nb-btn" style="font-size:11.5px;padding:7px 10px;">
+            <span id="aiShotLabel">📸 + Screenshot Produk (Opsional)</span>
+            <input type="file" accept="image/*" class="hidden" id="aiShotInput" onchange="handleAiShotSelect(this)" />
+          </label>
+          <button type="button" class="nb-btn nb-btn-accent" style="flex:1;" id="btnRunAi" onclick="runAiAutofill()">✨ Generate Isi Form</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+          AI akan mengisi Nama, Kategori, Badge, Harga, Review, & Link otomatis. Jika foto terblokir marketplace, klik tombol Upload di bawah.
+        </div>
+      </div>
+
       <input type="hidden" id="pfId" />
       <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">Nomor Racun (cth: 01)</label>
-          <input type="text" id="pfNomor" class="nb-input" placeholder="01" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Kategori</label>
-          <input type="text" id="pfKategori" class="nb-input" placeholder="Eksterior / Interior / Mesin" />
-        </div>
+        <div class="form-group"><label class="form-label">Nomor Racun (cth: 01)</label><input type="text" id="pfNomor" class="nb-input" placeholder="01" /></div>
+        <div class="form-group"><label class="form-label">Kategori</label><input type="text" id="pfKategori" class="nb-input" placeholder="Eksterior / Interior / Mesin" /></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Nama Produk *</label>
-        <input type="text" id="pfNama" class="nb-input" placeholder="Nama barang..." />
-      </div>
+      <div class="form-group"><label class="form-label">Nama Produk *</label><input type="text" id="pfNama" class="nb-input" placeholder="Nama barang..." /></div>
       <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">Badge (Opsional)</label>
-          <input type="text" id="pfBadge" class="nb-input" placeholder="Wajib Punya / Terlaris" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Estimasi Harga</label>
-          <input type="text" id="pfHarga" class="nb-input" placeholder="Rp 45.000" />
-        </div>
+        <div class="form-group"><label class="form-label">Badge (Opsional)</label><input type="text" id="pfBadge" class="nb-input" placeholder="Wajib Punya / Terlaris" /></div>
+        <div class="form-group"><label class="form-label">Estimasi Harga</label><input type="text" id="pfHarga" class="nb-input" placeholder="Rp 45.000" /></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Catatan / Review Singkat</label>
-        <textarea id="pfCatatan" class="nb-textarea" rows="2" placeholder="Review pemakaian harian..."></textarea>
-      </div>
+      <div class="form-group"><label class="form-label">Catatan / Review Singkat</label><textarea id="pfCatatan" class="nb-textarea" rows="2" placeholder="Review pemakaian harian..."></textarea></div>
       <div class="form-group">
         <label class="form-label">Foto Produk (URL atau Upload ke Drive)</label>
         <div style="display:flex;gap:8px;">
@@ -886,21 +435,11 @@
         </div>
         <div id="pfFotoPreview" class="img-preview-box hidden"></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Link Affiliate Shopee</label>
-        <input type="text" id="pfShopee" class="nb-input" placeholder="https://s.shopee.co.id/..." />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Link Affiliate TikTok Shop (Opsional)</label>
-        <input type="text" id="pfTiktok" class="nb-input" placeholder="https://vt.tiktok.com/..." />
-      </div>
+      <div class="form-group"><label class="form-label">Link Affiliate Shopee</label><input type="text" id="pfShopee" class="nb-input" placeholder="https://s.shopee.co.id/..." /></div>
+      <div class="form-group"><label class="form-label">Link Affiliate TikTok Shop (Opsional)</label><input type="text" id="pfTiktok" class="nb-input" placeholder="https://vt.tiktok.com/..." /></div>
       <div style="display:flex;gap:16px;margin:10px 0 14px;font-size:13px;font-weight:800;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="pfPinned" /> Sorotan (Pinned)
-        </label>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="pfAktif" checked /> Tampilkan di Web
-        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfPinned" /> Sorotan (Pinned)</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfAktif" checked /> Tampilkan di Web</label>
       </div>
       <button class="nb-btn nb-btn-accent" style="width:100%;padding:12px;" id="btnSaveProduct">Simpan Produk</button>
     </div>
@@ -909,158 +448,77 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==================== KONFIGURASI ====================
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec';
-    const CACHE_KEY = 'karimunkotak_catalog_cache_v4';
+    const CACHE_KEY = 'karimunkotak_catalog_cache_v5';
     const HIGHSCORE_KEY = 'karimunkotak_runner_best';
 
-    const KARIMUN_SIDE_SVG = `
-      <svg viewBox="0 0 140 120" width="84" height="72" xmlns="http://www.w3.org/2000/svg" aria-label="Si Karimun Kotak">
-        <rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/>
-        <line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/>
-        <rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/>
-        <line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/>
-        <line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/>
-        <rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/>
-        <circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/>
-        <rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/>
-        <line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/>
-        <line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/>
-        <line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/>
-        <path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/>
-        <rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/>
-        <path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
-        <line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/>
-        <rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/>
-        <line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/>
-        <rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/>
-        <rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/>
-        <circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/>
-        <circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/>
-        <circle cx="36" cy="94" r="2.2" fill="#111"/>
-        <circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/>
-        <circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/>
-        <circle cx="102" cy="94" r="2.2" fill="#111"/>
-      </svg>`;
+    const KARIMUN_SIDE_SVG = `<svg viewBox="0 0 140 120" width="84" height="72" xmlns="http://www.w3.org/2000/svg" aria-label="Si Karimun Kotak"><rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/><line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/><rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/><line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/><line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/><rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/><circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/><rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/><line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/><line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/><line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/><path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/><rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/><rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="2.2" fill="#111"/><circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="102" cy="94" r="2.2" fill="#111"/></svg>`;
 
     const DEMO_SETTINGS = {
       brand_name: 'Si Karimun Kotak',
       bio: 'Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!',
-      avatar_url: '',
-      accent_color: '#FFD600',
-      whatsapp: '6281234567890',
-      facebook: '',
-      instagram: 'https://instagram.com/sikarimunkotak',
-      tiktok: 'https://tiktok.com/@sikarimunkotak',
-      youtube: '',
-      drive_folder_id: '',
-      maintenance_mode: 'FALSE'
+      avatar_url: '', accent_color: '#FFD600', whatsapp: '6281234567890',
+      facebook: '', instagram: 'https://instagram.com/sikarimunkotak', tiktok: 'https://tiktok.com/@sikarimunkotak',
+      youtube: '', drive_folder_id: '', maintenance_mode: 'FALSE'
     };
 
     const state = {
-      products: [],
-      settings: { ...DEMO_SETTINGS },
-      category: 'Semua',
-      search: '',
-      view: 'list',
-      adminPin: '',
-      manualGameOpen: false,
-      isUploading: false
+      products: [], settings: { ...DEMO_SETTINGS }, category: 'Semua', search: '',
+      view: 'list', adminPin: '', manualGameOpen: false, isUploading: false, aiShotBase64: ''
     };
 
-    // ==================== SAFE HELPERS ====================
     const safeStorage = {
       get(k) { try { return localStorage.getItem(k); } catch { return null; } },
       set(k, v) { try { localStorage.setItem(k, v); } catch {} }
     };
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function normalizeUrl(url) {
-      const u = String(url || '').trim();
-      if (!u) return '';
-      if (/^https?:\/\//i.test(u)) return u;
-      return 'https://' + u;
-    }
-
-    function isTrue(val) {
-      return val === true || String(val).toUpperCase() === 'TRUE';
-    }
-
-    function formatPrice(val) {
-      if (val === null || val === undefined || val === '') return '';
-      if (typeof val === 'number') return 'Rp ' + val.toLocaleString('id-ID');
-      return String(val);
-    }
+    const escapeHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const normalizeUrl = u => { const s = String(u || '').trim(); return !s ? '' : (/^https?:\/\//i.test(s) ? s : 'https://' + s); };
+    const isTrue = v => v === true || String(v).toUpperCase() === 'TRUE';
+    const formatPrice = v => (v === null || v === undefined || v === '') ? '' : (typeof v === 'number' ? 'Rp ' + v.toLocaleString('id-ID') : String(v));
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
+      el.textContent = msg; el.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function setSyncStatus(mode, text) {
-      const dot = document.getElementById('syncDot');
-      const txt = document.getElementById('syncText');
-      dot.className = 'dot ' + (mode === 'syncing' ? 'syncing' : mode === 'offline' ? 'offline' : '');
-      txt.textContent = text;
+      document.getElementById('syncDot').className = 'dot ' + (mode === 'syncing' ? 'syncing' : mode === 'offline' ? 'offline' : '');
+      document.getElementById('syncText').textContent = text;
     }
 
-    async function fetchWithTimeout(url, options = {}, timeout = 12000) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), timeout);
-      try {
-        const res = await fetch(url, { ...options, signal: controller.signal });
-        clearTimeout(id);
-        return res;
-      } catch (err) {
-        clearTimeout(id);
-        throw err;
-      }
+    async function fetchWithTimeout(url, options = {}, timeout = 15000) {
+      const c = new AbortController();
+      const id = setTimeout(() => c.abort(), timeout);
+      try { const r = await fetch(url, { ...options, signal: c.signal }); clearTimeout(id); return r; }
+      catch (e) { clearTimeout(id); throw e; }
     }
 
-    async function gasPost(payload) {
+    async function gasPost(payload, timeout = 30000) {
       const res = await fetchWithTimeout(DEFAULT_GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }, 25000);
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload)
+      }, timeout);
       const data = await res.json();
       if (data.status === 'error') throw new Error(data.message || 'Gagal memproses permintaan');
       return data;
     }
 
-    // ==================== VIEW MODE (CATALOG vs MAINTENANCE/GAME) ====================
     function showMaintenanceView(mode = 'maintenance') {
       document.getElementById('catalogView').classList.add('hidden');
       document.getElementById('maintenanceView').classList.remove('hidden');
-
-      const badge = document.getElementById('maintBadge');
-      const title = document.getElementById('maintTitle');
-      const sub = document.getElementById('maintSubtitle');
-      const btnBack = document.getElementById('btnCloseGameView');
-
+      const badge = document.getElementById('maintBadge'), title = document.getElementById('maintTitle'),
+            sub = document.getElementById('maintSubtitle'), btnBack = document.getElementById('btnCloseGameView');
       if (mode === 'fun') {
-        badge.textContent = '🎮 MODE SANTAI • MINI-GAME';
-        title.textContent = 'Si Karimun Kotak Runner';
+        badge.textContent = '🎮 MODE SANTAI • MINI-GAME'; title.textContent = 'Si Karimun Kotak Runner';
         sub.innerHTML = 'Bantu <strong>Si Karimun Kotak</strong> melewati jalanan rusak & rintangan, kumpulkan bintang sebanyak mungkin!';
         btnBack.classList.remove('hidden');
       } else if (mode === 'offline') {
-        badge.textContent = '📡 KONEKSI TERPUTUS';
-        title.textContent = 'Server / Jaringan Sedang Offline';
+        badge.textContent = '📡 KONEKSI TERPUTUS'; title.textContent = 'Server / Jaringan Sedang Offline';
         sub.innerHTML = 'Koneksi internet atau server katalog sedang gangguan. Sambil menunggu pulih, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
         btnBack.classList.add('hidden');
       } else {
-        badge.textContent = '⚠️ SISTEM DALAM PEMELIHARAAN';
-        title.textContent = 'Sistem Sedang Dalam Perbaikan';
+        badge.textContent = '⚠️ SISTEM DALAM PEMELIHARAAN'; title.textContent = 'Sistem Sedang Dalam Perbaikan';
         sub.innerHTML = 'Mohon maaf, etalase sedang diperbarui. Sambil menunggu, yuk mainkan <strong>Si Karimun Kotak Runner</strong>!';
         btnBack.classList.add('hidden');
       }
@@ -1074,35 +532,27 @@
       RunnerGame.stopLoop();
     }
 
-    // ==================== DATA LOADING ====================
     function loadCache() {
       const raw = safeStorage.get(CACHE_KEY);
       if (raw) {
         try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.products)) state.products = parsed.products;
-          if (parsed.settings) state.settings = { ...DEMO_SETTINGS, ...parsed.settings };
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.products)) state.products = p.products;
+          if (p.settings) state.settings = { ...DEMO_SETTINGS, ...p.settings };
           return true;
         } catch {}
       }
       return false;
     }
 
-    function saveCache() {
-      safeStorage.set(CACHE_KEY, JSON.stringify({
-        products: state.products,
-        settings: state.settings
-      }));
-    }
+    function saveCache() { safeStorage.set(CACHE_KEY, JSON.stringify({ products: state.products, settings: state.settings })); }
 
     async function syncFromServer(showNotify = false) {
       if (!navigator.onLine) {
-        setSyncStatus('offline', 'JARINGAN MATI');
-        showMaintenanceView('offline');
+        setSyncStatus('offline', 'JARINGAN MATI'); showMaintenanceView('offline');
         if (showNotify) showToast('Internet masih terputus!');
         return;
       }
-
       setSyncStatus('syncing', 'MEMUAT...');
       try {
         const res = await fetchWithTimeout(DEFAULT_GAS_URL + '?t=' + Date.now(), {}, 12000);
@@ -1110,84 +560,50 @@
         if (data.status === 'ok') {
           state.products = Array.isArray(data.products) ? data.products : [];
           state.settings = { ...DEMO_SETTINGS, ...(data.settings || {}) };
-          saveCache();
-          renderAll();
-
-          if (isTrue(state.settings.maintenance_mode)) {
-            setSyncStatus('offline', 'PERBAIKAN');
-            showMaintenanceView('maintenance');
-          } else {
-            setSyncStatus('live', 'ETALASE LIVE');
-            if (!state.manualGameOpen) showCatalogView();
-          }
-
-          if (document.getElementById('adminModal').classList.contains('open')) {
-            renderAdmin();
-          }
+          saveCache(); renderAll();
+          if (isTrue(state.settings.maintenance_mode)) { setSyncStatus('offline', 'PERBAIKAN'); showMaintenanceView('maintenance'); }
+          else { setSyncStatus('live', 'ETALASE LIVE'); if (!state.manualGameOpen) showCatalogView(); }
+          if (document.getElementById('adminModal').classList.contains('open')) renderAdmin();
           if (showNotify) showToast('Data berhasil disinkronkan!');
-        } else {
-          throw new Error(data.message || 'Respon tidak valid');
-        }
-      } catch (err) {
-        setSyncStatus('offline', 'MODE OFFLINE');
-        showMaintenanceView('offline');
+        } else throw new Error(data.message || 'Respon tidak valid');
+      } catch {
+        setSyncStatus('offline', 'MODE OFFLINE'); showMaintenanceView('offline');
         if (showNotify) showToast('Server belum merespon, coba lagi sebentar.');
       }
     }
 
-    // ==================== RENDER PUBLIC ====================
-    function applyAccent(color) {
-      const c = color && /^#[0-9A-Fa-f]{6}$/.test(color) ? color : '#FFD600';
-      document.documentElement.style.setProperty('--accent', c);
-    }
-
     function renderHeader() {
       const s = state.settings;
-      applyAccent(s.accent_color);
+      const c = s.accent_color && /^#[0-9A-Fa-f]{6}$/.test(s.accent_color) ? s.accent_color : '#FFD600';
+      document.documentElement.style.setProperty('--accent', c);
       document.title = (s.brand_name || 'Si Karimun Kotak') + ' — Katalog Afiliasi Pro';
       document.getElementById('brandName').textContent = s.brand_name || 'Si Karimun Kotak';
       document.getElementById('brandBio').textContent = s.bio || '';
       document.getElementById('footerBrand').textContent = `© ${s.brand_name || 'Si Karimun Kotak'} • Katalog Afiliasi Pro`;
 
-      const avatarWrap = document.getElementById('avatarWrap');
-      if (s.avatar_url && s.avatar_url.trim()) {
-        avatarWrap.innerHTML = `<img src="${escapeHtml(normalizeUrl(s.avatar_url))}" referrerpolicy="no-referrer" alt="Avatar" onerror="this.parentElement.innerHTML=KARIMUN_SIDE_SVG" />`;
-      } else {
-        avatarWrap.innerHTML = KARIMUN_SIDE_SVG;
-      }
+      const aw = document.getElementById('avatarWrap');
+      aw.innerHTML = (s.avatar_url && s.avatar_url.trim())
+        ? `<img src="${escapeHtml(normalizeUrl(s.avatar_url))}" referrerpolicy="no-referrer" alt="Avatar" onerror="this.parentElement.innerHTML=KARIMUN_SIDE_SVG" />`
+        : KARIMUN_SIDE_SVG;
 
-      const socials = [];
-      if (s.facebook && s.facebook.trim()) {
-        socials.push(`<a href="${escapeHtml(normalizeUrl(s.facebook))}" target="_blank" rel="noopener" class="nb-btn social-btn social-fb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>`);
-      }
-      if (s.instagram && s.instagram.trim()) {
-        socials.push(`<a href="${escapeHtml(normalizeUrl(s.instagram))}" target="_blank" rel="noopener" class="nb-btn social-btn social-ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>`);
-      }
-      if (s.tiktok && s.tiktok.trim()) {
-        socials.push(`<a href="${escapeHtml(normalizeUrl(s.tiktok))}" target="_blank" rel="noopener" class="nb-btn social-btn social-tt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>TikTok</a>`);
-      }
-      if (s.youtube && s.youtube.trim()) {
-        socials.push(`<a href="${escapeHtml(normalizeUrl(s.youtube))}" target="_blank" rel="noopener" class="nb-btn social-btn social-yt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a>`);
-      }
-      document.getElementById('socialRow').innerHTML = socials.join('');
+      const soc = [];
+      if (s.facebook && s.facebook.trim()) soc.push(`<a href="${escapeHtml(normalizeUrl(s.facebook))}" target="_blank" rel="noopener" class="nb-btn social-btn social-fb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>`);
+      if (s.instagram && s.instagram.trim()) soc.push(`<a href="${escapeHtml(normalizeUrl(s.instagram))}" target="_blank" rel="noopener" class="nb-btn social-btn social-ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>`);
+      if (s.tiktok && s.tiktok.trim()) soc.push(`<a href="${escapeHtml(normalizeUrl(s.tiktok))}" target="_blank" rel="noopener" class="nb-btn social-btn social-tt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>TikTok</a>`);
+      if (s.youtube && s.youtube.trim()) soc.push(`<a href="${escapeHtml(normalizeUrl(s.youtube))}" target="_blank" rel="noopener" class="nb-btn social-btn social-yt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a>`);
+      document.getElementById('socialRow').innerHTML = soc.join('');
 
-      const waBtn = document.getElementById('waFloat');
-      const waNum = String(s.whatsapp || '').replace(/\D/g, '');
-      if (waNum) {
-        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''))}`;
-        waBtn.classList.remove('hidden');
-      } else {
-        waBtn.classList.add('hidden');
-      }
+      const waBtn = document.getElementById('waFloat'), waNum = String(s.whatsapp || '').replace(/\D/g, '');
+      if (waNum) { waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''))}`; waBtn.classList.remove('hidden'); }
+      else waBtn.classList.add('hidden');
     }
 
     function renderPinned() {
       const pinned = state.products.filter(p => p.aktif !== false && p.pinned);
       const sec = document.getElementById('pinnedSection');
-      const list = document.getElementById('pinnedList');
       if (!pinned.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
-      list.innerHTML = pinned.map(p => `
+      document.getElementById('pinnedList').innerHTML = pinned.map(p => `
         <div class="nb-box pinned-card" onclick="openDetail('${escapeHtml(p.id)}')">
           <div class="pinned-thumb">
             ${p.foto ? `<img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" loading="lazy" onerror="this.outerHTML='<span style=font-size:28px>📦</span>'" />` : `<span style="font-size:28px;">📦</span>`}
@@ -1195,17 +611,13 @@
           </div>
           <div style="font-size:13px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(p.nama)}</div>
           <div class="prod-price" style="font-size:12.5px;">${escapeHtml(formatPrice(p.harga))}</div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function renderCategories() {
-      const active = state.products.filter(p => p.aktif !== false);
-      const cats = ['Semua', ...new Set(active.map(p => p.kategori).filter(Boolean))];
+      const cats = ['Semua', ...new Set(state.products.filter(p => p.aktif !== false).map(p => p.kategori).filter(Boolean))];
       if (!cats.includes(state.category)) state.category = 'Semua';
-      document.getElementById('catTabs').innerHTML = cats.map(c => `
-        <button class="cat-tab ${state.category === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>
-      `).join('');
+      document.getElementById('catTabs').innerHTML = cats.map(c => `<button class="cat-tab ${state.category === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join('');
     }
 
     function renderProducts() {
@@ -1214,24 +626,14 @@
         if (p.aktif === false) return false;
         if (state.category !== 'Semua' && p.kategori !== state.category) return false;
         if (!q) return true;
-        return (
-          String(p.nomor || '').toLowerCase().includes(q) ||
-          String(p.nama || '').toLowerCase().includes(q) ||
-          String(p.kategori || '').toLowerCase().includes(q) ||
-          String(p.catatan || '').toLowerCase().includes(q)
-        );
+        return String(p.nomor || '').toLowerCase().includes(q) || String(p.nama || '').toLowerCase().includes(q) ||
+               String(p.kategori || '').toLowerCase().includes(q) || String(p.catatan || '').toLowerCase().includes(q);
       });
-
       document.getElementById('productCount').textContent = `${filtered.length} produk`;
-      const container = document.getElementById('productList');
-      container.className = 'product-list' + (state.view === 'grid' ? ' grid-view' : '');
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="nb-box empty-state">Produk tidak ditemukan. Coba kata kunci atau nomor racun lain!</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(p => `
+      const cont = document.getElementById('productList');
+      cont.className = 'product-list' + (state.view === 'grid' ? ' grid-view' : '');
+      if (!filtered.length) { cont.innerHTML = `<div class="nb-box empty-state">Produk tidak ditemukan. Coba kata kunci atau nomor racun lain!</div>`; return; }
+      cont.innerHTML = filtered.map(p => `
         <article class="nb-box product-card">
           <div class="prod-thumb" onclick="openDetail('${escapeHtml(p.id)}')">
             ${p.foto ? `<img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" loading="lazy" onerror="this.outerHTML='<span style=font-size:30px>📦</span>'" />` : `<span style="font-size:30px;">📦</span>`}
@@ -1251,30 +653,15 @@
               ${p.link_tiktok ? `<a href="${escapeHtml(normalizeUrl(p.link_tiktok))}" target="_blank" rel="noopener" class="nb-btn nb-btn-tiktok" onclick="trackClick('${escapeHtml(p.id)}','tiktok')">TikTok</a>` : ''}
             </div>
           </div>
-        </article>
-      `).join('');
+        </article>`).join('');
     }
 
-    function renderAll() {
-      renderHeader();
-      renderPinned();
-      renderCategories();
-      renderProducts();
-    }
+    function renderAll() { renderHeader(); renderPinned(); renderCategories(); renderProducts(); }
+    function setCategory(cat) { state.category = cat; renderCategories(); renderProducts(); }
 
-    function setCategory(cat) {
-      state.category = cat;
-      renderCategories();
-      renderProducts();
-    }
-
-    // ==================== DETAIL & CLICK TRACKING ====================
     function openDetail(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      const shopeeUrl = normalizeUrl(p.link_shopee);
-      const tiktokUrl = normalizeUrl(p.link_tiktok);
-
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      const sh = normalizeUrl(p.link_shopee), tt = normalizeUrl(p.link_tiktok);
       document.getElementById('detailContent').innerHTML = `
         <div class="yellow-banner">
           <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;">RACUN #${escapeHtml(p.nomor)} • ${escapeHtml(p.kategori || 'Umum')}</div>
@@ -1283,115 +670,107 @@
         </div>
         ${p.foto ? `<div style="margin-bottom:12px;border:2.5px solid var(--border);border-radius:12px;overflow:hidden;max-height:260px;display:flex;justify-content:center;background:#fff;"><img src="${escapeHtml(p.foto)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.nama)}" style="max-width:100%;max-height:260px;object-fit:contain;" /></div>` : ''}
         ${p.catatan ? `<div class="mint-box"><strong>Catatan / Review:</strong><br/>${escapeHtml(p.catatan)}</div>` : ''}
-        ${shopeeUrl ? `
-          <div class="form-label">Link Shopee</div>
-          <div class="copy-row">
-            <input type="text" class="nb-input" value="${escapeHtml(shopeeUrl)}" readonly />
-            <button class="nb-btn" onclick="copyText('${escapeHtml(shopeeUrl)}')">Salin</button>
-          </div>` : ''}
-        ${tiktokUrl ? `
-          <div class="form-label">Link TikTok Shop</div>
-          <div class="copy-row">
-            <input type="text" class="nb-input" value="${escapeHtml(tiktokUrl)}" readonly />
-            <button class="nb-btn" onclick="copyText('${escapeHtml(tiktokUrl)}')">Salin</button>
-          </div>` : ''}
+        ${sh ? `<div class="form-label">Link Shopee</div><div class="copy-row"><input type="text" class="nb-input" value="${escapeHtml(sh)}" readonly /><button class="nb-btn" onclick="copyText('${escapeHtml(sh)}')">Salin</button></div>` : ''}
+        ${tt ? `<div class="form-label">Link TikTok Shop</div><div class="copy-row"><input type="text" class="nb-input" value="${escapeHtml(tt)}" readonly /><button class="nb-btn" onclick="copyText('${escapeHtml(tt)}')">Salin</button></div>` : ''}
         <div style="display:flex;gap:8px;margin-top:14px;">
-          ${shopeeUrl ? `<a href="${escapeHtml(shopeeUrl)}" target="_blank" rel="noopener" class="nb-btn nb-btn-shopee" style="flex:1;padding:11px;" onclick="trackClick('${escapeHtml(p.id)}','shopee')">Beli di Shopee</a>` : ''}
-          ${tiktokUrl ? `<a href="${escapeHtml(tiktokUrl)}" target="_blank" rel="noopener" class="nb-btn nb-btn-tiktok" style="flex:1;padding:11px;" onclick="trackClick('${escapeHtml(p.id)}','tiktok')">Beli di TikTok</a>` : ''}
-        </div>
-      `;
+          ${sh ? `<a href="${escapeHtml(sh)}" target="_blank" rel="noopener" class="nb-btn nb-btn-shopee" style="flex:1;padding:11px;" onclick="trackClick('${escapeHtml(p.id)}','shopee')">Beli di Shopee</a>` : ''}
+          ${tt ? `<a href="${escapeHtml(tt)}" target="_blank" rel="noopener" class="nb-btn nb-btn-tiktok" style="flex:1;padding:11px;" onclick="trackClick('${escapeHtml(p.id)}','tiktok')">Beli di TikTok</a>` : ''}
+        </div>`;
       openModal('detailModal');
     }
 
     function trackClick(id, platform) {
       const p = state.products.find(x => x.id === id);
       if (p) { p.klik = (Number(p.klik) || 0) + 1; saveCache(); }
-      try {
-        fetch(DEFAULT_GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'trackClick', id, platform }),
-          keepalive: true
-        });
-      } catch {}
+      try { fetch(DEFAULT_GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'trackClick', id, platform }), keepalive: true }); } catch {}
     }
 
     function copyText(txt) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(() => showToast('Link disalin!')).catch(() => showToast('Gagal menyalin'));
-      } else {
-        showToast('Salin manual link di kotak');
-      }
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('Link disalin!')).catch(() => showToast('Gagal menyalin'));
+      else showToast('Salin manual link di kotak');
     }
 
-    // ==================== MODAL, ADMIN & IMAGE UPLOAD ====================
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function setFormMode(mode) {
+      const isAi = mode === 'ai';
+      document.getElementById('aiAutofillBox').classList.toggle('hidden', !isAi);
+      document.getElementById('btnModeAi').classList.toggle('nb-btn-accent', isAi);
+      document.getElementById('btnModeManual').classList.toggle('nb-btn-accent', !isAi);
+    }
+
+    async function handleAiShotSelect(input) {
+      const file = input.files && input.files[0]; if (!file) return;
+      try {
+        state.aiShotBase64 = await compressImage(file, 850, 0.75);
+        document.getElementById('aiShotLabel').textContent = '✅ Screenshot Siap';
+        showToast('Screenshot siap dibaca AI!');
+      } catch { showToast('Gagal memproses screenshot'); }
+      finally { input.value = ''; }
+    }
+
+    async function runAiAutofill() {
+      const inputText = document.getElementById('aiInputText').value.trim();
+      if (!inputText && !state.aiShotBase64) return showToast('Tempel link/teks produk atau pilih screenshot dulu!');
+      const btn = document.getElementById('btnRunAi');
+      btn.disabled = true; btn.textContent = '✨ AI sedang membaca...';
+      try {
+        const res = await gasPost({ action: 'aiAutofill', pin: state.adminPin, inputText, imageBase64: state.aiShotBase64 }, 35000);
+        const d = res.data || {};
+        if (d.nama) document.getElementById('pfNama').value = d.nama;
+        if (d.kategori) document.getElementById('pfKategori').value = d.kategori;
+        if (d.badge) document.getElementById('pfBadge').value = d.badge;
+        if (d.harga) document.getElementById('pfHarga').value = d.harga;
+        if (d.catatan) document.getElementById('pfCatatan').value = d.catatan;
+        if (d.foto) { document.getElementById('pfFoto').value = d.foto; updatePreview('pfFoto', 'pfFotoPreview'); }
+        if (d.link_shopee) document.getElementById('pfShopee').value = d.link_shopee;
+        if (d.link_tiktok) document.getElementById('pfTiktok').value = d.link_tiktok;
+        showToast('✨ Form terisi otomatis! Silakan cek lalu Simpan.');
+      } catch (err) { showToast(err.message || 'Gagal menjalankan AI'); }
+      finally { btn.disabled = false; btn.textContent = '✨ Generate Isi Form'; }
+    }
+
+    const openModal = id => document.getElementById(id).classList.add('open');
+    const closeModal = id => document.getElementById(id).classList.remove('open');
 
     function switchAdminTab(tab) {
-      ['produk', 'statistik', 'pengaturan'].forEach(t => {
-        document.getElementById('atab-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('[data-atab]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.atab === tab);
-      });
+      ['produk', 'statistik', 'pengaturan'].forEach(t => document.getElementById('atab-' + t).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
     }
 
     function updatePreview(inputId, previewId) {
-      const url = document.getElementById(inputId).value.trim();
-      const box = document.getElementById(previewId);
+      const url = document.getElementById(inputId).value.trim(), box = document.getElementById(previewId);
       if (!url) { box.classList.add('hidden'); box.innerHTML = ''; return; }
       box.classList.remove('hidden');
-      box.innerHTML = `
-        <img src="${escapeHtml(normalizeUrl(url))}" referrerpolicy="no-referrer" alt="Preview" onerror="this.style.opacity=0.3" />
-        <div style="font-size:12px;font-weight:800;min-width:0;flex:1;">
-          <div>✅ Foto siap disimpan</div>
-          <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(url)}</div>
-        </div>`;
+      box.innerHTML = `<img src="${escapeHtml(normalizeUrl(url))}" referrerpolicy="no-referrer" alt="Preview" onerror="this.style.opacity=0.3" /><div style="font-size:12px;font-weight:800;min-width:0;flex:1;"><div>✅ Foto siap disimpan</div><div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(url)}</div></div>`;
     }
 
     function renderAdmin() {
       document.getElementById('adminProductList').innerHTML = state.products.map(p => `
         <div class="admin-prod-item">
           <div style="min-width:0;flex:1;">
-            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              #${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}
-            </div>
-            <div style="font-size:11.5px;color:var(--muted);">
-              ${escapeHtml(p.kategori || '-')} • ${p.klik || 0} klik • ${p.foto ? '🖼️ Ada foto' : 'Tanpa foto'}
-            </div>
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(p.kategori || '-')} • ${p.klik || 0} klik • ${p.foto ? '🖼️ Ada foto' : 'Tanpa foto'}</div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
             <button class="nb-btn" style="padding:6px 10px;font-size:12px;" onclick="openProductForm('${escapeHtml(p.id)}')">Edit</button>
             <button class="nb-btn nb-btn-danger" style="padding:6px 10px;font-size:12px;" onclick="deleteProduct('${escapeHtml(p.id)}')">Hapus</button>
           </div>
-        </div>
-      `).join('') || '<div class="empty-state">Belum ada produk.</div>';
+        </div>`).join('') || '<div class="empty-state">Belum ada produk.</div>';
 
-      const totalKlik = state.products.reduce((acc, p) => acc + (Number(p.klik) || 0), 0);
-      const aktifCount = state.products.filter(p => p.aktif !== false).length;
       document.getElementById('statTotalProd').textContent = state.products.length;
-      document.getElementById('statTotalKlik').textContent = totalKlik;
-      document.getElementById('statAktifProd').textContent = aktifCount;
+      document.getElementById('statTotalKlik').textContent = state.products.reduce((a, p) => a + (Number(p.klik) || 0), 0);
+      document.getElementById('statAktifProd').textContent = state.products.filter(p => p.aktif !== false).length;
 
       const sorted = [...state.products].sort((a, b) => (Number(b.klik) || 0) - (Number(a.klik) || 0)).slice(0, 8);
-      const maxKlik = Math.max(1, Number(sorted[0]?.klik) || 1);
-      document.getElementById('statTopList').innerHTML = sorted.map(p => {
-        const pct = Math.round(((Number(p.klik) || 0) / maxKlik) * 100);
-        return `
-          <div style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:3px;">
-              <span>#${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}</span>
-              <span>${p.klik || 0} klik</span>
-            </div>
-            <div style="height:10px;border:2px solid var(--border);border-radius:999px;background:var(--card);overflow:hidden;">
-              <div style="height:100%;width:${pct}%;background:var(--accent);"></div>
-            </div>
-          </div>`;
-      }).join('');
+      const maxK = Math.max(1, Number(sorted[0]?.klik) || 1);
+      document.getElementById('statTopList').innerHTML = sorted.map(p => `
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:3px;"><span>#${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}</span><span>${p.klik || 0} klik</span></div>
+          <div style="height:10px;border:2px solid var(--border);border-radius:999px;background:var(--card);overflow:hidden;"><div style="height:100%;width:${Math.round(((Number(p.klik)||0)/maxK)*100)}%;background:var(--accent);"></div></div>
+        </div>`).join('');
 
       const s = state.settings;
       document.getElementById('setMaint').checked = isTrue(s.maintenance_mode);
+      document.getElementById('setGeminiKey').value = '';
       document.getElementById('setBrand').value = s.brand_name || '';
       document.getElementById('setBio').value = s.bio || '';
       document.getElementById('setAvatar').value = s.avatar_url || '';
@@ -1410,6 +789,9 @@
     function openProductForm(id = '') {
       const p = state.products.find(x => x.id === id);
       document.getElementById('prodFormTitle').textContent = p ? 'Edit Produk' : 'Tambah Produk Baru';
+      document.getElementById('aiInputText').value = ''; state.aiShotBase64 = '';
+      document.getElementById('aiShotLabel').textContent = '📸 + Screenshot Produk (Opsional)';
+      setFormMode(p ? 'manual' : 'ai');
       document.getElementById('pfId').value = p ? p.id : '';
       document.getElementById('pfNomor').value = p ? p.nomor : String(state.products.length + 1).padStart(2, '0');
       document.getElementById('pfKategori').value = p ? (p.kategori || '') : 'Aksesoris';
@@ -1431,296 +813,146 @@
       try {
         await gasPost({ action: 'deleteProduct', pin: state.adminPin, id });
         state.products = state.products.filter(p => p.id !== id);
-        saveCache();
-        renderAll();
-        renderAdmin();
-        showToast('Produk dihapus!');
-      } catch (err) {
-        showToast('Gagal hapus: ' + err.message);
-      }
+        saveCache(); renderAll(); renderAdmin(); showToast('Produk dihapus!');
+      } catch (err) { showToast('Gagal hapus: ' + err.message); }
     }
 
-    async function handleImageUpload(input, targetInputId, previewId, labelId, saveBtnId) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-
+    async function handleImageUpload(input, targetId, previewId, labelId, saveBtnId) {
+      const file = input.files && input.files[0]; if (!file) return;
       state.isUploading = true;
-      const lbl = document.getElementById(labelId);
-      const saveBtn = document.getElementById(saveBtnId);
-      const origSaveText = saveBtn.textContent;
+      const lbl = document.getElementById(labelId), saveBtn = document.getElementById(saveBtnId), orig = saveBtn.textContent;
       if (lbl) lbl.querySelector('span').textContent = 'Uploading...';
       if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Menunggu upload foto...'; }
-
       showToast('Mengunggah foto ke Google Drive...');
       try {
         const base64 = await compressImage(file, 900, 0.8);
-        const res = await gasPost({
-          action: 'uploadImage',
-          pin: state.adminPin,
-          base64,
-          mimeType: 'image/jpeg',
-          fileName: 'img_' + Date.now() + '.jpg'
-        });
-        document.getElementById(targetInputId).value = res.url;
-        updatePreview(targetInputId, previewId);
+        const res = await gasPost({ action: 'uploadImage', pin: state.adminPin, base64, mimeType: 'image/jpeg', fileName: 'img_' + Date.now() + '.jpg' });
+        document.getElementById(targetId).value = res.url;
+        updatePreview(targetId, previewId);
         showToast('Foto selesai diunggah! Klik Simpan.');
-      } catch (err) {
-        showToast('Upload gagal: ' + err.message);
-      } finally {
+      } catch (err) { showToast('Upload gagal: ' + err.message); }
+      finally {
         state.isUploading = false;
         if (lbl) lbl.querySelector('span').textContent = 'Upload';
-        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = origSaveText; }
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = orig; }
         input.value = '';
       }
     }
 
-    function compressImage(file, maxWidth, quality) {
+    function compressImage(file, maxW, q) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = e => {
+        const r = new FileReader();
+        r.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
+            const c = document.createElement('canvas');
             let w = img.width, h = img.height;
-            if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', q));
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        r.onerror = reject; r.readAsDataURL(file);
       });
     }
 
-    // ==================== MINI-GAME: SI KARIMUN KOTAK RUNNER ====================
     const RunnerGame = (() => {
-      const canvas = document.getElementById('runnerCanvas');
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      const GROUND_Y = 172;
-
-      let rafId = null;
-      let running = false;
-      let gameOver = false;
-      let score = 0;
-      let best = Number(safeStorage.get(HIGHSCORE_KEY)) || 0;
-      let speed = 5.4;
-      let frame = 0;
-      let roadOffset = 0;
-
-      const car = { x: 64, y: GROUND_Y - 46, w: 66, h: 46, vy: 0, jumps: 0 };
-      let obstacles = [];
-      let stars = [];
-
+      const canvas = document.getElementById('runnerCanvas'), ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height, GY = 172;
+      let rafId = null, running = false, gameOver = false, score = 0, speed = 5.4, frame = 0, roadOffset = 0;
+      let best = Number(safeStorage.get(HIGHSCORE_KEY)) || 0, obstacles = [], stars = [];
+      const car = { x: 64, y: GY - 46, w: 66, h: 46, vy: 0, jumps: 0 };
       document.getElementById('gameBest').textContent = best;
 
       function reset() {
-        score = 0;
-        speed = 5.4;
-        frame = 0;
-        obstacles = [];
-        stars = [];
-        car.y = GROUND_Y - car.h;
-        car.vy = 0;
-        car.jumps = 0;
-        gameOver = false;
-        running = true;
+        score = 0; speed = 5.4; frame = 0; obstacles = []; stars = [];
+        car.y = GY - car.h; car.vy = 0; car.jumps = 0; gameOver = false; running = true;
         document.getElementById('gameScore').textContent = '0';
       }
-
-      function jump() {
-        if (!running || gameOver) { reset(); return; }
-        if (car.jumps < 2) {
-          car.vy = -10.8;
-          car.jumps++;
-        }
-      }
-
+      function jump() { if (!running || gameOver) { reset(); return; } if (car.jumps < 2) { car.vy = -10.8; car.jumps++; } }
       function drawKarimun(x, y) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = '#8A9A5B'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
-        ctx.fillRect(10, 0, 12, 7); ctx.strokeRect(10, 0, 12, 7);
-        ctx.fillStyle = '#E86A33';
-        ctx.fillRect(24, 1, 10, 6); ctx.strokeRect(24, 1, 10, 6);
-        ctx.fillStyle = '#FFD600';
-        ctx.beginPath(); ctx.arc(39, 4, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#2A2A2A';
-        ctx.fillRect(8, 7, 36, 4); ctx.strokeRect(8, 7, 36, 4);
-        ctx.fillStyle = '#1E2022';
-        ctx.beginPath();
-        ctx.moveTo(4, 12); ctx.lineTo(44, 12); ctx.lineTo(52, 23);
-        ctx.lineTo(64, 25); ctx.lineTo(64, 38); ctx.lineTo(4, 38); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#7DD3FC';
-        ctx.fillRect(8, 15, 10, 11); ctx.strokeRect(8, 15, 10, 11);
-        ctx.fillRect(21, 15, 11, 11); ctx.strokeRect(21, 15, 11, 11);
+        ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#8A9A5B'; ctx.fillRect(10, 0, 12, 7); ctx.strokeRect(10, 0, 12, 7);
+        ctx.fillStyle = '#E86A33'; ctx.fillRect(24, 1, 10, 6); ctx.strokeRect(24, 1, 10, 6);
+        ctx.fillStyle = '#FFD600'; ctx.beginPath(); ctx.arc(39, 4, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2A2A2A'; ctx.fillRect(8, 7, 36, 4); ctx.strokeRect(8, 7, 36, 4);
+        ctx.fillStyle = '#1E2022'; ctx.beginPath(); ctx.moveTo(4, 12); ctx.lineTo(44, 12); ctx.lineTo(52, 23); ctx.lineTo(64, 25); ctx.lineTo(64, 38); ctx.lineTo(4, 38); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7DD3FC'; ctx.fillRect(8, 15, 10, 11); ctx.strokeRect(8, 15, 10, 11); ctx.fillRect(21, 15, 11, 11); ctx.strokeRect(21, 15, 11, 11);
         ctx.beginPath(); ctx.moveTo(35, 15); ctx.lineTo(42, 15); ctx.lineTo(48, 26); ctx.lineTo(35, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#EF4444'; ctx.fillRect(4, 29, 4, 6);
-        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(59, 27, 5, 6);
-        [16, 51].forEach(wx => {
-          ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(wx, 39, 7.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#E5E7EB'; ctx.beginPath(); ctx.arc(wx, 39, 3.5, 0, Math.PI * 2); ctx.fill();
-        });
+        ctx.fillStyle = '#EF4444'; ctx.fillRect(4, 29, 4, 6); ctx.fillStyle = '#FFF'; ctx.fillRect(59, 27, 5, 6);
+        [16, 51].forEach(wx => { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(wx, 39, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#E5E7EB'; ctx.beginPath(); ctx.arc(wx, 39, 3.5, 0, Math.PI * 2); ctx.fill(); });
         ctx.restore();
       }
-
-      function drawObstacle(o) {
-        ctx.save();
-        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5;
+      function drawObs(o) {
+        ctx.save(); ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5;
         if (o.type === 'cone') {
-          ctx.fillStyle = '#F97316';
-          ctx.beginPath();
-          ctx.moveTo(o.x + o.w / 2, o.y);
-          ctx.lineTo(o.x + o.w, o.y + o.h);
-          ctx.lineTo(o.x, o.y + o.h);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#FFF';
-          ctx.fillRect(o.x + 6, o.y + o.h * 0.5, o.w - 12, 5);
+          ctx.fillStyle = '#F97316'; ctx.beginPath(); ctx.moveTo(o.x + o.w / 2, o.y); ctx.lineTo(o.x + o.w, o.y + o.h); ctx.lineTo(o.x, o.y + o.h); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFF'; ctx.fillRect(o.x + 6, o.y + o.h * 0.5, o.w - 12, 5);
         } else if (o.type === 'tire') {
-          ctx.fillStyle = '#262626';
-          ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#FFFDF7';
-          ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#262626'; ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFDF7'; ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         } else {
-          ctx.fillStyle = '#FFD600';
-          ctx.beginPath();
-          ctx.arc(o.x + o.w / 2, o.y + o.h, o.w / 2, Math.PI, 0);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFD600'; ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h, o.w / 2, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
         }
         ctx.restore();
       }
-
       function drawStar(st) {
-        ctx.save();
-        ctx.translate(st.x, st.y);
-        ctx.fillStyle = '#FFD600'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
-        ctx.beginPath();
+        ctx.save(); ctx.translate(st.x, st.y); ctx.fillStyle = '#FFD600'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.beginPath();
         for (let i = 0; i < 5; i++) {
           ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * 10, -Math.sin((18 + i * 72) * Math.PI / 180) * 10);
           ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * 4.5, -Math.sin((54 + i * 72) * Math.PI / 180) * 4.5);
         }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.restore();
+        ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
       }
-
       function tick() {
-        ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, W, H);
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = 'rgba(17,17,17,0.06)'; ctx.lineWidth = 1;
-        for (let gx = 0; gx < W; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GROUND_Y); ctx.stroke(); }
-        for (let gy = 0; gy < GROUND_Y; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
-
-        ctx.fillStyle = '#262626'; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-        ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
-
-        ctx.fillStyle = '#FFD600';
-        for (let rx = -roadOffset; rx < W; rx += 56) {
-          ctx.fillRect(rx, GROUND_Y + 16, 28, 5);
-        }
-
+        for (let gx = 0; gx < W; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GY); ctx.stroke(); }
+        for (let gy = 0; gy < GY; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        ctx.fillStyle = '#262626'; ctx.fillRect(0, GY, W, H - GY);
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, GY); ctx.lineTo(W, GY); ctx.stroke();
+        ctx.fillStyle = '#FFD600'; for (let rx = -roadOffset; rx < W; rx += 56) ctx.fillRect(rx, GY + 16, 28, 5);
         if (running && !gameOver) {
-          frame++;
-          speed = Math.min(10.5, 5.4 + frame * 0.0018);
-          roadOffset = (roadOffset + speed) % 56;
-          if (frame % 6 === 0) {
-            score++;
-            document.getElementById('gameScore').textContent = score;
-          }
-
-          car.vy += 0.62;
-          car.y += car.vy;
-          if (car.y >= GROUND_Y - car.h) {
-            car.y = GROUND_Y - car.h;
-            car.vy = 0;
-            car.jumps = 0;
-          }
-
+          frame++; speed = Math.min(10.5, 5.4 + frame * 0.0018); roadOffset = (roadOffset + speed) % 56;
+          if (frame % 6 === 0) { score++; document.getElementById('gameScore').textContent = score; }
+          car.vy += 0.62; car.y += car.vy;
+          if (car.y >= GY - car.h) { car.y = GY - car.h; car.vy = 0; car.jumps = 0; }
           if (frame % Math.max(52, Math.floor(96 - speed * 4)) === 0) {
-            const types = ['cone', 'tire', 'bump'];
-            const type = types[Math.floor(Math.random() * types.length)];
-            const w = type === 'bump' ? 36 : 26;
-            const h = type === 'bump' ? 18 : 28;
-            obstacles.push({ x: W + 20, y: GROUND_Y - h, w, h, type });
+            const type = ['cone', 'tire', 'bump'][Math.floor(Math.random() * 3)];
+            obstacles.push({ x: W + 20, y: GY - (type === 'bump' ? 18 : 28), w: type === 'bump' ? 36 : 26, h: type === 'bump' ? 18 : 28, type });
           }
-
-          if (frame % 135 === 0) {
-            stars.push({ x: W + 30, y: GROUND_Y - 72 - Math.random() * 40 });
-          }
-
+          if (frame % 135 === 0) stars.push({ x: W + 30, y: GY - 72 - Math.random() * 40 });
           for (let i = obstacles.length - 1; i >= 0; i--) {
-            const o = obstacles[i];
-            o.x -= speed;
-            if (o.x + o.w < -10) { obstacles.splice(i, 1); continue; }
-            if (
-              car.x + 10 < o.x + o.w - 4 &&
-              car.x + car.w - 10 > o.x + 4 &&
-              car.y + 12 < o.y + o.h &&
-              car.y + car.h - 4 > o.y + 4
-            ) {
+            const o = obstacles[i]; o.x -= speed; if (o.x + o.w < -10) { obstacles.splice(i, 1); continue; }
+            if (car.x + 10 < o.x + o.w - 4 && car.x + car.w - 10 > o.x + 4 && car.y + 12 < o.y + o.h && car.y + car.h - 4 > o.y + 4) {
               gameOver = true;
-              if (score > best) {
-                best = score;
-                safeStorage.set(HIGHSCORE_KEY, String(best));
-                document.getElementById('gameBest').textContent = best;
-              }
+              if (score > best) { best = score; safeStorage.set(HIGHSCORE_KEY, String(best)); document.getElementById('gameBest').textContent = best; }
             }
           }
-
           for (let i = stars.length - 1; i >= 0; i--) {
-            const st = stars[i];
-            st.x -= speed;
-            if (st.x < -20) { stars.splice(i, 1); continue; }
+            const st = stars[i]; st.x -= speed; if (st.x < -20) { stars.splice(i, 1); continue; }
             if (Math.abs((car.x + car.w / 2) - st.x) < 34 && Math.abs((car.y + car.h / 2) - st.y) < 30) {
-              score += 50;
-              document.getElementById('gameScore').textContent = score;
-              stars.splice(i, 1);
+              score += 50; document.getElementById('gameScore').textContent = score; stars.splice(i, 1);
             }
           }
         }
-
-        obstacles.forEach(drawObstacle);
-        stars.forEach(drawStar);
-        drawKarimun(car.x, car.y);
-
+        obstacles.forEach(drawObs); stars.forEach(drawStar); drawKarimun(car.x, car.y);
         if (!running || gameOver) {
-          ctx.fillStyle = 'rgba(255,253,247,0.82)';
-          ctx.fillRect(0, 0, W, H);
-          ctx.fillStyle = '#111111';
-          ctx.textAlign = 'center';
-          ctx.font = '900 22px Inter, sans-serif';
-          ctx.fillText(gameOver ? 'NABRAK! SKOR: ' + score : 'SIAP MELAJU?', W / 2, 92);
-          ctx.font = '700 14px Inter, sans-serif';
-          ctx.fillText(gameOver ? 'Tap / Tekan SPASI untuk Main Lagi' : 'Tap Layar / Tekan SPASI untuk Mulai', W / 2, 122);
+          ctx.fillStyle = 'rgba(255,253,247,0.82)'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#111'; ctx.textAlign = 'center';
+          ctx.font = '900 22px Inter, sans-serif'; ctx.fillText(gameOver ? 'NABRAK! SKOR: ' + score : 'SIAP MELAJU?', W / 2, 92);
+          ctx.font = '700 14px Inter, sans-serif'; ctx.fillText(gameOver ? 'Tap / Tekan SPASI untuk Main Lagi' : 'Tap Layar / Tekan SPASI untuk Mulai', W / 2, 122);
         }
-
         rafId = requestAnimationFrame(tick);
       }
-
       canvas.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
-      window.addEventListener('keydown', e => {
-        if ((e.code === 'Space' || e.code === 'ArrowUp') && !document.getElementById('maintenanceView').classList.contains('hidden')) {
-          e.preventDefault();
-          jump();
-        }
-      });
-
-      return {
-        startLoop() { if (!rafId) tick(); },
-        stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-      };
+      window.addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'ArrowUp') && !document.getElementById('maintenanceView').classList.contains('hidden')) { e.preventDefault(); jump(); } });
+      return { startLoop() { if (!rafId) tick(); }, stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
     })();
 
-    // ==================== EVENT LISTENERS ====================
-    document.getElementById('searchInput').addEventListener('input', e => {
-      state.search = e.target.value;
-      renderProducts();
-    });
-
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderProducts(); });
     document.getElementById('btnViewToggle').addEventListener('click', () => {
       state.view = state.view === 'list' ? 'grid' : 'list';
       document.getElementById('iconView').innerHTML = state.view === 'list'
@@ -1728,180 +960,87 @@
         : '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>';
       renderProducts();
     });
-
-    document.getElementById('btnPlayGame').addEventListener('click', () => {
-      state.manualGameOpen = true;
-      showMaintenanceView('fun');
-    });
-
+    document.getElementById('btnPlayGame').addEventListener('click', () => { state.manualGameOpen = true; showMaintenanceView('fun'); });
     document.getElementById('btnCloseGameView').addEventListener('click', () => showCatalogView());
-    document.getElementById('btnReconnect').addEventListener('click', () => {
-      state.manualGameOpen = false;
-      syncFromServer(true);
-    });
-
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      const isDark = document.body.classList.toggle('dark');
-      safeStorage.set('karimun_dark', isDark ? '1' : '0');
-    });
-
+    document.getElementById('btnReconnect').addEventListener('click', () => { state.manualGameOpen = false; syncFromServer(true); });
+    document.getElementById('btnTheme').addEventListener('click', () => { safeStorage.set('karimun_dark', document.body.classList.toggle('dark') ? '1' : '0'); });
     document.getElementById('btnShare').addEventListener('click', () => {
       const url = window.location.href;
-      if (navigator.share) navigator.share({ title: state.settings.brand_name, url }).catch(() => {});
-      else copyText(url);
+      if (navigator.share) navigator.share({ title: state.settings.brand_name, url }).catch(() => {}); else copyText(url);
     });
-
     document.getElementById('btnAdmin').addEventListener('click', () => {
       if (state.adminPin) { renderAdmin(); openModal('adminModal'); }
-      else {
-        document.getElementById('pinInput').value = '';
-        openModal('pinModal');
-        setTimeout(() => document.getElementById('pinInput').focus(), 100);
-      }
+      else { document.getElementById('pinInput').value = ''; openModal('pinModal'); setTimeout(() => document.getElementById('pinInput').focus(), 100); }
     });
-
     document.getElementById('btnPinSubmit').addEventListener('click', async () => {
-      const pin = document.getElementById('pinInput').value.trim();
-      if (!pin) return showToast('Masukkan PIN dulu!');
-      const btn = document.getElementById('btnPinSubmit');
-      btn.textContent = 'CEK...'; btn.disabled = true;
-      try {
-        await gasPost({ action: 'verifyPin', pin });
-        state.adminPin = pin;
-        closeModal('pinModal');
-        renderAdmin();
-        openModal('adminModal');
-      } catch (err) {
-        showToast('PIN salah atau gagal terhubung!');
-      } finally {
-        btn.textContent = 'MASUK'; btn.disabled = false;
-      }
+      const pin = document.getElementById('pinInput').value.trim(); if (!pin) return showToast('Masukkan PIN dulu!');
+      const btn = document.getElementById('btnPinSubmit'); btn.textContent = 'CEK...'; btn.disabled = true;
+      try { await gasPost({ action: 'verifyPin', pin }); state.adminPin = pin; closeModal('pinModal'); renderAdmin(); openModal('adminModal'); }
+      catch { showToast('PIN salah atau gagal terhubung!'); }
+      finally { btn.textContent = 'MASUK'; btn.disabled = false; }
     });
-
-    document.getElementById('pinInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('btnPinSubmit').click();
-    });
-
+    document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnPinSubmit').click(); });
     document.getElementById('btnAdminSync').addEventListener('click', () => syncFromServer(true));
-
-    document.getElementById('setAccent').addEventListener('input', e => {
-      document.getElementById('setAccentHex').value = e.target.value.toUpperCase();
-    });
-    document.getElementById('setAccentHex').addEventListener('input', e => {
-      if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) document.getElementById('setAccent').value = e.target.value;
-    });
+    document.getElementById('setAccent').addEventListener('input', e => { document.getElementById('setAccentHex').value = e.target.value.toUpperCase(); });
+    document.getElementById('setAccentHex').addEventListener('input', e => { if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) document.getElementById('setAccent').value = e.target.value; });
 
     document.getElementById('btnSaveProduct').addEventListener('click', async () => {
       if (state.isUploading) return showToast('Tunggu upload foto selesai dulu!');
-      const nama = document.getElementById('pfNama').value.trim();
-      if (!nama) return showToast('Nama produk wajib diisi!');
-      const btn = document.getElementById('btnSaveProduct');
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-
+      const nama = document.getElementById('pfNama').value.trim(); if (!nama) return showToast('Nama produk wajib diisi!');
+      const btn = document.getElementById('btnSaveProduct'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
       const product = {
-        id: document.getElementById('pfId').value.trim(),
-        nomor: document.getElementById('pfNomor').value.trim(),
-        nama,
-        kategori: document.getElementById('pfKategori').value.trim() || 'Aksesoris',
-        badge: document.getElementById('pfBadge').value.trim(),
-        harga: document.getElementById('pfHarga').value.trim(),
-        catatan: document.getElementById('pfCatatan').value.trim(),
-        foto: document.getElementById('pfFoto').value.trim(),
-        link_shopee: document.getElementById('pfShopee').value.trim(),
-        link_tiktok: document.getElementById('pfTiktok').value.trim(),
-        pinned: document.getElementById('pfPinned').checked,
-        aktif: document.getElementById('pfAktif').checked
+        id: document.getElementById('pfId').value.trim(), nomor: document.getElementById('pfNomor').value.trim(), nama,
+        kategori: document.getElementById('pfKategori').value.trim() || 'Aksesoris', badge: document.getElementById('pfBadge').value.trim(),
+        harga: document.getElementById('pfHarga').value.trim(), catatan: document.getElementById('pfCatatan').value.trim(),
+        foto: document.getElementById('pfFoto').value.trim(), link_shopee: document.getElementById('pfShopee').value.trim(),
+        link_tiktok: document.getElementById('pfTiktok').value.trim(), pinned: document.getElementById('pfPinned').checked, aktif: document.getElementById('pfAktif').checked
       };
-
       try {
         const res = await gasPost({ action: 'saveProduct', pin: state.adminPin, product });
         product.id = res.product.id;
         const idx = state.products.findIndex(x => x.id === product.id);
         if (idx >= 0) { product.klik = state.products[idx].klik || 0; state.products[idx] = product; }
         else { product.klik = 0; state.products.push(product); }
-        saveCache();
-        renderAll();
-        renderAdmin();
-        closeModal('prodFormModal');
-        showToast('Produk tersimpan!');
-      } catch (err) {
-        showToast('Gagal simpan: ' + err.message);
-      } finally {
-        btn.textContent = 'Simpan Produk'; btn.disabled = false;
-      }
+        saveCache(); renderAll(); renderAdmin(); closeModal('prodFormModal'); showToast('Produk tersimpan!');
+      } catch (err) { showToast('Gagal simpan: ' + err.message); }
+      finally { btn.textContent = 'Simpan Produk'; btn.disabled = false; }
     });
 
     document.getElementById('btnSaveSettings').addEventListener('click', async () => {
       if (state.isUploading) return showToast('Tunggu upload foto selesai dulu!');
-      const btn = document.getElementById('btnSaveSettings');
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-
+      const btn = document.getElementById('btnSaveSettings'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
       const newSettings = {
-        brand_name: document.getElementById('setBrand').value.trim(),
-        bio: document.getElementById('setBio').value.trim(),
-        avatar_url: document.getElementById('setAvatar').value.trim(),
-        whatsapp: document.getElementById('setWa').value.trim(),
-        facebook: document.getElementById('setFb').value.trim(),
-        instagram: document.getElementById('setIg').value.trim(),
-        tiktok: document.getElementById('setTt').value.trim(),
-        youtube: document.getElementById('setYt').value.trim(),
+        brand_name: document.getElementById('setBrand').value.trim(), bio: document.getElementById('setBio').value.trim(),
+        avatar_url: document.getElementById('setAvatar').value.trim(), whatsapp: document.getElementById('setWa').value.trim(),
+        facebook: document.getElementById('setFb').value.trim(), instagram: document.getElementById('setIg').value.trim(),
+        tiktok: document.getElementById('setTt').value.trim(), youtube: document.getElementById('setYt').value.trim(),
         accent_color: document.getElementById('setAccentHex').value.trim() || '#FFD600',
         drive_folder_id: document.getElementById('setDriveFolder').value.trim(),
         maintenance_mode: document.getElementById('setMaint').checked ? 'TRUE' : 'FALSE'
       };
-
-      const newPin = document.getElementById('setNewPin').value.trim();
-      if (newPin) newSettings.admin_pin = newPin;
-
+      const newPin = document.getElementById('setNewPin').value.trim(); if (newPin) newSettings.admin_pin = newPin;
+      const geminiKey = document.getElementById('setGeminiKey').value.trim(); if (geminiKey) newSettings.gemini_api_key = geminiKey;
       try {
         await gasPost({ action: 'saveSettings', pin: state.adminPin, settings: newSettings });
         if (newPin) state.adminPin = newPin;
-        delete newSettings.admin_pin;
+        delete newSettings.admin_pin; delete newSettings.gemini_api_key;
         state.settings = { ...state.settings, ...newSettings };
-        saveCache();
-        renderHeader();
-        if (isTrue(state.settings.maintenance_mode)) {
-          setSyncStatus('offline', 'PERBAIKAN');
-          showMaintenanceView('maintenance');
-        } else {
-          setSyncStatus('live', 'ETALASE LIVE');
-          showCatalogView();
-        }
+        saveCache(); renderHeader();
+        if (isTrue(state.settings.maintenance_mode)) { setSyncStatus('offline', 'PERBAIKAN'); showMaintenanceView('maintenance'); }
+        else { setSyncStatus('live', 'ETALASE LIVE'); showCatalogView(); }
         showToast('Pengaturan tersimpan!');
-      } catch (err) {
-        showToast('Gagal simpan: ' + err.message);
-      } finally {
-        btn.textContent = 'Simpan Semua Pengaturan'; btn.disabled = false;
-      }
+      } catch (err) { showToast('Gagal simpan: ' + err.message); }
+      finally { btn.textContent = 'Simpan Semua Pengaturan'; btn.disabled = false; }
     });
 
-    // ==================== INIT & OFFLINE DETECTOR ====================
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    window.addEventListener('offline', () => {
-      setSyncStatus('offline', 'JARINGAN MATI');
-      showMaintenanceView('offline');
-    });
-
-    window.addEventListener('online', () => {
-      showToast('Jaringan kembali terhubung! Menyinkronkan...');
-      syncFromServer(false);
-    });
-
+    // Init & Offline Detector
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    window.addEventListener('offline', () => { setSyncStatus('offline', 'JARINGAN MATI'); showMaintenanceView('offline'); });
+    window.addEventListener('online', () => { showToast('Jaringan kembali terhubung! Menyinkronkan...'); syncFromServer(false); });
     if (safeStorage.get('karimun_dark') === '1') document.body.classList.add('dark');
-    loadCache();
-    renderAll();
-
-    if (!navigator.onLine) {
-      setSyncStatus('offline', 'JARINGAN MATI');
-      showMaintenanceView('offline');
-    } else {
-      syncFromServer(false);
-    }
+    loadCache(); renderAll();
+    if (!navigator.onLine) { setSyncStatus('offline', 'JARINGAN MATI'); showMaintenanceView('offline'); }
+    else syncFromServer(false);
   </script>
 </body>
 </html>
