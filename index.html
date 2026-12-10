@@ -33,7 +33,7 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease; user-select: none;
     }
     .nb-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--border); }
-    .nb-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .nb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .nb-btn-accent { background: var(--accent); color: #111111; }
     .nb-btn-shopee { background: #EE4D2D; color: #FFFFFF; }
     .nb-btn-tiktok { background: #111111; color: #FFFFFF; }
@@ -80,7 +80,7 @@
     .social-yt { background: #FF0000; color: #FFF; }
 
     /* Sections & Pinned */
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; gap: 8px; flex-wrap: wrap; }
     .section-title { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
     .count-pill { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--border); background: var(--accent); color: #111; box-shadow: 2px 2px 0px var(--border); }
     .pinned-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -98,6 +98,13 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab { flex: 0 0 auto; padding: 6px 13px; font-size: 12.5px; font-weight: 800; border-radius: 999px; border: 2px solid var(--border); background: var(--card); color: var(--text); box-shadow: 2px 2px 0px var(--border); cursor: pointer; }
     .cat-tab.active { background: var(--accent); color: #111; }
+
+    /* Sort Pill Public */
+    .sort-pill-btn {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--mint); color: var(--text);
+      box-shadow: 2px 2px 0px var(--border); cursor: pointer;
+    }
 
     /* Products */
     .product-list { display: flex; flex-direction: column; gap: 12px; }
@@ -142,7 +149,7 @@
     /* Admin */
     .admin-modal { max-width: 660px; }
     .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .form-group { margin-bottom: 11px; }
     .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -153,7 +160,18 @@
     .stat-card { padding: 10px; text-align: center; border: 2px solid var(--border); border-radius: 12px; background: var(--mint); }
     .stat-val { font-size: 20px; font-weight: 900; }
     .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .admin-prod-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
+
+    .admin-prod-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px;
+      border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card);
+    }
+    .order-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .order-pos {
+      min-width: 24px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 900; border: 2px solid var(--border); border-radius: 8px;
+      background: var(--mint); color: var(--text);
+    }
+    .mini-icon-btn { width: 28px; height: 28px; padding: 0; font-size: 12px; border-radius: 8px; box-shadow: 2px 2px 0px var(--border); }
 
     .toast {
       position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(90px);
@@ -254,7 +272,10 @@
 
       <div class="section-head">
         <div class="section-title">SEMUA KATALOG</div>
-        <div class="count-pill" id="productCount">0 produk</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="sort-pill-btn" id="btnPublicSort" title="Ubah urutan tampilan">⇅ Urutan: Pilihan</button>
+          <div class="count-pill" id="productCount">0 produk</div>
+        </div>
       </div>
 
       <main id="productList" class="product-list"></main>
@@ -315,16 +336,31 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="cat-tab active" data-atab="produk" onclick="switchAdminTab('produk')">📦 Produk</button>
+        <button class="cat-tab active" data-atab="produk" onclick="switchAdminTab('produk')">📦 Produk & Urutan</button>
         <button class="cat-tab" data-atab="statistik" onclick="switchAdminTab('statistik')">📊 Statistik</button>
         <button class="cat-tab" data-atab="pengaturan" onclick="switchAdminTab('pengaturan')">⚙️ Pengaturan</button>
       </div>
 
+      <!-- Tab Produk & Pengatur Urutan -->
       <div id="atab-produk">
         <button class="nb-btn nb-btn-accent" style="width:100%;margin-bottom:12px;" onclick="openProductForm()">+ Tambah Produk Baru</button>
+
+        <div class="mint-box" style="padding:10px 12px;">
+          <div style="font-size:12px;font-weight:900;margin-bottom:8px;">🔀 MODE URUTAN TAMPIL DI WEB</div>
+          <div class="mode-switch" style="margin-bottom:8px;">
+            <button type="button" class="nb-btn" id="btnSortManual" onclick="setAdminSortMode('manual')">✋ Urutan Manual</button>
+            <button type="button" class="nb-btn" id="btnSortPopular" onclick="setAdminSortMode('popular')">🔥 Paling Banyak Diklik</button>
+          </div>
+          <div id="manualOrderHint" style="font-size:11.5px;color:var(--muted);">
+            Gunakan tombol <strong>▲ / ▼</strong> di tiap produk untuk menggeser urutan, lalu klik <strong>Simpan Urutan</strong>.
+          </div>
+          <button type="button" class="nb-btn nb-btn-accent hidden" id="btnSaveOrder" style="width:100%;margin-top:8px;" onclick="saveOrderToServer()">💾 Simpan Urutan & Mode ke Sheets</button>
+        </div>
+
         <div id="adminProductList"></div>
       </div>
 
+      <!-- Tab Statistik -->
       <div id="atab-statistik" class="hidden">
         <div class="stat-grid">
           <div class="stat-card"><div class="stat-val" id="statTotalProd">0</div><div class="stat-lbl">Total Produk</div></div>
@@ -335,6 +371,7 @@
         <div id="statTopList"></div>
       </div>
 
+      <!-- Tab Pengaturan -->
       <div id="atab-pengaturan" class="hidden">
         <div class="mint-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <div>
@@ -371,10 +408,10 @@
           <input type="text" id="setWa" class="nb-input" placeholder="6281234567890" />
         </div>
         <div class="form-grid-2">
-          <div class="form-group"><label class="form-label">Link Facebook</label><input type="text" id="setFb" class="nb-input" placeholder="https://facebook.com/..." /></div>
-          <div class="form-group"><label class="form-label">Link Instagram</label><input type="text" id="setIg" class="nb-input" placeholder="https://instagram.com/..." /></div>
-          <div class="form-group"><label class="form-label">Link TikTok</label><input type="text" id="setTt" class="nb-input" placeholder="https://tiktok.com/@..." /></div>
-          <div class="form-group"><label class="form-label">Link YouTube</label><input type="text" id="setYt" class="nb-input" placeholder="https://youtube.com/@..." /></div>
+          <div class="form-group"><label class="form-label">Link Facebook</label><input type="text" id="setFb" class="nb-input" placeholder="[https://facebook.com/](https://facebook.com/)..." /></div>
+          <div class="form-group"><label class="form-label">Link Instagram</label><input type="text" id="setIg" class="nb-input" placeholder="[https://instagram.com/](https://instagram.com/)..." /></div>
+          <div class="form-group"><label class="form-label">Link TikTok</label><input type="text" id="setTt" class="nb-input" placeholder="[https://tiktok.com/](https://tiktok.com/)@..." /></div>
+          <div class="form-group"><label class="form-label">Link YouTube</label><input type="text" id="setYt" class="nb-input" placeholder="[https://youtube.com/](https://youtube.com/)@..." /></div>
         </div>
         <div class="form-grid-2">
           <div class="form-group">
@@ -421,6 +458,7 @@
       </div>
 
       <input type="hidden" id="pfId" />
+      <input type="hidden" id="pfUrutan" />
       <div class="form-grid-2">
         <div class="form-group"><label class="form-label">Nomor Racun (cth: 01)</label><input type="text" id="pfNomor" class="nb-input" placeholder="01" /></div>
         <div class="form-group"><label class="form-label">Kategori</label><input type="text" id="pfKategori" class="nb-input" placeholder="Eksterior / Interior / Mesin" /></div>
@@ -442,8 +480,8 @@
         </div>
         <div id="pfFotoPreview" class="img-preview-box hidden"></div>
       </div>
-      <div class="form-group"><label class="form-label">Link Affiliate Shopee</label><input type="text" id="pfShopee" class="nb-input" placeholder="https://s.shopee.co.id/..." /></div>
-      <div class="form-group"><label class="form-label">Link Affiliate TikTok Shop (Opsional)</label><input type="text" id="pfTiktok" class="nb-input" placeholder="https://vt.tiktok.com/..." /></div>
+      <div class="form-group"><label class="form-label">Link Affiliate Shopee</label><input type="text" id="pfShopee" class="nb-input" placeholder="[https://s.shopee.co.id/](https://s.shopee.co.id/)..." /></div>
+      <div class="form-group"><label class="form-label">Link Affiliate TikTok Shop (Opsional)</label><input type="text" id="pfTiktok" class="nb-input" placeholder="[https://vt.tiktok.com/](https://vt.tiktok.com/)..." /></div>
       <div style="display:flex;gap:16px;margin:10px 0 14px;font-size:13px;font-weight:800;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfPinned" /> Sorotan (Pinned)</label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfAktif" checked /> Tampilkan di Web</label>
@@ -455,23 +493,24 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec';
-    const CACHE_KEY = 'karimunkotak_catalog_cache_v6';
+    const DEFAULT_GAS_URL = '[https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec](https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec)';
+    const CACHE_KEY = 'karimunkotak_catalog_cache_v7';
     const HIGHSCORE_KEY = 'karimunkotak_runner_best';
 
-    const KARIMUN_SIDE_SVG = `<svg viewBox="0 0 140 120" width="84" height="72" xmlns="http://www.w3.org/2000/svg" aria-label="Si Karimun Kotak"><rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/><line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/><rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/><line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/><line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/><rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/><circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/><rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/><line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/><line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/><line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/><path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/><rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/><rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="2.2" fill="#111"/><circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="102" cy="94" r="2.2" fill="#111"/></svg>`;
+    const KARIMUN_SIDE_SVG = `<svg viewBox="0 0 140 120" width="84" height="72" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-label="Si Karimun Kotak"><rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/><line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/><rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/><line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/><line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/><rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/><circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/><rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/><line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/><line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/><line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/><path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/><rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/><rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="2.2" fill="#111"/><circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="102" cy="94" r="2.2" fill="#111"/></svg>`;
 
     const DEMO_SETTINGS = {
       brand_name: 'Si Karimun Kotak',
-      bio: 'Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!',
+      bio: 'Halo user Karimun Kotak! Ada barang rekomendasi nih buat dicek. Mampir juga ke sosmed lain di atas ya 👇',
       avatar_url: '', accent_color: '#FFD600', whatsapp: '6281234567890',
-      facebook: '', instagram: 'https://instagram.com/sikarimunkotak', tiktok: 'https://tiktok.com/@sikarimunkotak',
-      youtube: '', drive_folder_id: '', maintenance_mode: 'FALSE'
+      facebook: '', instagram: '[https://instagram.com/sikarimunkotak](https://instagram.com/sikarimunkotak)', tiktok: '[https://tiktok.com/@sikarimunkotak](https://tiktok.com/@sikarimunkotak)',
+      youtube: '', drive_folder_id: '', maintenance_mode: 'FALSE', sort_mode: 'manual'
     };
 
     const state = {
       products: [], settings: { ...DEMO_SETTINGS }, category: 'Semua', search: '',
-      view: 'list', adminPin: '', manualGameOpen: false, isUploading: false, aiShotBase64: ''
+      view: 'list', adminPin: '', manualGameOpen: false, isUploading: false,
+      aiShotBase64: '', orderDirty: false, sortOverride: ''
     };
 
     const safeStorage = {
@@ -509,6 +548,23 @@
       const data = await res.json();
       if (data.status === 'error') throw new Error(data.message || 'Gagal memproses permintaan');
       return data;
+    }
+
+    // ==================== SORTING ENGINE ====================
+    function getEffectiveSortMode() {
+      return state.sortOverride || (state.settings.sort_mode === 'popular' ? 'popular' : 'manual');
+    }
+
+    function getSortedProducts(list = state.products, forceMode = '') {
+      const mode = forceMode || getEffectiveSortMode();
+      const arr = [...list];
+      if (mode === 'popular') {
+        return arr.sort((a, b) => {
+          const diff = (Number(b.klik) || 0) - (Number(a.klik) || 0);
+          return diff !== 0 ? diff : (Number(a.urutan) || 999) - (Number(b.urutan) || 999);
+        });
+      }
+      return arr.sort((a, b) => (Number(a.urutan) || 999) - (Number(b.urutan) || 999));
     }
 
     function showMaintenanceView(mode = 'maintenance') {
@@ -567,6 +623,7 @@
         if (data.status === 'ok') {
           state.products = Array.isArray(data.products) ? data.products : [];
           state.settings = { ...DEMO_SETTINGS, ...(data.settings || {}) };
+          state.orderDirty = false;
           saveCache(); renderAll();
           if (isTrue(state.settings.maintenance_mode)) { setSyncStatus('offline', 'PERBAIKAN'); showMaintenanceView('maintenance'); }
           else { setSyncStatus('live', 'ETALASE LIVE'); if (!state.manualGameOpen) showCatalogView(); }
@@ -601,12 +658,12 @@
       document.getElementById('socialRow').innerHTML = soc.join('');
 
       const waBtn = document.getElementById('waFloat'), waNum = String(s.whatsapp || '').replace(/\D/g, '');
-      if (waNum) { waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''))}`; waBtn.classList.remove('hidden'); }
+      if (waNum) { waBtn.href = `[https://wa.me/$](https://wa.me/$){waNum}?text=${encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''))}`; waBtn.classList.remove('hidden'); }
       else waBtn.classList.add('hidden');
     }
 
     function renderPinned() {
-      const pinned = state.products.filter(p => p.aktif !== false && p.pinned);
+      const pinned = getSortedProducts().filter(p => p.aktif !== false && p.pinned);
       const sec = document.getElementById('pinnedSection');
       if (!pinned.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
@@ -629,7 +686,10 @@
 
     function renderProducts() {
       const q = state.search.toLowerCase().trim();
-      const filtered = state.products.filter(p => {
+      const mode = getEffectiveSortMode();
+      document.getElementById('btnPublicSort').textContent = mode === 'popular' ? '🔥 Terpopuler' : '⇅ Urutan: Pilihan';
+
+      const filtered = getSortedProducts(state.products, mode).filter(p => {
         if (p.aktif === false) return false;
         if (state.category !== 'Semua' && p.kategori !== state.category) return false;
         if (!q) return true;
@@ -697,6 +757,53 @@
       else showToast('Salin manual link di kotak');
     }
 
+    // ==================== ADMIN ORDERING ====================
+    function moveProductOrder(id, dir) {
+      const sorted = getSortedProducts(state.products, 'manual');
+      const idx = sorted.findIndex(p => p.id === id);
+      const swapIdx = idx + dir;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= sorted.length) return;
+
+      const temp = sorted[idx];
+      sorted[idx] = sorted[swapIdx];
+      sorted[swapIdx] = temp;
+
+      sorted.forEach((p, i) => { p.urutan = i + 1; });
+      state.products = sorted;
+      state.orderDirty = true;
+      renderAll();
+      renderAdmin();
+    }
+
+    function setAdminSortMode(mode) {
+      state.settings.sort_mode = mode;
+      state.sortOverride = '';
+      state.orderDirty = true;
+      renderAll();
+      renderAdmin();
+    }
+
+    async function saveOrderToServer() {
+      const btn = document.getElementById('btnSaveOrder');
+      btn.disabled = true; btn.textContent = 'Menyimpan urutan...';
+      const sorted = getSortedProducts(state.products, 'manual');
+      const orderPayload = sorted.map((p, i) => ({ id: p.id, urutan: i + 1 }));
+      const mode = state.settings.sort_mode === 'popular' ? 'popular' : 'manual';
+
+      try {
+        await gasPost({ action: 'saveOrder', pin: state.adminPin, order: orderPayload, sort_mode: mode });
+        state.orderDirty = false;
+        saveCache();
+        renderAdmin();
+        showToast('Urutan & mode tampil tersimpan permanen!');
+      } catch (err) {
+        showToast('Gagal menyimpan urutan: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Simpan Urutan & Mode ke Sheets';
+      }
+    }
+
+    // ==================== AI AUTOFILL ====================
     function setFormMode(mode) {
       const isAi = mode === 'ai';
       document.getElementById('aiAutofillBox').classList.toggle('hidden', !isAi);
@@ -751,15 +858,31 @@
     }
 
     function renderAdmin() {
-      document.getElementById('adminProductList').innerHTML = state.products.map(p => `
+      const mode = state.settings.sort_mode === 'popular' ? 'popular' : 'manual';
+      document.getElementById('btnSortManual').classList.toggle('nb-btn-accent', mode === 'manual');
+      document.getElementById('btnSortPopular').classList.toggle('nb-btn-accent', mode === 'popular');
+      document.getElementById('manualOrderHint').innerHTML = mode === 'manual'
+        ? 'Gunakan tombol <strong>▲ / ▼</strong> di tiap produk untuk menggeser urutan, lalu klik <strong>Simpan Urutan</strong>.'
+        : 'Mode <strong>Paling Banyak Diklik</strong> aktif: katalog publik otomatis mengurutkan dari klik tertinggi.';
+      document.getElementById('btnSaveOrder').classList.toggle('hidden', !state.orderDirty);
+
+      const displayList = getSortedProducts(state.products, mode);
+      document.getElementById('adminProductList').innerHTML = displayList.map((p, idx) => `
         <div class="admin-prod-item">
+          <div class="order-controls">
+            <span class="order-pos">${idx + 1}</span>
+            ${mode === 'manual' ? `
+              <button type="button" class="nb-btn mini-icon-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveProductOrder('${escapeHtml(p.id)}', -1)" title="Geser Naik">▲</button>
+              <button type="button" class="nb-btn mini-icon-btn" ${idx === displayList.length - 1 ? 'disabled' : ''} onclick="moveProductOrder('${escapeHtml(p.id)}', 1)" title="Geser Turun">▼</button>
+            ` : ''}
+          </div>
           <div style="min-width:0;flex:1;">
             <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${escapeHtml(p.nomor)} ${escapeHtml(p.nama)}</div>
-            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(p.kategori || '-')} • ${p.klik || 0} klik • ${p.foto ? '🖼️ Ada foto' : 'Tanpa foto'}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(p.kategori || '-')} • <strong>${p.klik || 0} klik</strong> • ${p.pinned ? '🔥 Sorotan' : 'Biasa'}</div>
           </div>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button class="nb-btn" style="padding:6px 10px;font-size:12px;" onclick="openProductForm('${escapeHtml(p.id)}')">Edit</button>
-            <button class="nb-btn nb-btn-danger" style="padding:6px 10px;font-size:12px;" onclick="deleteProduct('${escapeHtml(p.id)}')">Hapus</button>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <button class="nb-btn" style="padding:6px 9px;font-size:11.5px;" onclick="openProductForm('${escapeHtml(p.id)}')">Edit</button>
+            <button class="nb-btn nb-btn-danger" style="padding:6px 9px;font-size:11.5px;" onclick="deleteProduct('${escapeHtml(p.id)}')">Hapus</button>
           </div>
         </div>`).join('') || '<div class="empty-state">Belum ada produk.</div>';
 
@@ -800,6 +923,7 @@
       document.getElementById('aiShotLabel').textContent = '📸 + Screenshot Produk (Opsional)';
       setFormMode(p ? 'manual' : 'ai');
       document.getElementById('pfId').value = p ? p.id : '';
+      document.getElementById('pfUrutan').value = p ? (p.urutan || '') : (state.products.length + 1);
       document.getElementById('pfNomor').value = p ? p.nomor : String(state.products.length + 1).padStart(2, '0');
       document.getElementById('pfKategori').value = p ? (p.kategori || '') : 'Aksesoris';
       document.getElementById('pfNama').value = p ? (p.nama || '') : '';
@@ -963,6 +1087,11 @@
 
     // Event Listeners
     document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderProducts(); });
+    document.getElementById('btnPublicSort').addEventListener('click', () => {
+      const cur = getEffectiveSortMode();
+      state.sortOverride = cur === 'popular' ? 'manual' : 'popular';
+      renderProducts();
+    });
     document.getElementById('btnViewToggle').addEventListener('click', () => {
       state.view = state.view === 'list' ? 'grid' : 'list';
       document.getElementById('iconView').innerHTML = state.view === 'list'
@@ -999,7 +1128,9 @@
       const nama = document.getElementById('pfNama').value.trim(); if (!nama) return showToast('Nama produk wajib diisi!');
       const btn = document.getElementById('btnSaveProduct'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
       const product = {
-        id: document.getElementById('pfId').value.trim(), nomor: document.getElementById('pfNomor').value.trim(), nama,
+        id: document.getElementById('pfId').value.trim(),
+        urutan: Number(document.getElementById('pfUrutan').value) || (state.products.length + 1),
+        nomor: document.getElementById('pfNomor').value.trim(), nama,
         kategori: document.getElementById('pfKategori').value.trim() || 'Aksesoris', badge: document.getElementById('pfBadge').value.trim(),
         harga: document.getElementById('pfHarga').value.trim(), catatan: document.getElementById('pfCatatan').value.trim(),
         foto: document.getElementById('pfFoto').value.trim(), link_shopee: document.getElementById('pfShopee').value.trim(),
@@ -1008,6 +1139,7 @@
       try {
         const res = await gasPost({ action: 'saveProduct', pin: state.adminPin, product });
         product.id = res.product.id;
+        product.urutan = res.product.urutan;
         const idx = state.products.findIndex(x => x.id === product.id);
         if (idx >= 0) { product.klik = state.products[idx].klik || 0; state.products[idx] = product; }
         else { product.klik = 0; state.products.push(product); }
