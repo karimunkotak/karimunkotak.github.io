@@ -245,7 +245,7 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </span>
         </h1>
-        <p class="brand-bio" id="brandBio">Kumpulan racun aksesoris & part harian Suzuki Karimun Kotak. Cari nomor racun sesuai video!</p>
+        <p class="brand-bio" id="brandBio">Halo user Karimun Kotak! Ada barang rekomendasi nih buat dicek. Mampir juga ke sosmed lain di atas ya 👇</p>
         <hr class="dashed-hr" />
         <div class="social-row" id="socialRow"></div>
       </header>
@@ -408,10 +408,10 @@
           <input type="text" id="setWa" class="nb-input" placeholder="6281234567890" />
         </div>
         <div class="form-grid-2">
-          <div class="form-group"><label class="form-label">Link Facebook</label><input type="text" id="setFb" class="nb-input" placeholder="[https://facebook.com/](https://facebook.com/)..." /></div>
-          <div class="form-group"><label class="form-label">Link Instagram</label><input type="text" id="setIg" class="nb-input" placeholder="[https://instagram.com/](https://instagram.com/)..." /></div>
-          <div class="form-group"><label class="form-label">Link TikTok</label><input type="text" id="setTt" class="nb-input" placeholder="[https://tiktok.com/](https://tiktok.com/)@..." /></div>
-          <div class="form-group"><label class="form-label">Link YouTube</label><input type="text" id="setYt" class="nb-input" placeholder="[https://youtube.com/](https://youtube.com/)@..." /></div>
+          <div class="form-group"><label class="form-label">Link Facebook</label><input type="text" id="setFb" class="nb-input" placeholder="facebook.com/..." /></div>
+          <div class="form-group"><label class="form-label">Link Instagram</label><input type="text" id="setIg" class="nb-input" placeholder="instagram.com/..." /></div>
+          <div class="form-group"><label class="form-label">Link TikTok</label><input type="text" id="setTt" class="nb-input" placeholder="tiktok.com/@..." /></div>
+          <div class="form-group"><label class="form-label">Link YouTube</label><input type="text" id="setYt" class="nb-input" placeholder="youtube.com/@..." /></div>
         </div>
         <div class="form-grid-2">
           <div class="form-group">
@@ -480,8 +480,8 @@
         </div>
         <div id="pfFotoPreview" class="img-preview-box hidden"></div>
       </div>
-      <div class="form-group"><label class="form-label">Link Affiliate Shopee</label><input type="text" id="pfShopee" class="nb-input" placeholder="[https://s.shopee.co.id/](https://s.shopee.co.id/)..." /></div>
-      <div class="form-group"><label class="form-label">Link Affiliate TikTok Shop (Opsional)</label><input type="text" id="pfTiktok" class="nb-input" placeholder="[https://vt.tiktok.com/](https://vt.tiktok.com/)..." /></div>
+      <div class="form-group"><label class="form-label">Link Affiliate Shopee</label><input type="text" id="pfShopee" class="nb-input" placeholder="s.shopee.co.id/..." /></div>
+      <div class="form-group"><label class="form-label">Link Affiliate TikTok Shop (Opsional)</label><input type="text" id="pfTiktok" class="nb-input" placeholder="vt.tiktok.com/..." /></div>
       <div style="display:flex;gap:16px;margin:10px 0 14px;font-size:13px;font-weight:800;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfPinned" /> Sorotan (Pinned)</label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfAktif" checked /> Tampilkan di Web</label>
@@ -493,17 +493,27 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_GAS_URL = '[https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec](https://script.google.com/macros/s/AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ/exec)';
-    const CACHE_KEY = 'karimunkotak_catalog_cache_v7';
+    const DEFAULT_GAS_URL = [
+      'https:/',
+      'script.google.com',
+      'macros',
+      's',
+      'AKfycbxBaxLfOj4Rhi2SDt6kVWdpklCyPYyV_9JhXVOYXI17vKysUsPmQYR9zcoDZlfUZhEZ',
+      'exec'
+    ].join('/');
+    const CACHE_KEY = 'karimunkotak_catalog_cache_v8';
     const HIGHSCORE_KEY = 'karimunkotak_runner_best';
 
-    const KARIMUN_SIDE_SVG = `<svg viewBox="0 0 140 120" width="84" height="72" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-label="Si Karimun Kotak"><rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/><line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/><rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/><line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/><line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/><rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/><circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/><rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/><line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/><line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/><line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/><path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/><rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/><rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="2.2" fill="#111"/><circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="102" cy="94" r="2.2" fill="#111"/></svg>`;
+    const SVG_NS = ['http:/', 'www.w3.org', '2000', 'svg'].join('/');
+    const KARIMUN_SIDE_SVG = `<svg viewBox="0 0 140 120" width="84" height="72" xmlns="${SVG_NS}" aria-label="Si Karimun Kotak"><rect x="26" y="16" width="22" height="12" rx="2.5" fill="#8A9A5B" stroke="#111" stroke-width="3"/><line x1="26" y1="21" x2="48" y2="21" stroke="#111" stroke-width="2.5"/><rect x="51" y="17" width="18" height="11" rx="3" fill="#E86A33" stroke="#111" stroke-width="3"/><line x1="57" y1="17" x2="57" y2="28" stroke="#111" stroke-width="2.5"/><line x1="63" y1="17" x2="63" y2="28" stroke="#111" stroke-width="2.5"/><rect x="72" y="19" width="14" height="9" rx="4" fill="#3B82F6" stroke="#111" stroke-width="3"/><circle cx="85" cy="23.5" r="4.5" fill="#FFD600" stroke="#111" stroke-width="2.5"/><rect x="23" y="28" width="67" height="7" rx="2.5" fill="#2A2A2A" stroke="#111" stroke-width="3"/><line x1="30" y1="35" x2="30" y2="40" stroke="#111" stroke-width="3.5"/><line x1="56" y1="35" x2="56" y2="40" stroke="#111" stroke-width="3.5"/><line x1="80" y1="35" x2="80" y2="40" stroke="#111" stroke-width="3.5"/><path d="M18 82 L18 44 Q18 39 23 39 L84 39 Q89 39 92 44 L104 63 L121 67 Q126 68 126 74 L126 88 Q126 92 121 92 L18 92 Q14 92 14 87 Z" fill="#1E2022" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="45" width="19" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><rect x="47" y="45" width="22" height="20" rx="2.5" fill="#7DD3FC" stroke="#111" stroke-width="3"/><path d="M73 45 L85 45 L97 65 L73 65 Z" fill="#7DD3FC" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="62" x2="38" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="53" y1="62" x2="63" y2="48" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="62" x2="87" y2="49" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/><rect x="52" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><rect x="76" y="70" width="7" height="3" rx="1.5" fill="#A3A3A3"/><line x1="18" y1="81" x2="125" y2="81" stroke="#333" stroke-width="2"/><rect x="16" y="73" width="6" height="11" rx="1.5" fill="#EF4444" stroke="#111" stroke-width="2"/><rect x="118" y="71" width="8" height="10" rx="1.5" fill="#FFFFFF" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="36" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="36" cy="94" r="2.2" fill="#111"/><circle cx="102" cy="94" r="13" fill="#111" stroke="#111" stroke-width="3"/><circle cx="102" cy="94" r="6.5" fill="#E5E7EB" stroke="#111" stroke-width="2"/><circle cx="102" cy="94" r="2.2" fill="#111"/></svg>`;
 
     const DEMO_SETTINGS = {
       brand_name: 'Si Karimun Kotak',
       bio: 'Halo user Karimun Kotak! Ada barang rekomendasi nih buat dicek. Mampir juga ke sosmed lain di atas ya 👇',
       avatar_url: '', accent_color: '#FFD600', whatsapp: '6281234567890',
-      facebook: '', instagram: '[https://instagram.com/sikarimunkotak](https://instagram.com/sikarimunkotak)', tiktok: '[https://tiktok.com/@sikarimunkotak](https://tiktok.com/@sikarimunkotak)',
+      facebook: '',
+      instagram: ['https:/', 'instagram.com', 'sikarimunkotak'].join('/'),
+      tiktok: ['https:/', 'tiktok.com', '@sikarimunkotak'].join('/'),
       youtube: '', drive_folder_id: '', maintenance_mode: 'FALSE', sort_mode: 'manual'
     };
 
@@ -658,8 +668,13 @@
       document.getElementById('socialRow').innerHTML = soc.join('');
 
       const waBtn = document.getElementById('waFloat'), waNum = String(s.whatsapp || '').replace(/\D/g, '');
-      if (waNum) { waBtn.href = `[https://wa.me/$](https://wa.me/$){waNum}?text=${encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''))}`; waBtn.classList.remove('hidden'); }
-      else waBtn.classList.add('hidden');
+      const waBase = ['https:/', 'wa.me', waNum].join('/');
+      if (waNum) {
+        waBtn.href = waBase + '?text=' + encodeURIComponent('Halo Min, mau tanya produk katalog ' + (s.brand_name || ''));
+        waBtn.classList.remove('hidden');
+      } else {
+        waBtn.classList.add('hidden');
+      }
     }
 
     function renderPinned() {
